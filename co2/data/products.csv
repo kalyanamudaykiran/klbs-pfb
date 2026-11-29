@@ -1,0 +1,10 @@
+product_id,product_name,category,cost_price
+P101,Notebook,Stationery,30
+P102,Pen Pack,Stationery,60
+P103,Desk Lamp,Electronics,420
+P104,Wireless Mouse,Electronics,520
+P105,School Bag,Accessories,350
+P106,Water Bottle,Accessories,150
+P107,Marker Set,Stationery,90
+P108,USB Cable,Electronics,110
+P109,Phone Stand,Accessories,120

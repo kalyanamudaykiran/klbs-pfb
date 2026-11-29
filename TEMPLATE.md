@@ -167,6 +167,14 @@ For slides with a code panel + output panel side-by-side:
 - Hash routing: `#/N` (N = 1-based slide number)
 - `fit()`: scales `.stage` to `min(availW/1280, availH/720)` on every resize
 
+**PPT-HTML decks (CO2, 2026-11-29):** a deck page generated from the PPT-HTML export keeps its own
+engine (scroll-snap + hash routing) but gets the same navigation chrome as the CO1 deck, injected as
+the `pfb-co2-chrome` layer: a fixed top header (brand / Course crumb / Notes / All modules) and a fixed
+bottom bar (prev / counter / next + key hints + progress line; the engine's own `.deck-pager` is
+hidden). The engine's scale calc reserves the chrome height, and slide 2 (blank page-number-only
+slide in the PPTX export) is dropped in both the DOM sections and the positional `deck-motion`
+JSON `slides` array — they must always stay aligned.
+
 ---
 
 ## 10 · index.html Grid Layout (1–2–2–2)
@@ -178,15 +186,16 @@ For slides with a code panel + output panel side-by-side:
 [ CO5  ·  DATA+APIs    ]  [ CO6  ·  CAPSTONE         ]
 ```
 
-- Active tiles: `<a class="btn" href="coX-theory.html">Slides</a>
-                <a class="btn ghost" href="coX-labs.html">Labs</a>`
+- Active tiles: `<a class="btn" href="co{X}/co{X}-theory.html">Slides</a>
+                <a class="btn ghost" href="co{X}/co{X}-notes.html">Notes</a>
+                <a class="btn ghost" href="co{X}/co{X}-labs.html">Labs</a>`
 - Coming-soon tiles: `class="card soon"` + `<span class="tag-soon">Coming soon</span>`
 - Footer: faculty names + coordinator (copy from current index.html footer verbatim)
 
 ### Tile promotion (when a module ships)
 
 1. `class="card soon"` → `class="card"`
-2. Replace `<span class="tag-soon">Coming soon</span>` with the two active-tile buttons above
+2. Replace `<span class="tag-soon">Coming soon</span>` with the three active-tile buttons above
 3. No other `index.html` edits — and the `intro.html` "Start CO1" button stays as-is
 
 ---
@@ -201,6 +210,7 @@ For slides with a code panel + output panel side-by-side:
 | Tutorial notebook (optional, Colab + Drive, own card on the labs page) | `co{X}-tutorial.ipynb` |
 | Case Study page (optional; direct link, no Colab/Drive; the model answer is never printed on this page) | `co{X}-case.html` |
 | Case Study model answer page (linked from the case page) | `co{X}-case-solution.html` |
+| Data files the module's notebooks create themselves, kept as optional downloads beside the labs page | `co{X}/data/*.csv` (CO2 ships `data/sales.csv`, `sales_raw.csv`, `products.csv`, `stores.csv`) |
 | Retired: executed lab record (CO1 only, unlinked — do not reuse the pattern) | `co1-lab.html` |
 | Intro deck (shared) | `intro.html` |
 | Module index | `index.html` |
