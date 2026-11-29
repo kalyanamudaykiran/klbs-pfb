@@ -52,7 +52,7 @@ Labs are **not** rendered on the website. Each module ships:
 | `co{X}-lab.ipynb` | The Colab notebook: blank start, **zero pre-loaded outputs**, lecture walkthrough cells, `YOUR TURN` practical cells, optional auto-checker cell. Also uploaded to the course Google Drive (shared "anyone with the link – Viewer") — the Drive copy is the source the `Open in Colab` button points at |
 | `co{X}-tutorial.ipynb` | The Tutorial notebook (added 2026-11-18): a code-along build project with `YOUR TURN` case + auto-checker cell. Same hygiene rules, own Drive link on the same labs page |
 | `co{X}-case.html` | The Case Study page (added 2026-11-29, CO1: `co1-case.html`): a short, self-contained "complete-CO" story on a small data set that ties all of the module's COIs together, ending in one small function the student writes. **No Colab, no Drive upload, no .ipynb** — the labs-page card links straight to this page (`Open the case`, no download fallback line). Sits **between** the Theory &amp; Practicals card and the Tutorial card |
-| `co{X}-case-solution.html` | The model answer page for the Case Study (CO1: `co1-case-solution.html`): the reference function + expected self-check values, set in small print. Linked from the case page ("See the model answer on its own page"); the case page itself never prints the model answer |
+| `co{X}-case-solution.html` | The model answer page for the Case Study (CO1: `co1-case-solution.html`): the reference function + expected self-check values (compact text). Linked from the case page ("See the model answer on its own page"); the case page itself never prints the model answer |
 
 - A module may ship **one or two Colab notebooks** (Theory &amp; Practicals, and optionally a Tutorial) plus an optional **Case Study page** (`co{X}-case.html`); `co{X}-labs.html` carries one CTA card per item, ordered Theory &amp; Practicals → Case Study → Tutorial. The Case Study card links straight to its page (no Colab, no Drive, no download fallback)
 - The raw download is a **fallback only** — never the primary action
@@ -199,7 +199,7 @@ For slides with a code panel + output panel side-by-side:
 | Lab source notebook (the actual lab, downloaded & run in Colab) | `co{X}-lab.ipynb` |
 | Tutorial notebook (optional, Colab + Drive, own card on the labs page) | `co{X}-tutorial.ipynb` |
 | Case Study page (optional; direct link, no Colab/Drive; the model answer is never printed on this page) | `co{X}-case.html` |
-| Case Study model answer page (small print, linked from the case page) | `co{X}-case-solution.html` |
+| Case Study model answer page (linked from the case page) | `co{X}-case-solution.html` |
 | Retired: executed lab record (CO1 only, unlinked — do not reuse the pattern) | `co1-lab.html` |
 | Intro deck (shared) | `intro.html` |
 | Module index | `index.html` |

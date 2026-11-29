@@ -61,7 +61,7 @@ footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
 
 <div class="solution">
   <h2>MODEL ANSWER</h2>
-  <div class="note">Small print on purpose &mdash; the rule: <code>subtotal = qty &times; unit price</code>, 10% off when <code>hour &lt; 11</code> (happy hour), then 5% GST on top; every money value is rounded to 2 decimals (paise-safe).</div>
+  <div class="note">The rule: <code>subtotal = qty &times; unit price</code>, 10% off when <code>hour &lt; 11</code> (happy hour), then 5% GST on top; every money value is rounded to 2 decimals (paise-safe).</div>
 <pre>def bill(order):
     subtotal = round(order["qty"] * price[order["item"]], 2)
     if order["hour"] < HAPPY_UNTIL:
