@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming for Business - CO1 Case Study</title>
+<style>
+:root { --bg:#0F172A; --panel:#1E293B; --line:#2B3A55; --ink:#E2E8F0; --dim:#94A3B8; --amber:#F5B041; --code:#0B1220; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { min-height:100%; }
+body { min-height:100vh; background:var(--bg); color:var(--ink); font-family:Arial,"Helvetica Neue",sans-serif;
+  display:flex; flex-direction:column; }
+header.top { flex-shrink:0; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 18px; background:rgba(15,23,42,.93); border-bottom:1px solid var(--line); }
+.brand { font-size:13px; letter-spacing:2px; color:var(--amber); font-weight:700; }
+.crumb { font-size:13px; color:var(--dim); }
+.crumb a { color:var(--dim); text-decoration:none; }
+.crumb a:hover { color:var(--ink); }
+.top .grow { flex:1; }
+.btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  background:var(--amber); color:#14213D; font-weight:700; font-size:14px;
+  padding:8px 18px; border-radius:8px; border:0; cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.btn.ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+.wrap { max-width:880px; width:94%; margin:0 auto; padding:30px 0 48px; flex:1; }
+.kick0 { color:var(--amber); font-weight:700; letter-spacing:3px; font-size:13px; }
+h1 { font-size:34px; line-height:1.15; margin:10px 0 6px; }
+.sub { color:var(--dim); font-size:15px; margin-bottom:26px; line-height:1.55; }
+
+.hero { background:#14213D; border-radius:12px; text-align:center; padding:44px 30px; margin-bottom:26px; }
+.hero .co { color:var(--amber); font-size:18px; letter-spacing:3px; font-weight:600; }
+.hero .k { color:var(--dim); font-size:16px; margin-top:12px; }
+.hero .t { font-size:34px; font-weight:800; margin:8px 0 10px; line-height:1.2; }
+.hero .bar { width:90px; height:5px; background:var(--amber); margin:14px auto; border-radius:3px; }
+.hero .s { color:var(--ink); font-size:15px; line-height:1.6; }
+
+.badge { display:inline-block; background:#14213D; color:#FCA311; font-size:13px; font-weight:600;
+  letter-spacing:1.5px; padding:5px 14px; border-radius:6px; margin-bottom:10px; }
+.step-t { color:#3B82F6; font-size:24px; font-weight:700; margin:6px 0 12px; line-height:1.3; }
+
+.card-step { margin-bottom:26px; }
+.callout { border-radius:8px; padding:12px 16px; margin:12px 0; font-size:14px; line-height:1.6; }
+.callout .h { font-weight:700; font-size:15px; margin-bottom:6px; }
+.callout p, .callout li { line-height:1.65; }
+.callout ul { padding-left:20px; margin-top:6px; }
+.c-blue { background:#EFF6FF; border-left:4px solid #2563EB; color:#1E293B; }
+.c-blue .h { color:#1D4ED8; }
+.c-green { background:#ECFDF5; border-left:4px solid #16A34A; color:#14532D; }
+.c-green .h { color:#15803D; }
+.c-amber { background:#FFFBEB; border-left:4px solid #D97706; color:#78350F; }
+.c-amber .h { color:#B45309; }
+.c-purple { background:#F5F3FF; border-left:4px solid #7C3AED; color:#3B0764; }
+.c-purple .h { color:#6D28D9; }
+
+pre.code { background:var(--code); border:1px solid var(--line); border-radius:8px;
+  color:var(--ink); font-family:"Courier New",monospace; font-size:13.5px; line-height:1.55;
+  padding:14px 16px; overflow-x:auto; white-space:pre; }
+pre.out { background:#0F172A; border:1px solid var(--line); border-top:0; border-radius:0 0 8px 8px;
+  color:var(--dim); font-family:"Courier New",monospace; font-size:12.5px; line-height:1.55;
+  padding:12px 16px; overflow-x:auto; white-space:pre; }
+.out-label { border:1px solid var(--line); border-top:0; padding:6px 16px; background:var(--code);
+  color:#64748B; font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+pre.code + .out-label { border-top-left-radius:8px; }
+pre.out { border-radius:0; }
+
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+th { background:#1D4ED8; color:#fff; padding:8px 12px; text-align:left; border:1px solid #CBD5E1; }
+td { background:var(--panel); color:var(--ink); padding:8px 12px; border:1px solid var(--line); line-height:1.5; }
+code { font-family:"Courier New",monospace; font-size:0.9em; color:var(--amber); }
+
+details { margin-top:6px; }
+summary { cursor:pointer; color:#3B82F6; font-weight:700; font-size:13px; }
+
+.solution { margin-top:40px; border-top:1px solid var(--line); padding-top:22px; }
+.solution .h { font-size:12px; letter-spacing:2px; font-weight:700; color:var(--dim); margin-bottom:6px; }
+.solution .note { color:var(--dim); font-size:11px; line-height:1.6; margin-bottom:10px; }
+.solution pre { background:var(--code); border:1px solid var(--line); border-radius:6px;
+  color:var(--dim); font-family:"Courier New",monospace; font-size:11px; line-height:1.6;
+  padding:12px 14px; overflow-x:auto; white-space:pre; }
+.solution .lines { color:var(--dim); font-size:11px; line-height:1.7; }
+
+footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
+  border-top:1px solid var(--line); padding-top:16px; }
+
+@media (max-width:520px) {
+  h1 { font-size:26px; }
+  .hero .t { font-size:26px; }
+  .step-t { font-size:20px; }
+}
+</style></head>
+<body>
+<header class="top">
+  <div class="brand">PFBS &middot; 26MB5207E</div>
+  <div class="crumb"><a href="index.html">Course</a> &nbsp;/&nbsp; <a href="co1-labs.html">CO1 Labs</a> &nbsp;/&nbsp; Case Study</div>
+  <div class="grow"></div>
+  <a class="btn ghost" href="co1-labs.html">Labs</a>
+  <a class="btn ghost" href="index.html">All modules</a>
+</header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="co">CO1</div>
+  <div class="k">CASE STUDY</div>
+  <div class="t">One Day at the Juice Stall</div>
+  <div class="bar"></div>
+  <div class="s">COI-1 &middot; COI-2 &middot; COI-3 in one short story &middot; 4 orders, one function</div>
+</div>
+
+<div class="card-step">
+  <div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; THE STORY</div>
+  <div class="step-t">&#127919; The Story &amp; Our Plan</div>
+  <div class="callout c-blue"><div class="h">&#128161; The story</div>
+  A small juice stall closes the day with <b>4 orders</b>. Prices, GST, a happy-hour rule, and the day's report &mdash; kept by hand today. <b>Let's do it with Python, one small step at a time.</b></div>
+  <table>
+    <tr><th>Step</th><th>What we build</th><th>Module topic used</th></tr>
+    <tr><td>1</td><td>One sale, one bill</td><td>COI-1 &middot; variables, dictionary, paise-safe money</td></tr>
+    <tr><td>2</td><td>All of the day's orders</td><td>COI-2 &middot; list of dictionaries</td></tr>
+    <tr><td>3</td><td>What did we sell?</td><td>COI-2 &middot; sets for unique items</td></tr>
+    <tr><td>4</td><td>The day's report</td><td>COI-3 &middot; loops + a happy-hour rule</td></tr>
+    <tr><td>5</td><td>One reusable function</td><td>COI-3 &middot; your function + self-check</td></tr>
+  </table>
+  <div class="callout c-amber"><div class="h">&#9888;&#65039; How we work</div>
+  Read steps 1&ndash;4 top to bottom; the code is short and each step shows what it prints. In step 5 you write one small function, then check yourself against the expected values &mdash; and the model answer at the very bottom of this page (very small print) if you get stuck.</div>
+</div>
+
+<div class="card-step">
+  <div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 1 / 5</div>
+  <div class="step-t">&#128293; One Sale, One Bill &mdash; <span style="color:#3B82F6;font-weight:400">COI-1</span></div>
+  <div class="callout c-blue"><div class="h">&#128161; Topics used</div>
+  Variables &amp; data types &middot; a dictionary as the price list &middot; operators &middot; paise-safe money (<code>round(x, 2)</code>)</div>
+<pre class="code"># One sale, one bill
+
+price = {
+    "lemonade":    40.00,
+    "cold coffee":  90.00,
+    "green juice": 75.50,
+}
+gst_rate = 5                              # percent
+
+customer = "Meera"
+item = "lemonade"
+qty = 2
+
+unit_price = price[item]
+subtotal = round(qty * unit_price, 2)
+total = round(subtotal + subtotal * gst_rate / 100, 2)
+
+print(f"Customer : {customer}")
+print(f"{qty} x {item} @ Rs {unit_price} = Rs {subtotal:.2f}")
+print(f"GST ({gst_rate}%) : Rs {subtotal * gst_rate / 100:.2f}")
+print(f"Total    : Rs {total:.2f}")</pre>
+  <div class="out-label">Output</div>
+<pre class="out">Customer : Meera
+2 x lemonade @ Rs 40.00 = Rs 80.00
+GST (5%) : Rs 4.00
+Total    : Rs 84.00</pre>
+</div>
+
+<div class="card-step">
+  <div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 2 / 5</div>
+  <div class="step-t">&#128294; All of the Day's Orders &mdash; <span style="color:#3B82F6;font-weight:400">COI-2</span></div>
+  <div class="callout c-blue"><div class="h">&#128161; Topics used</div>
+  List of dictionaries &mdash; one dictionary per order, all four orders in one list; read values with <code>orders[0]["customer"]</code></div>
+<pre class="code"># All of the day's orders
+
+orders = [
+    {"customer": "Meera", "item": "lemonade",    "qty": 2, "hour": 9},
+    {"customer": "Ravi",  "item": "cold coffee", "qty": 1, "hour": 12},
+    {"customer": "Meera", "item": "green juice", "qty": 1, "hour": 16},
+    {"customer": "Anil",  "item": "lemonade",    "qty": 3, "hour": 19},
+]
+
+print(len(orders), "orders today")
+print(orders[0]["customer"], "ordered", orders[0]["qty"], "x", orders[0]["item"])</pre>
+  <div class="out-label">Output</div>
+<pre class="out">4 orders today
+Meera ordered 2 x lemonade</pre>
+</div>
+
+<div class="card-step">
+  <div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 3 / 5</div>
+  <div class="step-t">&#128295; What Did We Sell? &mdash; <span style="color:#3B82F6;font-weight:400">COI-2</span></div>
+  <div class="callout c-blue"><div class="h">&#128161; Topics used</div>
+  Sets for unique values (duplicates drop away) &middot; membership with <code>in</code></div>
+<pre class="code"># What did we sell?
+
+items_sold = set()
+for order in orders:
+    items_sold.add(order["item"])
+
+print("Unique drinks:", sorted(items_sold))
+print("Was green juice sold?", "green juice" in items_sold)
+print("Was soda sold?", "soda" in items_sold)</pre>
+  <div class="out-label">Output</div>
+<pre class="out">Unique drinks: ['cold coffee', 'green juice', 'lemonade']
+Was green juice sold? True
+Was soda sold? False</pre>
+</div>
+
+<div class="card-step">
+  <div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 4 / 5</div>
+  <div class="step-t">&#128296; The Day's Report &mdash; <span style="color:#3B82F6;font-weight:400">COI-3</span></div>
+  <div class="callout c-blue"><div class="h">&#128161; Topics used</div>
+  <code>for</code> loops &middot; an <code>if</code> rule &middot; accumulators &middot; paise-safe money</div>
+  <div class="callout c-green"><div class="h">&#9989; The rule</div>
+  <b>Happy hour:</b> orders placed before 11 get <b>10% off</b>, then 5% GST on top.</div>
+<pre class="code"># The day's report: happy hour before 11, then GST, paise-safe
+
+HAPPY_UNTIL = 11        # orders before 11:00 get 10% off
+day_total = 0
+best_item = ""
+best_qty = 0
+
+for order in orders:
+    subtotal = round(order["qty"] * price[order["item"]], 2)
+    if order["hour"] < HAPPY_UNTIL:
+        subtotal = round(subtotal * 0.9, 2)
+    bill_amt = round(subtotal + subtotal * gst_rate / 100, 2)
+    day_total = round(day_total + bill_amt, 2)
+    print(f"{order['customer']:>6}  {order['qty']} x {order['item']}  Rs {bill_amt:.2f}")
+    if order["qty"] > best_qty:
+        best_item = order["item"]
+        best_qty = order["qty"]
+
+print()
+print("Orders       :", len(orders))
+print("Day's takings:", "Rs", f"{day_total:.2f}")
+print("Best-seller  :", best_item, f"({best_qty})")</pre>
+  <div class="out-label">Output</div>
+<pre class="out"> Meera  2 x lemonade  Rs 75.60
+  Ravi  1 x cold coffee  Rs 94.50
+ Meera  1 x green juice  Rs 79.28
+  Anil  3 x lemonade  Rs 126.00
+
+Orders       : 4
+Day's takings: Rs 375.38
+Best-seller  : lemonade (3)</pre>
+</div>
+
+<div class="card-step">
+  <div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 5 / 5</div>
+  <div class="step-t">&#128221; Make It Reusable: Your Function &mdash; <span style="color:#3B82F6;font-weight:400">COI-3</span></div>
+
+  <div class="callout c-blue"><div class="h">&#128161; Checkpoint (quick self-check)</div>
+  <ul>
+    <li>How many <b>unique</b> drinks were sold today? <details><summary>Show answer</summary>3 &mdash; lemonade, cold coffee, green juice</details></li>
+    <li>Which order did <b>not</b> get the happy-hour discount? <details><summary>Show answer</summary>Any order at 12 or later &mdash; the rule is <code>&lt; 11</code>, so Ravi's 12:00 order and Anil's 19:00 order are full price</details></li>
+    <li>Why do we <code>round(x, 2)</code> every money value? <details><summary>Show answer</summary>Money has exactly 2 decimal places (paise) &mdash; rounding keeps totals paise-safe</details></li>
+  </ul></div>
+
+  <div class="callout c-purple"><div class="h">&#9997;&#65039; Your turn</div>
+  Steps 1&ndash;4 did each order's bill <b>inside the loop</b>. Make it reusable: write <code>bill(order)</code> &mdash; it must <b>return</b> this order's paise-safe bill: subtotal, 10% off if <code>hour &lt; 11</code>, then 5% GST on top. One return value per order.<br><br>
+  <b>Self-check:</b> run your function on the 5 orders below and compare your answers.</div>
+
+  <table>
+    <tr><th>Order to bill</th><th>Your answer</th></tr>
+    <tr><td><code>bill(orders[0])</code> &mdash; Meera's lemonade at 9 am</td><td>&nbsp;</td></tr>
+    <tr><td><code>bill(orders[1])</code> &mdash; Ravi's cold coffee at 12 pm</td><td>&nbsp;</td></tr>
+    <tr><td><code>bill(orders[2])</code> &mdash; Meera's green juice at 4 pm</td><td>&nbsp;</td></tr>
+    <tr><td><code>bill(orders[3])</code> &mdash; Anil's lemonade at 7 pm</td><td>&nbsp;</td></tr>
+    <tr><td><code>bill(new_order)</code> &mdash; Kiran's cold coffee at 10 am<br><span style="color:var(--dim);font-size:12px"><code>new_order = {"customer": "Kiran", "item": "cold coffee", "qty": 2, "hour": 10}</code></span></td><td>&nbsp;</td></tr>
+  </table>
+
+  <div class="solution">
+    <div class="h">MODEL ANSWER</div>
+    <div class="note">Very small print on purpose &mdash; try the function yourself first (and use the checkpoint answers above if you get stuck). Compare, don't copy.</div>
+<pre>def bill(order):
+    subtotal = round(order["qty"] * price[order["item"]], 2)
+    if order["hour"] < HAPPY_UNTIL:
+        subtotal = round(subtotal * 0.9, 2)
+    return round(subtotal + subtotal * gst_rate / 100, 2)</pre>
+    <div class="lines">
+      Expected self-check answers: Meera's lemonade at 9 am &rarr; 75.6 &middot; Ravi's cold coffee at 12 pm &rarr; 94.5 &middot;
+      Meera's green juice at 4 pm &rarr; 79.28 &middot; Anil's lemonade at 7 pm &rarr; 126 &middot;
+      Kiran's new order at 10 am &rarr; 170.1.<br>
+      (75.6 comes from 80.00 &times; 0.9 = 72.00, plus 5% GST &rarr; 75.60. Each answer is paise-safe: rounded to 2 decimals.)
+    </div>
+  </div>
+</div>
+
+<footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
+</div>
+</body></html>

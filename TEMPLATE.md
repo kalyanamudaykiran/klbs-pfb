@@ -51,8 +51,9 @@ Labs are **not** rendered on the website. Each module ships:
 | `co{X}-labs.html` | Short instructions page: one amber **`Open in Colab`** button per notebook (`https://colab.research.google.com/drive/{FILE-ID}`, `target="_blank"`) + a dim one-line download fallback under each (`Download the file instead` → `co{X}-lab.ipynb` / `co{X}-tutorial.ipynb` with `download` attribute, for offline/Colab-down) + 3 numbered steps (open → run cells in order, YOUR TURN cells → `Save copy in Drive`) + "what's inside" summary |
 | `co{X}-lab.ipynb` | The Colab notebook: blank start, **zero pre-loaded outputs**, lecture walkthrough cells, `YOUR TURN` practical cells, optional auto-checker cell. Also uploaded to the course Google Drive (shared "anyone with the link – Viewer") — the Drive copy is the source the `Open in Colab` button points at |
 | `co{X}-tutorial.ipynb` | The Tutorial notebook (added 2026-11-18): a code-along build project with `YOUR TURN` case + auto-checker cell. Same hygiene rules, own Drive link on the same labs page |
+| `co{X}-case.html` | The Case Study page (added 2026-11-29, CO1: `co1-case.html`): a short, self-contained "complete-CO" story on a small data set that ties all of the module's COIs together, ending in one small function the student writes + the model answer at the very bottom of the page in small print. **No Colab, no Drive upload, no .ipynb** — the labs-page card links straight to this page (`Open the case`, no download fallback line). Sits **between** the Theory &amp; Practicals card and the Tutorial card |
 
-- A module may ship **one or two** notebooks (Theory & Practicals, and optionally a Tutorial); `co{X}-labs.html` carries one CTA card per notebook
+- A module may ship **one or two Colab notebooks** (Theory &amp; Practicals, and optionally a Tutorial) plus an optional **Case Study page** (`co{X}-case.html`); `co{X}-labs.html` carries one CTA card per item, ordered Theory &amp; Practicals → Case Study → Tutorial. The Case Study card links straight to its page (no Colab, no Drive, no download fallback)
 - The raw download is a **fallback only** — never the primary action
 - The CO1 executed lab record (`co1-lab.html`) stays on disk but is **not linked anywhere** — retired from the site
 - Index tiles: `<a class="btn ghost" href="co{X}-labs.html">Labs</a>`
@@ -195,6 +196,8 @@ For slides with a code panel + output panel side-by-side:
 | Theory deck | `co{X}-theory.html` |
 | Labs instructions page (Colab download + steps) | `co{X}-labs.html` |
 | Lab source notebook (the actual lab, downloaded & run in Colab) | `co{X}-lab.ipynb` |
+| Tutorial notebook (optional, Colab + Drive, own card on the labs page) | `co{X}-tutorial.ipynb` |
+| Case Study page (optional; direct link, no Colab/Drive; model answer in small print at the bottom) | `co{X}-case.html` |
 | Retired: executed lab record (CO1 only, unlinked — do not reuse the pattern) | `co1-lab.html` |
 | Intro deck (shared) | `intro.html` |
 | Module index | `index.html` |

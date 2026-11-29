@@ -71,7 +71,7 @@ footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
 <div class="wrap">
 <div class="kick0">CO1 &middot; LABS</div>
 <h1>CO1 Labs &mdash; run them in Google&nbsp;Colab</h1>
-<div class="sub">The labs for this module live in two Colab notebooks: <b style="color:var(--ink)">Theory &amp; Practicals</b> (lecture walkthroughs plus the graded lab blocks) and <b style="color:var(--ink)">Tutorial</b> (a code-along build of an invoice automation). Open them in Colab, work through the cells as the lectures progress. No installs, no setup &mdash; Colab runs Python 3 for you, free, in the browser.</div>
+<div class="sub">The labs for this module live in three places: <b style="color:var(--ink)">Theory &amp; Practicals</b> and <b style="color:var(--ink)">Tutorial</b> notebooks in Colab (lecture walkthroughs, graded lab blocks, and a code-along invoice build), plus a <b style="color:var(--ink)">Case Study</b> page &mdash; a short "one day at the juice stall" that ties all three COIs together on one screen. No installs, no setup &mdash; Colab runs Python 3 for you, free, in the browser.</div>
 
 <div class="dl-card">
   <div class="info">
@@ -81,6 +81,14 @@ footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
   <a class="btn" href="https://colab.research.google.com/drive/1zpiq14ZD6k69-BjAxwxEKjtEZlutXGev" target="_blank" rel="noopener">Open in Colab</a>
 </div>
 <p style="text-align:center;margin:-14px 0 26px;color:var(--dim);font-size:13px">Offline or Colab down? <a href="co1-lab.ipynb" download="CO1-Labs-Theory-Practicals.ipynb" style="color:var(--ink);text-decoration:underline">Download the file instead</a> and open it with <code style="font-family:'Courier New',monospace;color:var(--amber)">File &rarr; Open Notebook</code> in Colab.</p>
+
+<div class="dl-card">
+  <div class="info">
+    <div class="f">Case Study &mdash; one day at the juice stall &nbsp;<span style="color:var(--dim);font-weight:400">&middot; COI-1 &middot; COI-2 &middot; COI-3 &middot; self-checked</span></div>
+    <div class="m">A small, complete-<b>CO1</b> story on a tiny data set &mdash; 4 orders and one price list, in one place. One bill, the day&rsquo;s orders as a list of dictionaries, a set of what was sold, the day&rsquo;s report with a happy-hour rule, then one small function you write yourself. The model answer sits at the bottom of the page, in small print.</div>
+  </div>
+  <a class="btn" href="co1-case.html">Open the case</a>
+</div>
 
 <div class="dl-card">
   <div class="info">
@@ -94,7 +102,7 @@ footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
 <div class="step">
   <div class="n">1</div>
   <div><h2>Open a notebook</h2>
-  <p>Click <b style="color:var(--ink)">Open in Colab</b> on either card above. A free Google account is all you need &mdash; there is nothing to install. If Colab ever asks you to connect Drive, allow it; that is just Colab reaching the notebook.</p></div>
+  <p>Click <b style="color:var(--ink)">Open in Colab</b> on the Theory &amp; Practicals or Tutorial card. A free Google account is all you need &mdash; there is nothing to install. If Colab ever asks you to connect Drive, allow it; that is just Colab reaching the notebook. The <b style="color:var(--ink)">Case Study</b> card instead opens the case page directly &mdash; no login, no Colab.</p></div>
 </div>
 
 <div class="step">
@@ -113,11 +121,12 @@ footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
   <h2>WHAT IS INSIDE EACH FILE</h2>
   <ul>
     <li><b>Theory &amp; Practicals</b> &mdash; three COI walkthroughs: COI-1 business data types (dictionaries &amp; lists of dicts), COI-2 data structures (lists, dictionaries, tuples &amp; sets), COI-3 functions, clean code &amp; automation &mdash; each followed by its lab block, all with <code>YOUR TURN</code> cells</li>
+    <li><b>Case Study</b> &mdash; a one-page case, "One Day at the Juice Stall": a complete-CO1 story on 4 orders &mdash; one bill (COI-1), the day's orders as a list of dictionaries, a set of what was sold (COI-2), the day's report with a happy-hour rule, and one small <code>bill()</code> function you write yourself (COI-3); the model answer + self-check values sit at the bottom of the page in small print</li>
     <li><b>Tutorial</b> &mdash; one code-along project: invoice automation, from a single order to a discount rule to a daily sales summary, finishing with a multi-file case and an auto-checker cell that grades your function</li>
   </ul>
 </div>
 
-<div class="note">Tip: the notebooks follow the lecture order, so you can work on them <b style="color:var(--ink)">during</b> the week &mdash; do a lab block right after its lecture, then the tutorial once you know functions. Both are plain Python 3, so they also open in any local IDE (VS Code, Jupyter) if you ever need to work without Google.</div>
+<div class="note">Tip: the notebooks follow the lecture order, so you can work on them <b style="color:var(--ink)">during</b> the week &mdash; do a lab block right after its lecture, then the tutorial once you know functions. Both are plain Python 3, so they also open in any local IDE (VS Code, Jupyter) if you ever need to work without Google. The Case Study page needs no setup at all &mdash; just read it and write the one function.</div>
 
 <footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
 </div>
