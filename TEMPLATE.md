@@ -66,7 +66,8 @@ Labs are **not** rendered on the website. Each module ships:
 |---|---|
 | CO1 Theory & Practicals | `https://colab.research.google.com/drive/1zpiq14ZD6k69-BjAxwxEKjtEZlutXGev` |
 | CO1 Tutorial | `https://colab.research.google.com/drive/14Sc8HgOrB0bkZ7j0x2RxoCbFnIOSDARy` |
-| CO2 | _pending upload_ |
+| CO2 Theory & Practicals | `https://colab.research.google.com/drive/1NK2sRzwYnoiXMjXuJuntB_C7YFw4jKl7` |
+| CO2 Tutorial | `https://colab.research.google.com/drive/19htboXTkco_XmwUdXQU43moq7LEtfvjD` |
 | CO3–CO6 | _pending_ |
 
 When a new module's notebook is uploaded to Drive: share it "anyone with the link – Viewer", copy the link, add the row here, and use its ID in the `co{X}-labs.html` button.
@@ -203,6 +204,12 @@ For slides with a code panel + output panel side-by-side:
 | Retired: executed lab record (CO1 only, unlinked — do not reuse the pattern) | `co1-lab.html` |
 | Intro deck (shared) | `intro.html` |
 | Module index | `index.html` |
+
+**CO-level folder layout (locked 2026-11-29):** every module's pages and notebooks live in a `co{X}/` directory
+(`co1/co1-labs.html`, `co2/co2-lab.ipynb`, …). Only the shared pages — `index.html`, `intro.html` and this
+`TEMPLATE.md` — sit at the repo root. Links *inside* a `co{X}/` folder use `../index.html` for the hub;
+root pages link *into* a module as `co{X}/co{X}-….html`. Move-on-rebuild: when a module ships, create its
+folder and keep all its files together, so a downloaded repo reads one folder per CO.
 
 ---
 
