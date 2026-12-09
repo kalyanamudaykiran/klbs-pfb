@@ -575,7 +575,6 @@ by_cat["margin_pct"] = (by_cat["profit"] / by_cat["revenue"] * 100).round(1)</co
 
 <!-- ============================================================ -->
 <h2 class="sec" id="cases"><span class="no">CASE</span> Sample case studies &mdash; the question-paper pattern, new scenarios</h2>
-<p>These two cases are <b>new</b> &mdash; none of them appears in the question papers &mdash; but they run the exact same pattern the papers use: a short story, a small printed data set, and three questions worth <b>3 + 5 + 7 marks</b> in COI-1 &rarr; COI-2 &rarr; COI-3 order, each opened with the same verb style the papers use. Attempt all three questions of each case the way you would in the hall &mdash; on paper &mdash; before folding the model answers open. Every number quoted is the real output of the model answer run on the data set.</p>
 
 <h3><span class="tag">CASE 1 &middot; 15 MARKS</span> &ldquo;The Water Tanker&rsquo;s Weekly Sheet&rdquo;</h3>
 <p>The water-tanker operator runs four tankers &mdash; V1 through V4 &mdash; supplying three areas of the town, and every evening the attendant writes one line per van-day into the weekly sheet: the van, the area, the litres delivered, and the rate per litre. The week&rsquo;s sheet is short. West runs at forty a litre, East at forty-five, and South at fifty; one van switches areas mid-week, so the same van appears under two areas. The operator wants three answers for the month-end: the total revenue of each area, a premium flag on the high-rate van-days, and a van-by-area pivot of the money. The sheet is typed by hand, so a column may arrive as text &mdash; that must be checked before any arithmetic, or one label will quietly throw off the pivot.</p>
@@ -617,12 +616,18 @@ piv = tanker.pivot_table(index="area", columns="van",
 <!-- ============================================================ -->
 <h3><span class="tag">CASE 2 &middot; 15 MARKS</span> &ldquo;The Sports Club&rsquo;s Two Files&rdquo;</h3>
 <p>The small sports club keeps two short files. The first is the member roster: the member code, the name, and the membership tier. The second is the month&rsquo;s ticket sales: member code, visits, and the money collected. One member &mdash; a recent joiner &mdash; has not bought a ticket yet, so the sales file carries one fewer row than the roster, and the manager wants that person kept in the report at zero rather than dropped. The club wants one tidy per-member table joining the two files, a VIP flag on the heavy visitors, and the per-visit money. Nothing about the club&rsquo;s business changes &mdash; the point is combining two tables on the member code, labelling with a condition, and totalling the club off the joined frame.</p>
-<pre class="code"><code>members.csv                          tickets.csv
-member, name, tier                   member, visits, amount
-M1,    Arun,    Gold                 M1,  12,  3600
-M2,    Nila,    Silver               M2,   4,   600
-M3,    Karthik, Bronze              (none - no tickets this month)
-M4,    Divya,   Gold                 M4,  18,  5400</code></pre>
+<pre class="code"><code>members.csv
+member,name,tier
+M1,Arun,Gold
+M2,Nila,Silver
+M3,Karthik,Bronze
+M4,Divya,Gold
+
+tickets.csv
+member,visits,amount
+M1,12,3600
+M2,4,600
+M4,18,5400     <span class="cm">- M3 has no row: no tickets this month</span></code></pre>
 <ol>
 <li><b>Q1 &middot; 3 marks &middot; COI-1</b> &mdash; <b>Use</b> <code>read_csv</code> to load both files and audit them: print each frame&rsquo;s <code>shape</code> and <code>dtypes</code>, and note that the sales file has one fewer row than the roster &mdash; one member never bought a ticket this month.</li><li><b>Q2 &middot; 5 marks &middot; COI-2</b> &mdash; <b>Tag</b> a <code>vip</code> column on the sales frame with <code>np.where</code> (10 visits or more &rarr; <code>&quot;VIP&quot;</code>, else &rarr; <code>&quot;Regular&quot;</code>), and add a <code>per_visit</code> column (<code>amount / visits</code>).</li><li><b>Q3 &middot; 7 marks &middot; COI-3</b> &mdash; <b>Demonstrate</b> a <code>left</code> <code>merge</code> of the roster with the sales on <code>member</code>, fill the missing <code>visits</code>/<code>amount</code> with 0, and report the club&rsquo;s total visits and total money. The member with no sales row must still appear.</li>
 </ol>
