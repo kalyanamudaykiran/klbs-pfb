@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming for Business - CO3 Labs</title>
+<style>
+:root { --bg:#0F172A; --panel:#1E293B; --line:#2B3A55; --ink:#E2E8F0; --dim:#94A3B8; --amber:#F5B041; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { min-height:100%; }
+body { min-height:100vh; background:var(--bg); color:var(--ink); font-family:Arial,"Helvetica Neue",sans-serif;
+  display:flex; flex-direction:column; }
+header.top { flex-shrink:0; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 18px; background:rgba(15,23,42,.93); border-bottom:1px solid var(--line); }
+.brand { font-size:13px; letter-spacing:2px; color:var(--amber); font-weight:700; }
+.crumb { font-size:13px; color:var(--dim); }
+.crumb a { color:var(--dim); text-decoration:none; }
+.crumb a:hover { color:var(--ink); }
+.top .grow { flex:1; }
+.btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  background:var(--amber); color:#14213D; font-weight:700; font-size:14px;
+  padding:8px 18px; border-radius:8px; border:0; cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.btn.ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+.wrap { max-width:880px; width:94%; margin:0 auto; padding:34px 0 48px; flex:1; }
+.kick0 { color:var(--amber); font-weight:700; letter-spacing:3px; font-size:13px; }
+h1 { font-size:36px; line-height:1.15; margin:10px 0 6px; }
+.sub { color:var(--dim); font-size:16px; margin-bottom:30px; line-height:1.55; }
+
+.dl-card { background:linear-gradient(90deg,#1E293B 0%,#172554 100%); border:1px solid #3B82F6;
+  border-radius:12px; padding:22px 24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:30px; }
+.dl-card .info { flex:1; min-width:240px; }
+.dl-card .f { font-size:19px; font-weight:700; }
+.dl-card .m { color:var(--dim); font-size:14px; margin-top:4px; line-height:1.5; }
+
+.step { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:12px; display:flex; gap:14px; }
+.step .n { background:var(--amber); color:#14213D; font-weight:700; width:32px; height:32px;
+  border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:15px; }
+.step h2 { font-size:15px; margin-bottom:3px; }
+.step p { color:var(--dim); font-size:14px; line-height:1.55; }
+.step code { font-family:'Courier New',monospace; font-size:13px; color:var(--amber); }
+
+.contents { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:18px 20px; margin-top:26px; }
+.contents h2 { font-size:13px; letter-spacing:2px; color:var(--amber); margin-bottom:12px; }
+.contents ul { list-style:none; }
+.contents li { color:var(--dim); font-size:14px; line-height:1.7; padding-left:18px; position:relative; margin-bottom:6px; }
+.contents li::before { content:"\00b7"; position:absolute; left:0; color:var(--amber); }
+.contents li b { color:var(--ink); font-weight:700; }
+.contents li code { font-family:'Courier New',monospace; font-size:12.5px; color:var(--amber); }
+.contents a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--amber); }
+
+.note { margin-top:26px; border-left:4px solid var(--amber); background:rgba(245,176,65,.08);
+  border-radius:0 8px 8px 0; padding:14px 16px; color:var(--dim); font-size:14px; line-height:1.6; }
+
+footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
+  border-top:1px solid var(--line); padding-top:16px; }
+
+@media (max-width:520px) {
+  h1 { font-size:28px; }
+  .step { flex-direction:column; gap:8px; }
+}
+</style></head>
+<body>
+<header class="top">
+  <div class="brand">PFBS &middot; 26MB5207E</div>
+  <div class="crumb"><a href="../index.html">Course</a> &nbsp;/&nbsp; CO3 Labs</div>
+  <div class="grow"></div>
+  <a class="btn ghost" href="co3-notes.html">Notes</a>
+  <a class="btn ghost" href="../index.html">All modules</a>
+</header>
+
+<div class="wrap">
+<div class="kick0">CO3 &middot; LABS</div>
+<h1>CO3 Labs &mdash; run them in Google&nbsp;Colab</h1>
+<div class="sub">The labs for this module live in two places: <b style="color:var(--ink)">Theory &amp; Practicals</b> and <b style="color:var(--ink)">Tutorial</b> notebooks in Colab. They all work on <b style="color:var(--ink)">one retail-chain SQLite database</b> &mdash; seven tables, five thousand orders &mdash; so you can practise <code style="font-family:'Courier New',monospace;color:var(--amber)">SELECT</code>, <code style="font-family:'Courier New',monospace;color:var(--amber)">WHERE</code>, joins, <code style="font-family:'Courier New',monospace;color:var(--amber)">GROUP BY</code> and window functions on real rows. No installs: the first <b style="color:var(--ink)">SETUP</b> cell builds the database for you, free, in the browser.</div>
+
+<div class="dl-card">
+  <div class="info">
+    <div class="f">Theory &amp; Practicals &mdash; lecture walkthroughs &amp; labs &nbsp;<span style="color:var(--dim);font-weight:400">&middot; COI-1 &middot; COI-2 &middot; COI-3</span></div>
+    <div class="m">Three lecture walkthroughs &mdash; tables, keys &amp; <b>SELECT/WHERE</b> (Lecture 1), <b>aggregations &amp; joins</b> (Lecture 2), <b>subqueries, CTEs &amp; window functions</b> (Lecture 3) &mdash; each followed by its practical block of four graded exercises. Every <code style="font-family:'Courier New',monospace;color:var(--amber)">YOUR TURN</code> query is yours to write.</div>
+  </div>
+  <a class="btn" href="https://colab.research.google.com/drive/1GMbYbr6ngDvoeD4-mWZ028XzOkVP7S8g" target="_blank" rel="noopener">Open in Colab</a>
+</div>
+<p style="text-align:center;margin:-14px 0 26px;color:var(--dim);font-size:13px">Offline or Colab down? <a href="co3-lab.ipynb" download="CO3-Labs-Theory-Practicals.ipynb" style="color:var(--ink);text-decoration:underline">Download the file instead</a> and open it with <code style="font-family:'Courier New',monospace;color:var(--amber)">File &rarr; Upload Notebook</code> in Colab.</p>
+
+<div class="dl-card">
+  <div class="info">
+    <div class="f">Tutorial &mdash; a management brief answered in SQL &nbsp;<span style="color:var(--dim);font-weight:400">&middot; code-along</span></div>
+    <div class="m">One running brief &mdash; six stages from &ldquo;how big is the business&rdquo; to the executive summary &mdash; then a final valuation you answer yourself: write the <code style="font-family:'Courier New',monospace;color:var(--amber)">WITH</code> query that ranks the top three customers by spend, and let the auto-checker grade it.</div>
+  </div>
+  <a class="btn" href="https://colab.research.google.com/drive/1COwBmX-CdQqkEas_XJQcoDydLTN9bzKJ" target="_blank" rel="noopener">Open in Colab</a>
+</div>
+<p style="text-align:center;margin:-14px 0 30px;color:var(--dim);font-size:13px">Offline or Colab down? <a href="co3-tutorial.ipynb" download="CO3-Tutorial.ipynb" style="color:var(--ink);text-decoration:underline">Download the file instead</a> and open it with <code style="font-family:'Courier New',monospace;color:var(--amber)">File &rarr; Upload Notebook</code> in Colab.</p>
+
+<div class="contents">
+  <h2>WHAT IS INSIDE EACH FILE</h2>
+  <ul>
+    <li><b>Theory &amp; Practicals</b> &mdash; three lecture walkthroughs in COI order: <b>COI-1</b> tables, keys &amp; ER diagram plus <code>SELECT</code>/<code>DISTINCT</code>/<code>AS</code>; <b>COI-2</b> <code>WHERE</code> filters (<code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, <code>IS NULL</code>), <code>ORDER BY</code>/<code>LIMIT</code> and <code>CASE WHEN</code>; <b>COI-3</b> <code>INNER</code>/<code>LEFT</code> joins with <code>GROUP BY</code> &amp; <code>HAVING</code> &mdash; each lecture closed by a practical block of four <code>YOUR TURN</code> queries</li>
+    <li><b>Tutorial</b> &mdash; a six-stage management brief answered end to end in SQL, finishing with your own top-3 customer-spend query (<code>WITH</code> + <code>RANK()</code>) and an auto-checker cell that scores it out of five</li>
+    <li><b>The retail database</b> &mdash; seven tables: <a href="data/retail.db" download><code style="font-family:'Courier New',monospace;color:var(--amber)">retail.db</code></a> (the SQLite file) and <a href="data/retail_setup.sql" download><code style="font-family:'Courier New',monospace;color:var(--amber)">retail_setup.sql</code></a> (the build script). The notebooks create the same database themselves in Colab, so these are for looking at the data in DBeaver or any other tool</li>
+  </ul>
+</div>
+
+<div class="step">
+  <div class="n">1</div>
+  <div><h2>Open a notebook</h2>
+  <p>Click <b style="color:var(--ink)">Open in Colab</b> on the Theory &amp; Practicals or Tutorial card. A free Google account is all you need &mdash; there is nothing to install. The first <b style="color:var(--ink)">SETUP</b> cell builds <code>retail.db</code> and defines the <code>sql()</code> helper in one go, so after that the notebook takes care of itself. If you prefer DBeaver, open <code>retail.db</code> from the data files above instead.</p></div>
+</div>
+
+<div class="step">
+  <div class="n">2</div>
+  <div><h2>Run cell by cell, in order</h2>
+  <p>Click a cell and press <b style="color:var(--ink)">&#9654; Run</b> (or <code>Cmd/Ctrl + Enter</code>). Walkthrough cells show the demo; when you reach a cell marked <code>YOUR TURN</code>, write the SQL yourself and run it before moving on. In the Tutorial, write your query into <code>student_query</code> and run the auto-checker below it to see your score.</p></div>
+</div>
+
+<div class="step">
+  <div class="n">3</div>
+  <div><h2>Keep your record</h2>
+  <p>Before you close, choose <code>File &rarr; Save copy in Drive</code>. Your saved copy with your answers is your lab record for the module.</p></div>
+</div>
+
+<div class="note">Tip: the notebooks follow the lecture order, so you can work on them <b style="color:var(--ink)">during</b> the week &mdash; do a practical block right after its lecture, then the Tutorial once you can chain a <code>WITH</code> query and a window function. Everything is plain SQL against one SQLite database, so it also runs in DBeaver, SQLite Studio or the command line if you ever need to work without Google.</div>
+
+<footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
+</div>
+</body></html>

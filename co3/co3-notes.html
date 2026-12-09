@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming for Business - CO3 Exam Notes</title>
+<style>
+:root { --bg:#0F172A; --panel:#1E293B; --panel2:#172554; --line:#2B3A55; --ink:#E2E8F0; --dim:#94A3B8; --amber:#F5B041; --rust:#C2570C; --ok:#5EEAD4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { min-height:100%; scroll-behavior:smooth; }
+body { min-height:100vh; background:var(--bg); color:var(--ink); font-family:Arial,"Helvetica Neue",sans-serif; }
+
+header.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 18px; background:rgba(15,23,42,.96); border-bottom:1px solid var(--line); }
+.brand { font-size:13px; letter-spacing:2px; color:var(--amber); font-weight:700; }
+.crumb { font-size:13px; color:var(--dim); }
+.crumb a { color:var(--dim); text-decoration:none; }
+.crumb a:hover { color:var(--ink); }
+.top .grow { flex:1; }
+.btn { display:inline-flex; align-items:center; text-decoration:none;
+  background:var(--amber); color:#14213D; font-size:13px;
+  padding:7px 15px; border-radius:7px; border:0; cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.btn.ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+.layout { max-width:1240px; margin:0 auto; padding:28px 18px 40px;
+  display:grid; grid-template-columns:250px minmax(0,1fr); gap:30px; align-items:start; }
+
+/* ---- TOC ---- */
+.toc { position:sticky; top:64px; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; font-size:13px; }
+.toc h2 { font-size:11px; letter-spacing:2.5px; color:var(--amber); margin-bottom:10px; }
+.toc a { display:block; color:var(--dim); text-decoration:none; padding:3px 0; line-height:1.4; }
+.toc a:hover { color:var(--amber); }
+.toc a.l1 { color:var(--ink); font-weight:700; margin-top:9px; }
+.toc a.l2 { padding-left:14px; }
+
+/* ---- content ---- */
+.content { max-width:860px; }
+.kick0 { color:var(--amber); font-weight:700; letter-spacing:3px; font-size:13px; }
+h1 { font-size:34px; line-height:1.2; margin:10px 0 8px; }
+.sub { color:var(--dim); font-size:15px; line-height:1.6; margin-bottom:18px; }
+
+.chips { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 26px; }
+.chip { display:inline-flex; align-items:center; gap:6px; background:var(--panel); border:1px solid var(--line);
+  color:var(--ink); font-size:12px; font-weight:700; letter-spacing:.5px; padding:7px 13px; border-radius:20px;
+  text-decoration:none; }
+.chip:hover { border-color:var(--amber); color:var(--amber); }
+
+h2.sec { font-size:24px; color:#FFFFFF; margin:44px 0 4px; padding-top:22px; border-top:2px solid var(--line);
+  display:flex; align-items:baseline; gap:10px; }
+h2.sec .no { color:var(--amber); font-size:14px; font-weight:700; letter-spacing:2px; }
+h3 { font-size:19px; color:#FFFFFF; margin:30px 0 8px; }
+h3 .tag { font-size:11px; letter-spacing:1.5px; color:var(--amber); font-weight:700; display:block; margin-bottom:3px; }
+p { color:var(--ink); font-size:14.5px; line-height:1.65; margin:8px 0; }
+p + p { margin-top:10px; }
+ul, ol { margin:8px 0 10px 20px; }
+li { color:var(--ink); font-size:14.5px; line-height:1.6; margin:5px 0; }
+li b, p b { color:#FFFFFF; }
+
+code { font-family:"Courier New",Consolas,monospace; font-size:12.5px; color:var(--amber);
+  background:rgba(245,176,65,.09); padding:1px 5px; border-radius:4px; }
+pre.code { background:#0B1120; border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+  overflow-x:auto; margin:12px 0; font-size:13px; line-height:1.55; }
+pre.code code { background:none; padding:0; color:#D7DEEA; font-family:"Courier New",Consolas,monospace; font-size:13px; }
+pre.code .cm { color:#64748B; }
+pre.code .kw { color:#93C5FD; }
+pre.code .out { color:var(--ok); }
+
+.callout { border-left:4px solid var(--amber); background:rgba(245,176,65,.07); border-radius:0 10px 10px 0;
+  padding:12px 16px; margin:14px 0; }
+.callout .ttl { color:var(--amber); font-weight:700; font-size:12px; letter-spacing:1.5px; margin-bottom:5px; }
+.callout p, .callout li { font-size:14px; }
+.warn { border-left-color:var(--rust); background:rgba(194,87,12,.08); }
+.warn .ttl { color:var(--rust); }
+
+.tbl { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+.tbl th { background:var(--panel2); color:var(--amber); text-align:left; padding:8px 11px;
+  font-size:12px; letter-spacing:.5px; border:1px solid var(--line); }
+.tbl td { padding:8px 11px; border:1px solid var(--line); color:var(--ink); line-height:1.5; vertical-align:top; }
+.tbl td code, .tbl th code { white-space:nowrap; }
+
+.qc { background:var(--panel); border:1px solid var(--line); border-radius:10px; margin:10px 0; overflow:hidden; }
+.qc summary { cursor:pointer; padding:11px 15px; font-size:14px; font-weight:700; color:var(--ink); list-style:none; }
+.qc summary:hover { color:var(--amber); }
+.qc summary::before { content:"?"; display:inline-flex; width:20px; height:20px; margin-right:9px;
+  background:var(--amber); color:#14213D; border-radius:50%; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; }
+.qc[open] summary { border-bottom:1px solid var(--line); color:var(--amber); }
+.qc .ans { padding:12px 15px; }
+.qc .ans .lbl { color:var(--ok); font-size:11px; letter-spacing:2px; font-weight:700; margin-bottom:5px; }
+
+.two { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+.two .box { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.two .box h4 { font-size:12px; letter-spacing:1.5px; color:var(--amber); margin-bottom:6px; }
+.two .box.bad h4 { color:var(--rust); }
+.two .box li { font-size:13px; }
+
+footer { margin-top:44px; color:var(--dim); font-size:13px; line-height:1.7;
+  border-top:1px solid var(--line); padding-top:16px; }
+footer b { color:var(--ink); }
+
+@media (max-width:940px) {
+  .layout { grid-template-columns:1fr; gap:0; }
+  .toc { position:static; margin-bottom:20px; }
+  .two { grid-template-columns:1fr; }
+  h1 { font-size:28px; }
+}
+</style></head>
+<body>
+
+<header class="top">
+  <div class="brand">PFBS &middot; 26MB5207E</div>
+  <div class="crumb"><a href="../index.html">Course</a> &nbsp;/&nbsp; CO3 Notes</div>
+  <div class="grow"></div>
+  <a class="btn ghost" href="co3-theory.html">Slides</a>
+  <a class="btn ghost" href="co3-labs.html">Labs</a>
+  <a class="btn ghost" href="../index.html">All modules</a>
+</header>
+
+<div class="layout">
+<aside class="toc" id="top">
+  <h2>ON THIS PAGE</h2>
+  <a class="l1" href="#what">What CO3 covers</a>
+  <a class="l1" href="#coi1">COI-1 &middot; Tables, Keys &amp; SELECT</a>
+  <a class="l2" href="#s11">Databases, tables &amp; NULL</a>
+  <a class="l2" href="#s12">Keys &mdash; PK, FK &amp; friends</a>
+  <a class="l2" href="#s13">Relationships &amp; the ER diagram</a>
+  <a class="l2" href="#s14">SELECT, DISTINCT &amp; AS</a>
+  <a class="l1" href="#coi2">COI-2 &middot; WHERE, ORDER BY &amp; CASE</a>
+  <a class="l2" href="#s21">WHERE basics</a>
+  <a class="l2" href="#s22">BETWEEN, IN, LIKE, IS NULL</a>
+  <a class="l2" href="#s23">ORDER BY &amp; LIMIT</a>
+  <a class="l2" href="#s24">CASE WHEN</a>
+  <a class="l1" href="#coi3">COI-3 &middot; Joins, Aggregation &amp; CTEs</a>
+  <a class="l2" href="#s31">Aggregate functions</a>
+  <a class="l2" href="#s32">GROUP BY &amp; HAVING</a>
+  <a class="l2" href="#s33">INNER JOIN vs LEFT JOIN</a>
+  <a class="l2" href="#s34">Self-joins</a>
+  <a class="l2" href="#s35">Subqueries, CTEs &amp; window functions</a>
+  <a class="l2" href="#s36">AI SQL generation</a>
+  <a class="l1" href="#exam">Exam focus</a>
+  <a class="l1" href="#cheat">Cheat sheets</a>
+  <a class="l1" href="#final">CO3 final checklist</a>
+  <a class="l1" href="#practice">Practice questions</a>
+</aside>
+
+<div class="content">
+<div class="kick0">CO3 &middot; EXAM NOTES</div>
+<h1>CO3 Exam Notes &mdash; Relational Data &amp; SQL</h1>
+<div class="sub">Every concept from the 56 lecture slides and the syllabus outcome indicators &mdash; organised for the mid-term (descriptive) paper, where CO3 sits alongside CO1 and CO2 at 15 marks each, and for the end-semester paper, which re-tests it at 25 marks. Worked examples carry their real outputs on the module&rsquo;s retail database; quick-check questions fold open to reveal answers. Do the quick checks <b style="color:var(--ink)">before</b> you open them: predicting the result is the exam skill itself.</div>
+
+<div class="chips">
+  <a class="chip" href="co3-theory.html">Slides &rarr;</a>
+  <a class="chip" href="co3-labs.html">Labs &rarr;</a>
+  <a class="chip" href="#exam">Exam focus &darr;</a>
+  <a class="chip" href="#cheat">Cheat sheets &darr;</a>
+  <a class="chip" href="#top">Back to top &uarr;</a>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="what"><span class="no">00</span> What CO3 covers</h2>
+<p>The module works on <b>one retail-chain database, used all week</b>: <code>retail.db</code>, a SQLite file with seven tables &mdash; <code>categories</code> (12), <code>products</code> (1,040), <code>stores</code> (25), <code>employees</code> (1,094), <code>customers</code> (1,200), <code>orders</code> (5,000) and <code>order_items</code> (10,956) &mdash; with sales from 1&nbsp;January&nbsp;2025 to 30&nbsp;September&nbsp;2026. The SETUP cell in every notebook builds it for you; in DBeaver you open the file or run <code>retail_setup.sql</code>.</p>
+
+<table class="tbl">
+  <tr><th>Outcome indicator</th><th>What you can do at the end</th></tr>
+  <tr><td><b>COI-1</b> &mdash; relational data &amp; first queries</td><td>Explain tables, rows, columns, cells and <code>NULL</code>; name primary/foreign keys and how they link tables; read a business ER diagram; write <code>SELECT</code> with <code>DISTINCT</code> and <code>AS</code></td></tr>
+  <tr><td><b>COI-2</b> &mdash; filtering &amp; sorting</td><td>Filter rows with <code>WHERE</code> &mdash; <code>=</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, <code>IS NULL</code>, <code>AND/OR/NOT</code>; sort with <code>ORDER BY</code>/<code>LIMIT</code>; classify rows with <code>CASE WHEN</code></td></tr>
+  <tr><td><b>COI-3</b> &mdash; joins, aggregation &amp; AI SQL</td><td>Combine tables with <code>INNER</code> and <code>LEFT</code> JOIN; summarise with aggregates, <code>GROUP BY</code> and <code>HAVING</code>; build multi-step answers with subqueries, <code>WITH</code> (CTEs) and window functions; use an AI assistant to generate a query, then check and fix it</td></tr>
+</table>
+
+<div class="callout"><div class="ttl">EXAM MAP</div>
+<p>CO3 is examined in the <b>mid-term (descriptive)</b> paper &mdash; 45 marks total, <b>15 marks per CO</b>, 90 minutes &mdash; and re-tested in the <b>end-semester</b> paper, where CO3 carries <b>25 marks</b> of 90. Expect a short case story, a printed schema or a small table, and a request for <b>one</b> query: a filter, a sorted top-N, a joined report, or a grouped summary &mdash; usually with an &ldquo;explain why&rdquo; or a &ldquo;what goes wrong&rdquo; clause. Every quick check on this page is written in that shape. All the numbers quoted are the real outputs on the module&rsquo;s database.</p></div>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="coi1"><span class="no">COI-1</span> Tables, keys &amp; your first SELECT</h2>
+
+<h3 id="s11"><span class="tag">1.1</span> Database, DBMS, RDBMS, SQL &mdash; and what <code>NULL</code> really is</h3>
+<p>Keep the four terms straight: a <b>database</b> is the data; the <b>DBMS</b> is the software that serves it; an <b>RDBMS</b> keeps it in <b>tables linked by keys</b>; <b>SQL</b> is the language you use to ask questions. SQLite is an RDBMS that keeps the whole thing in one file &mdash; <code>retail.db</code> is the entire database, no server needed.</p>
+<p><code>NULL</code> is a <b>missing value &mdash; unknown, not zero, not blank</b>. It is the number one source of wrong answers in this module: <code>customer_id = NULL</code> is never true; you need <code>IS NULL</code>. On our data there are <b>7 customers with no city</b> and <b>50 orders with no payment mode</b>.</p>
+<pre class="code"><code>SELECT sqlite_version();                      <span class="cm">-- 3.53.x : which RDBMS are we talking to</span>
+SELECT * FROM customers
+WHERE customer_id = <span class="kw">'C0002'</span>;               <span class="cm">-- loyalty_tier comes back NULL, not ""</span></code></pre>
+
+<h3 id="s12"><span class="tag">1.2</span> Keys &mdash; primary, candidate, secondary, foreign, composite, surrogate</h3>
+<table class="tbl">
+  <tr><th>Key</th><th>What it is</th><th>In our database</th></tr>
+  <tr><td><b>Candidate key</b></td><td>Any column that <i>could</i> identify a row uniquely</td><td><code>customer_id</code>, <code>email</code> (mostly)</td></tr>
+  <tr><td><b>Primary key</b></td><td>The chosen candidate: unique, never NULL, never changes</td><td><code>customers.customer_id</code> &mdash; 1,200 rows, 1,200 distinct</td></tr>
+  <tr><td><b>Foreign key</b></td><td>A column holding <b>another table&rsquo;s PK</b></td><td><code>orders.customer_id</code>, <code>order_items.order_id</code></td></tr>
+  <tr><td><b>Composite key</b></td><td>Two or more columns together</td><td><code>(order_id, product_id)</code> &mdash; <code>order_id</code> alone repeats</td></tr>
+  <tr><td><b>Surrogate key</b></td><td>A made-up ID with no business meaning</td><td><code>order_item_id</code></td></tr>
+</table>
+<p>The exam test for &ldquo;is this a good key?&rdquo; is comparing two counts:</p>
+<pre class="code"><code>SELECT COUNT(*) AS rows_in_table,
+       COUNT(DISTINCT customer_id) AS distinct_ids
+FROM customers;
+<span class="out">-- rows_in_table = 1200, distinct_ids = 1200 : same, so customer_id is a key</span>
+<span class="out">-- COUNT(DISTINCT city) = 29 : repeats, so city can never be a key</span></code></pre>
+<p>And the index story: <code>EXPLAIN QUERY PLAN</code> shows <b>SCAN</b> without an index and <b>SEARCH</b> with one. Indexes make lookups fast; you index columns you search <i>by</i>, not columns you merely store.</p>
+
+<h3 id="s13"><span class="tag">1.3</span> Relationships &amp; the ER diagram</h3>
+<p><code>customers &mdash;1:N&mdash; orders &mdash;1:N&mdash; order_items &mdash;N:1&mdash; products &mdash;N:1&mdash; categories</code>. The foreign key always sits on the <b>many</b> side; the many-to-many between orders and products is broken by the junction table <code>order_items</code>. One shape that surprises people: <code>employees.manager_id</code> points back at <code>employees.employee_id</code> &mdash; a <b>self-reference</b> (an employee&rsquo;s manager is also an employee). Reading the ER diagram means: entity boxes, attribute lists, and 1:N lines with the crow&rsquo;s foot on the many side.</p>
+
+<details class="qc"><summary>What do <code>COUNT(*)</code> and <code>COUNT(DISTINCT customer_id)</code> on <code>customers</code> tell you?</summary>
+<div class="ans"><div class="lbl">ANSWER</div><p>Both come back <b>1,200</b> &mdash; every customer_id is different, so it qualifies as a primary key. A column whose distinct count is far lower than the row count (city: 29) can never identify a row on its own.</p></div></details>
+<details class="qc"><summary>Why is <code>customer_id = NULL</code> the wrong way to find customers with a missing id?</summary>
+<div class="ans"><div class="lbl">ANSWER</div><p><code>= NULL</code> evaluates to NULL (not true) for every row, so it matches nothing. Missing values are tested with <code>IS NULL</code> / <code>IS NOT NULL</code>. (Our primary key can never actually be NULL, but the rule is what the paper tests.)</p></div></details>
+
+<h3 id="s14"><span class="tag">1.4</span> <code>SELECT</code>, <code>DISTINCT</code> and <code>AS</code></h3>
+<pre class="code"><code>SELECT customer_name, city        <span class="cm">-- pick the columns you want, not *</span>
+FROM customers
+LIMIT 5;
+
+SELECT DISTINCT city              <span class="cm">-- one row per different value</span>
+FROM customers;                   <span class="out">-- 29 cities out of 1200 customers</span>
+
+SELECT o.order_date, o.payment_mode, c.city
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id   <span class="cm">-- see 3.3</span></code></pre>
+<p>Three habits that score: never select <code>*</code> in an answer; give a confusing column a name with <code>AS</code> (<code>SUM(qty*p) AS revenue</code>); and when a table name appears in two places, prefix the column (<code>o.order_date</code> vs <code>stores.opened_date</code> &mdash; both have dates).</p>
+
+<details class="qc"><summary>What does <code>SELECT DISTINCT city FROM customers</code> return, and what does the row with no city look like?</summary>
+<div class="ans"><div class="lbl">ANSWER</div><p>28 named cities plus one <b>NULL row</b> &mdash; the 7 customers with no city still count as &ldquo;a distinct value&rdquo; in the set. So <code>DISTINCT</code> on a column with gaps gives 29 rows total.</p></div></details>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="coi2"><span class="no">COI-2</span> WHERE, ORDER BY &amp; CASE WHEN</h2>
+
+<h3 id="s21"><span class="tag">2.1</span> <code>WHERE</code> &mdash; the basic shape and the order of evaluation</h3>
+<p>Every <code>SELECT</code> follows the same order: <code>FROM</code> &rarr; <code>JOIN</code> &rarr; <code>WHERE</code> &rarr; <code>GROUP BY</code> &rarr; <code>HAVING</code> &rarr; <code>SELECT</code> &rarr; <code>ORDER BY</code> &rarr; <code>LIMIT</code>. Wherever a question asks &ldquo;what order does the engine use?&rdquo;, that line is the answer &mdash; it is why you cannot filter on an alias inside <code>WHERE</code>.</p>
+<pre class="code"><code>SELECT order_id, order_date, customer_id
+FROM orders
+WHERE payment_mode = <span class="kw">'Wallet'</span>
+  AND store_id = <span class="kw">'S05'</span>
+  AND order_date BETWEEN <span class="kw">'2026-03-01'</span> AND <span class="kw">'2026-03-31'</span>;
+<span class="out">-- exactly one order on our data: 13422, 2026-03-17, customer C0532</span></code></pre>
+
+<h3 id="s22"><span class="tag">2.2</span> <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, <code>IS NULL</code> &mdash; the four filters the paper loves</h3>
+<table class="tbl">
+  <tr><th>Filter</th><th>Shape</th><th>On our data</th></tr>
+  <tr><td><code>BETWEEN a AND b</code></td><td>inclusive on both ends</td><td>orders in March 2026 &mdash; no month-crossing surprises</td></tr>
+  <tr><td><code>IN (x, y, z)</code></td><td>shorthand for several <code>=</code></td><td><code>payment_mode IN ('UPI','Wallet')</code> &rarr; <b>2,521</b> of 5,000 orders</td></tr>
+  <tr><td><code>LIKE '%ur'</code></td><td><code>%</code> any run, <code>_</code> exactly one character</td><td>cities ending &ldquo;ur&rdquo; &mdash; Mumbai, Bhubaneswar, Coimbatore&hellip;</td></tr>
+  <tr><td><code>IS NULL</code></td><td>the only test for missing</td><td><code>city IS NULL</code> &rarr; <b>7</b> customers</td></tr>
+</table>
+<p><code>NOT</code> inverts &mdash; but <b><code>NOT ... LIKE</code> does not catch NULLs</b>: a NULL city is &ldquo;not like anything&rdquo; in a way SQL refuses to call TRUE. Add <code>OR city IS NULL</code> when you mean it.</p>
+
+<h3 id="s23"><span class="tag">2.3</span> <code>ORDER BY</code> &amp; <code>LIMIT</code> &mdash; top-N is the pattern</h3>
+<pre class="code"><code>SELECT product_name, list_price
+FROM products
+WHERE category_id = 3
+ORDER BY list_price
+LIMIT 5;
+<span class="out">-- Terra Phone Stand (Value Pack) 168 &middot; Maple &hellip; 178 &middot; Aria &hellip; 206 &middot; Kiwi Water Bottle 212 &middot; Nova &hellip; 212</span></code></pre>
+<p>Top-N = <code>ORDER BY ... DESC LIMIT n</code>. Direction is per-column: <code>ORDER BY store_id, order_date DESC</code> &mdash; first ascending, then descending. Remember <code>LIMIT</code> comes <i>last</i>, after the sort &mdash; it takes the first n rows of the sorted result.</p>
+
+<h3 id="s24"><span class="tag">2.4</span> <code>CASE WHEN</code> &mdash; the in-SQL if/else</h3>
+<pre class="code"><code>SELECT CASE
+         WHEN loyalty_tier IS NULL THEN <span class="kw">'Not enrolled'</span>
+         WHEN loyalty_tier = <span class="kw">'Gold'</span>   THEN <span class="kw">'Premium'</span>
+         ELSE <span class="kw">'Standard'</span>
+       END AS tier,
+       COUNT(*) AS customers
+FROM customers
+GROUP BY 1
+ORDER BY 2 DESC;
+<span class="out">-- Not enrolled 523 &middot; Standard 570 (Bronze+Silver) &middot; Premium 107</span></code></pre>
+<p><code>CASE</code> is the SQL equivalent of <code>if/elif/else</code> from CO1 &mdash; the paper links the two deliberately. It can sit in <code>SELECT</code> (label each row) or inside aggregates: <code>SUM(CASE WHEN x THEN 1 ELSE 0 END)</code> counts the rows that match <b>inside a group</b>.</p>
+
+<details class="qc"><summary>How many orders paid by UPI or Wallet on our data?</summary>
+<div class="ans"><div class="lbl">ANSWER</div><p><b>2,521</b> &mdash; UPI 2,250 + Wallet 271. Payment modes overall: UPI 2,250 &middot; Card 1,438 &middot; Cash 991 &middot; Wallet 271 &middot; and <b>50 orders with no payment mode at all</b> (NULL), which a <code>WHERE payment_mode IN (...)</code> silently leaves out.</p></div></details>
+<details class="qc"><summary>The paper shows a table where the top of <code>ORDER BY price DESC LIMIT 3</code> is wrong &mdash; what is the most common cause?</summary>
+<div class="ans"><div class="lbl">ANSWER</div><p>The filter ran <b>after</b> the limit &mdash; <code>LIMIT</code> applies to the sorted whole. Or the column held text (&ldquo;90&rdquo; sorts after &ldquo;150&rdquo;) &mdash; check the data type before trusting an order.</p></div></details>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="coi3"><span class="no">COI-3</span> Joins, aggregation &amp; CTEs</h2>
+
+<h3 id="s31"><span class="tag">3.1</span> Aggregates &mdash; one answer from many rows</h3>
+<p><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> collapse a set of rows into one value; <code>COUNT(DISTINCT x)</code> counts the different values. The two habits: revenue is <code>SUM(quantity * unit_price)</code> computed <b>across tables</b> (quantity on one side, price on the other), and an aggregate over nothing returns <b>NULL, not 0</b> &mdash; which is why a &ldquo;no rows&rdquo; report needs <code>COALESCE(x, 0)</code>.</p>
+<pre class="code"><code>SELECT ROUND(SUM(quantity * unit_price)) AS total_revenue
+FROM order_items;
+<span class="out">-- 12,710,605 across 2025-01-01 to 2026-09-30</span></code></pre>
+
+<h3 id="s32"><span class="tag">3.2</span> <code>GROUP BY</code> &amp; <code>HAVING</code> &mdash; split, summarise, then filter the groups</h3>
+<p><code>WHERE</code> filters rows <b>before</b> grouping; <code>HAVING</b> filters the groups <b>after</b>. That sentence is the most-asked CO3 theory question of the paper.</p>
+<pre class="code"><code>SELECT s.region, ROUND(SUM(i.quantity * i.unit_price)) AS revenue
+FROM stores s
+JOIN orders o   ON o.store_id  = s.store_id
+JOIN order_items i ON i.order_id = o.order_id
+GROUP BY s.region
+ORDER BY revenue DESC;
+<span class="out">-- South 4,061,625 &middot; West 3,254,268 &middot; North 2,931,653 &middot; East 1,452,953 &middot; Central 1,010,106</span></code></pre>
+<p>SQLite lets you put a non-grouped column in <code>SELECT</code> next to a <code>GROUP BY</code> (it picks one at random) &mdash; the &ldquo;SQLite trap&rdquo; slide. It runs, it is wrong-looking, and it is the classic mark-loser: every selected non-aggregate column must appear in <code>GROUP BY</code>.</p>
+
+<h3 id="s33"><span class="tag">3.3</span> <code>INNER JOIN</code> vs <code>LEFT JOIN</code> &mdash; the two verbs of CO3</h3>
+<p><b>INNER</b>: only rows that match on both sides &mdash; the join silently deletes unmatched rows. <b>LEFT</b>: every row of the left table stays; unmatched right-side columns come back NULL. So the &ldquo;find what is missing&rdquo; pattern is always:</p>
+<pre class="code"><code>SELECT s.store_id, s.city
+FROM stores s
+LEFT JOIN employees e ON e.store_id = s.store_id
+WHERE e.employee_id IS NULL;
+<span class="out">-- zero rows on our data: every store has at least one employee.</span>
+<span class="out">-- An empty result is a valid answer &mdash; the LEFT JOIN + IS NULL shape is what is being tested.</span></code></pre>
+<p>Count-check before and after a join: <code>5,000</code> orders &times; their items = <code>10,956</code> rows &mdash; if the joined table has more or fewer than expected, an orphan key or a duplicated lookup is involved.</p>
+
+<h3 id="s34"><span class="tag">3.4</span> Self-joins &mdash; the table meets itself</h3>
+<p><code>employees.manager_id</code> references <code>employees.employee_id</code>, so &ldquo;employees with their manager&rdquo; joins the table to itself under two names:</p>
+<pre class="code"><code>SELECT e.employee_name AS employee, m.employee_name AS manager
+FROM employees e
+JOIN employees m ON m.employee_id = e.manager_id
+LIMIT 5;</code></pre>
+
+<h3 id="s35"><span class="tag">3.5</span> Subqueries, CTEs &amp; window functions</h3>
+<p>Three escalating tools for &ldquo;multi-step&rdquo; answers:</p>
+<ul>
+  <li><b>Subquery</b> &mdash; a query inside another: <code>WHERE opened_date &lt; (SELECT AVG(opened_date) FROM stores)</code>. Correlated versions run once per outer row &mdash; slow on big data.</li>
+  <li><b>CTE (<code>WITH</code>)</b> &mdash; name each step so the query reads top to bottom; the Tutorial&rsquo;s final query is two CTEs (<code>spend</code>, then <code>ranked</code>). The repeat-customer question is the model three-step:</li>
+</ul>
+<pre class="code"><code>WITH orders_per_customer AS (
+  SELECT customer_id, COUNT(*) AS orders
+  FROM orders GROUP BY customer_id
+)
+SELECT COUNT(*) AS total_customers,
+       SUM(CASE WHEN orders &gt;= 2 THEN 1 ELSE 0 END) AS repeat_customers
+FROM orders_per_customer;
+<span class="out">-- 1,034 customers ordered; 895 did so more than once = 86.6%</span></code></pre>
+<ul>
+  <li><b>Window functions</b> &mdash; the aggregate that <i>does not collapse rows</i>: <code>RANK() OVER (ORDER BY total_spend DESC)</code> keeps every customer and labels their rank. Top-N-per-group is always a <code>ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ... DESC)</code> wrapped in a <code>= 1</code> filter. On our data the single largest order overall is <b>S16 order 11903, Rs 15,644</b>.</li>
+</ul>
+
+<details class="qc"><summary>Which is bigger on our data &mdash; 2025 or 2026 revenue? What is the catch in comparing them?</summary>
+<div class="ans"><div class="lbl">ANSWER</div><p>2025: <b>7,416,234</b> (2,904 orders) vs 2026: <b>5,294,371</b> (2,096 orders). The catch: 2026 only runs to 30 September &mdash; a year in progress. A &ldquo;revenue is falling&rdquo; conclusion needs the period stated, not just the number.</p></div></details>
+<details class="qc"><summary>How many products made 400,000 rupees or more in total revenue?</summary>
+<div class="ans"><div class="lbl">ANSWER</div><p><b>2</b> &mdash; the Terra Dinner Set (Premium) at 860,586 and the Pulse Bluetooth Speaker (Standard) at 603,759, found with <code>GROUP BY product_id HAVING SUM(quantity*unit_price) &gt;= 400000</code>.</p></div></details>
+
+<h3 id="s36"><span class="tag">3.6</span> AI SQL generation &mdash; the exam-ready workflow</h3>
+<p>Ask for the query in one sentence &ldquo;schema + goal&rdquo;, then <b>check it against the three failure points</b>: (1) does it join the tables the goal actually needs? (2) are the values right &mdash; run it and spot-check one row? (3) does it handle the edge (NULLs, ties, empty groups)? A generated query that runs is not a correct one &mdash; the marks go to the check, not the paste.</p>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="exam"><span class="no">EXAM</span> Exam focus &mdash; how CO3 theory is tested</h2>
+<p>CO3 questions are short, schema-anchored and single-query. The pattern: a case sentence, a printed table or the named <code>retail</code> schema, and one of &ldquo;write the query&rdquo;, &ldquo;predict the result&rdquo;, or &ldquo;explain why this one is wrong&rdquo;. The levels map to the outcome indicators:</p>
+<table class="tbl">
+  <tr><th>Level</th><th>What it looks like in the paper</th></tr>
+  <tr><td>Recall</td><td>One-line definitions &mdash; PK vs FK, what <code>NULL</code> means, <code>INNER</code> vs <code>LEFT</code>, the role of a junction table, why a composite key exists</td></tr>
+  <tr><td>Apply</td><td>&ldquo;Write the query&rdquo; &mdash; one <code>WHERE</code> with a <code>BETWEEN</code>/<code>LIKE</code>/<code>IS NULL</code> clause, one <code>ORDER BY ... LIMIT</code> top-N, one two-table join, one <code>GROUP BY</code> + <code>HAVING</code></td></tr>
+  <tr><td>Analyse</td><td>Output prediction &mdash; how many rows does this join keep? which region is missing? why did <code>= NULL</code> match nothing? where does the NULL row hide in a <code>DISTINCT</code> list?</td></tr>
+  <tr><td>Evaluate</td><td>&ldquo;Two queries were written &mdash; which is right and why&rdquo;; &ldquo;this report dropped half the stores, find the bug&rdquo; &mdash; the diagnosis (inner vs left, filter on a NULL column, alias in WHERE) scores the marks</td></tr>
+</table>
+<div class="callout"><div class="ttl">EXAM-DAY RULES</div>
+<ul>
+  <li>Name the join type <b>and</b> show it &mdash; &ldquo;a LEFT JOIN keeps every row of the left table&rdquo; + the code. A join without the type word loses the definition mark.</li>
+  <li>Missing values: <code>IS NULL</code> / <code>IS NOT NULL</code>, never <code>= NULL</code>. It is the most-tested sentence of the whole CO.</li>
+  <li>Aggregated reports: filter rows with <code>WHERE</code>, filter groups with <code>HAVING</code> &mdash; say which one and which it is.</li>
+  <li>Top-N: <code>ORDER BY ... DESC</code> + <code>LIMIT n</code> in that order; for top-N <i>per group</i>, reach for <code>ROW_NUMBER() OVER (PARTITION BY ...)</code>.</li>
+  <li>State the period with every total &mdash; 2026 is a partial year on this database, and &ldquo;revenue fell&rdquo; without a date range is a wrong answer.</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="cheat"><span class="no">REF</span> Cheat sheets</h2>
+<h3>The statements, one line each</h3>
+<table class="tbl">
+  <tr><th>Task</th><th>Statement</th></tr>
+  <tr><td>Pick columns</td><td><code>SELECT a, b FROM t</code> &middot; one row per match &middot; no <code>*</code> in answers</td></tr>
+  <tr><td>Unique values</td><td><code>SELECT DISTINCT city FROM customers</code> &mdash; NULL counts as one value</td></tr>
+  <tr><td>Rename output</td><td><code>SELECT SUM(qty*price) AS revenue FROM ...</code></td></tr>
+  <tr><td>Filter rows</td><td><code>WHERE a = x AND b &gt; y</code> &middot; <code>BETWEEN a AND b</code> (both ends) &middot; <code>IN (x,y)</code> &middot; <code>LIKE '%ur'</code></td></tr>
+  <tr><td>Missing values</td><td><code>WHERE city IS NULL</code> &middot; <code>WHERE city IS NOT NULL</code> &mdash; never <code>= NULL</code></td></tr>
+  <tr><td>Sort + top N</td><td><code>ORDER BY revenue DESC LIMIT 5</code> &middot; direction is per column</td></tr>
+  <tr><td>Label rows</td><td><code>CASE WHEN x IS NULL THEN 'a' WHEN x='y' THEN 'b' ELSE 'c' END AS label</code></td></tr>
+  <tr><td>Combine two tables</td><td><code>FROM a JOIN b ON b.id = a.id</code> (inner) &middot; <code>LEFT JOIN ... WHERE b.id IS NULL</code> (find the missing)</td></tr>
+  <tr><td>Group &amp; filter groups</td><td><code>GROUP BY region HAVING SUM(rev) &gt; 1000000</code> &mdash; <code>WHERE</code> before, <code>HAVING</code> after</td></tr>
+  <tr><td>Named steps</td><td><code>WITH step1 AS (...), step2 AS (SELECT ... FROM step1) SELECT ...</code></td></tr>
+  <tr><td>Rank / top-N per group</td><td><code>RANK() OVER (ORDER BY v DESC)</code> &middot; <code>ROW_NUMBER() OVER (PARTITION BY g ORDER BY v DESC)</code></td></tr>
+  <tr><td>One value per missing</td><td><code>COALESCE(x, 0)</code> &mdash; totals over empty groups otherwise come back NULL</td></tr>
+</table>
+<h3>Exception &amp; error quick table</h3>
+<table class="tbl">
+  <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+  <tr><td>No rows, but there should be</td><td><code>= NULL</code> filter, or an <code>INNER JOIN</code> dropped the unmatched side</td><td><code>IS NULL</code>; or <code>LEFT JOIN</code> and move the filter to <code>ON</code></td></tr>
+  <tr><td>&ldquo;ambiguous column name&rdquo;</td><td>same column in two joined tables, unqualified</td><td>prefix it: <code>o.order_date</code> not <code>order_date</code></td></tr>
+  <tr><td>Report grew too many rows</td><td>a lookup table has duplicate keys, or the join key repeats</td><td>deduplicate the lookup; count rows before/after the join</td></tr>
+  <tr><td>Total is NULL</td><td>aggregate over zero rows</td><td><code>COALESCE(SUM(...), 0)</code></td></tr>
+  <tr><td>Wrong &ldquo;average&rdquo; date</td><td>dates are TEXT; <code>AVG(opened_date)</code> is arithmetic on characters</td><td><code>AVG(julianday(opened_date))</code> or <code>MIN()</code></td></tr>
+  <tr><td>Number sorts like text</td><td>price/qty stored as TEXT</td><td>convert, or <code>COLUMN CAST(x AS REAL)</code> in the expression</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="final"><span class="no">END</span> CO3 final checklist</h2>
+<ul>
+  <li>I can define table / row / column / cell / schema, and say that <code>NULL</code> is &ldquo;unknown&rdquo;, not zero and not blank.</li>
+  <li>I know our database&rsquo;s keys: PKs like <code>customer_id</code> (1,200 of 1,200 distinct), the composite <code>(order_id, product_id)</code>, and the self-referencing <code>manager_id</code>.</li>
+  <li>I can read the ER diagram: crow&rsquo;s foot on the many side, FK on the many side, junction table for many-to-many.</li>
+  <li>I write <code>SELECT</code> with <code>DISTINCT</code> and <code>AS</code>, and I never use <code>*</code> in an exam answer.</li>
+  <li>My WHERE clause handles every variant: <code>=</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE '%x'</code>, <code>IS NULL</code>, and AND/OR/NOT with parentheses.</li>
+  <li>Top-N is <code>ORDER BY ... DESC LIMIT n</code>; top-N-per-group is <code>ROW_NUMBER() OVER (PARTITION BY ...)</code>.</li>
+  <li><code>CASE WHEN</code> is my if/else: I can use it to label rows and inside <code>SUM(CASE WHEN ... THEN 1 ELSE 0 END)</code>.</li>
+  <li>An <code>INNER JOIN</code> drops the unmatched; a <code>LEFT JOIN ... WHERE x.id IS NULL</code> finds them &mdash; I can write both from memory.</li>
+  <li><code>WHERE</code> filters rows, <code>HAVING</code> filters groups; I state which I used and why.</li>
+  <li>A <code>WITH</code> query reads top to bottom; I name the steps, and I know where the Tutorial&rsquo;s rank query keeps its ties (<code>RANK</code>).</li>
+  <li>When I (or an AI) generate a query, I check the three points: right tables? one row spot-checked? edges (NULL, ties, empty groups) covered?</li>
+  <li>I quote totals with their period &mdash; 2025 (7,416,234, full year) vs 2026 (5,294,371, through 30 September).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 class="sec" id="practice"><span class="no">MOCK</span> Practice paper &mdash; six 2-mark, six 5-mark</h2>
+<p>Attempt each question without looking; fold the answer open only after you have written yours. 2-mark = one sentence or one line plus its output. 5-mark = working query + expected result on the retail database + one line explaining the pattern. All values below are real outputs.</p>
+
+<h3>Section A &middot; 2-mark questions</h3>
+
+<details class="qc"><summary><b>Q1.</b> What is a primary key and how do you test whether <code>customer_id</code> qualifies on <code>customers</code>?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<p>The column chosen to identify every row: unique, never NULL, never changes. Test: <code>SELECT COUNT(*), COUNT(DISTINCT customer_id) FROM customers;</code> &mdash; both come back <b>1,200</b>, so it qualifies; a column like <code>city</code> (29 distinct of 1,200) cannot.</p></div></details>
+
+<details class="qc"><summary><b>Q2.</b> <code>SELECT * FROM customers WHERE city = NULL</code> returns no rows even though 7 customers have no city. Why?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<p>Any comparison with NULL is itself NULL, never TRUE &mdash; so <code>= NULL</code> matches nothing. Missing values are tested with <code>WHERE city IS NULL</code>, which on this data lists exactly 7 customers.</p></div></details>
+
+<details class="qc"><summary><b>Q3.</b> What does <code>SELECT DISTINCT city FROM customers</code> contain besides the 28 named cities?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<p>One <b>NULL row</b> &mdash; the 7 customers without a city form their own &ldquo;distinct value&rdquo;. So the result is 29 rows: 28 cities plus NULL.</p></div></details>
+
+<details class="qc"><summary><b>Q4.</b> What is the difference between <code>INNER JOIN</code> and <code>LEFT JOIN</code>, and which one finds the stores with no employees?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<p>INNER keeps only rows that match on both sides; LEFT keeps every row of the left table and fills the right with NULL. Finding gaps = <code>LEFT JOIN employees ... WHERE e.employee_id IS NULL</code>. (On our data that returns 0 rows &mdash; every store is staffed &mdash; but the shape is what is being tested.)</p></div></details>
+
+<details class="qc"><summary><b>Q5.</b> <code>WHERE</code> and <code>HAVING</code> both filter &mdash; which rows does each one filter?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<p><code>WHERE</code> filters individual rows <b>before</b> they are grouped; <code>HAVING</code> filters the groups <b>after</b> the aggregation. Example: &ldquo;orders above 10,000&rdquo; is WHERE; &ldquo;regions whose total revenue exceeds 2 million&rdquo; is HAVING.</p></div></details>
+
+<details class="qc"><summary><b>Q6.</b> What does <code>RANK()</code> do differently from <code>ROW_NUMBER()</code>?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<p><code>RANK()</code> gives ties the same rank and jumps the next one (1, 2, 2, 4); <code>ROW_NUMBER()</code> always forces a 1, 2, 3, 4 even on ties. Use <code>ROW_NUMBER</code> when you need exactly one row per group; <code>RANK</code> when the tied rows should both count.</p></div></details>
+
+<h3>Section B &middot; 5-mark questions</h3>
+
+<details class="qc"><summary><b>Q1.</b> Show revenue per year on the retail database. Which year earned more, and what is the catch in saying so?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<pre class="code"><code>SELECT strftime('%Y', o.order_date) AS year,
+       COUNT(DISTINCT o.order_id)   AS orders,
+       ROUND(SUM(i.quantity * i.unit_price)) AS revenue
+FROM orders o
+JOIN order_items i ON i.order_id = o.order_id
+GROUP BY 1
+ORDER BY 1;</code></pre>
+<p>2025: 2,904 orders, Rs 7,416,234 &middot; 2026: 2,096 orders, Rs 5,294,371. 2025 earned more &mdash; but 2026 only runs to 30 September, so &ldquo;2025 was the bigger year&rdquo; is only true against the periods actually compared. What is tested: revenue computed across two tables, <code>GROUP BY</code> on an expression, and stating the period.</p></div></details>
+
+<details class="qc"><summary><b>Q2.</b> Find the 5 cheapest products in category 3 (Accessories). Show the query and the result.</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<pre class="code"><code>SELECT product_name, list_price
+FROM products
+WHERE category_id = 3
+ORDER BY list_price
+LIMIT 5;</code></pre>
+<p>Terra Phone Stand (Value Pack) 168 &middot; Maple Phone Stand (Value Pack) 178 &middot; Aria Phone Stand (Value Pack) 206 &middot; Kiwi Water Bottle (Standard) 212 &middot; Nova Water Bottle (Value Pack) 212. What is tested: filter first, sort second, then <code>LIMIT</code> &mdash; the top-N pattern on the cheapest side.</p></div></details>
+
+<details class="qc"><summary><b>Q3.</b> Report revenue by region, biggest first. Which region leads and what is its share of total revenue?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<pre class="code"><code>SELECT s.region, ROUND(SUM(i.quantity * i.unit_price)) AS revenue
+FROM stores s
+JOIN orders o     ON o.store_id  = s.store_id
+JOIN order_items i ON i.order_id = o.order_id
+GROUP BY s.region
+ORDER BY revenue DESC;</code></pre>
+<p>South 4,061,625 &middot; West 3,254,268 &middot; North 2,931,653 &middot; East 1,452,953 &middot; Central 1,010,106 (total 12,710,605). South leads with about 32% of total revenue. What is tested: a two-hop join (region lives on stores, money lives on order_items) and a derived share figure.</p></div></details>
+
+<details class="qc"><summary><b>Q4.</b> Classify customers into loyalty tiers, treating a missing tier as &ldquo;Not enrolled&rdquo;. Show the <code>CASE</code> expression and the tier counts.</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<pre class="code"><code>SELECT COALESCE(loyalty_tier, 'Not enrolled') AS tier, COUNT(*)
+FROM customers
+GROUP BY 1
+ORDER BY 2 DESC;
+-- or the two-band CASE:
+-- CASE WHEN loyalty_tier IS NULL THEN 'Not enrolled'
+--      WHEN loyalty_tier = 'Gold' THEN 'Premium'
+--      ELSE 'Standard' END</code></pre>
+<p>Not enrolled 523 &middot; Bronze 356 &middot; Silver 214 &middot; Gold 107 &mdash; 1,200 customers in all. The <code>COALESCE</code> form folds the NULL label in one step; the two-band <code>CASE</code> is the if/else shape from CO1. What is tested: CASE in a grouped report + a NULL-safe label.</p></div></details>
+
+<details class="qc"><summary><b>Q5.</b> How many of the customers who ordered did so more than once? Write it as a CTE and show the percentage.</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<pre class="code"><code>WITH orders_per_customer AS (
+  SELECT customer_id, COUNT(*) AS orders
+  FROM orders GROUP BY customer_id
+)
+SELECT COUNT(*) AS total_customers,
+       SUM(CASE WHEN orders &gt;= 2 THEN 1 ELSE 0 END) AS repeat_customers,
+       ROUND(100.0 * SUM(CASE WHEN orders &gt;= 2 THEN 1 ELSE 0 END)
+             / COUNT(*), 1) AS pct
+FROM orders_per_customer;</code></pre>
+<p>1,034 customers ordered; 895 did so two or more times &mdash; <b>86.6%</b>. What is tested: the three-step CTE (count per customer &rarr; flag repeaters &rarr; percentage) and counting <i>inside</i> a group with <code>SUM(CASE ...)</code> instead of a second join.</p></div></details>
+
+<details class="qc"><summary><b>Q6.</b> The Tutorial&rsquo;s final query ranks the top three customers by total spend. What shape must it have, and what does it return on our data?</summary>
+<div class="ans"><div class="lbl">MODEL ANSWER</div>
+<pre class="code"><code>WITH spend AS (
+  SELECT c.customer_name, SUM(i.quantity * i.unit_price) AS total_spend
+  FROM customers c
+  JOIN orders o       ON o.customer_id = c.customer_id
+  JOIN order_items i  ON i.order_id    = o.order_id
+  GROUP BY c.customer_id, c.customer_name
+),
+ranked AS (
+  SELECT customer_name, total_spend,
+         RANK() OVER (ORDER BY total_spend DESC) AS spend_rank
+  FROM spend
+)
+SELECT customer_name, total_spend, spend_rank
+FROM ranked
+WHERE spend_rank &lt;= 3
+ORDER BY spend_rank;</code></pre>
+<p>Harish Yadav 82,234 (rank 1) &middot; Rohit Mishra 68,787 (rank 2) &middot; Amit Hegde 66,221 (rank 3). What is tested: revenue across two joins, a named CTE, a window rank, and the &ldquo;keep the top three&rdquo; filter on the rank &mdash; the exact query the Tutorial&rsquo;s auto-checker scores.</p></div></details>
+
+<footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
+</div>
+</div>
+</body></html>

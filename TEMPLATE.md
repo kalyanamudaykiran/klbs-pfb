@@ -68,7 +68,9 @@ Labs are **not** rendered on the website. Each module ships:
 | CO1 Tutorial | `https://colab.research.google.com/drive/14Sc8HgOrB0bkZ7j0x2RxoCbFnIOSDARy` |
 | CO2 Theory & Practicals | `https://colab.research.google.com/drive/1NK2sRzwYnoiXMjXuJuntB_C7YFw4jKl7` |
 | CO2 Tutorial | `https://colab.research.google.com/drive/19htboXTkco_XmwUdXQU43moq7LEtfvjD` |
-| CO3–CO6 | _pending_ |
+| CO3 Theory & Practicals | `https://colab.research.google.com/drive/1GMbYbr6ngDvoeD4-mWZ028XzOkVP7S8g` |
+| CO3 Tutorial | `https://colab.research.google.com/drive/1COwBmX-CdQqkEas_XJQcoDydLTN9bzKJ` |
+| CO4–CO6 | _pending_ |
 
 When a new module's notebook is uploaded to Drive: share it "anyone with the link – Viewer", copy the link, add the row here, and use its ID in the `co{X}-labs.html` button.
 
@@ -174,6 +176,21 @@ bottom bar (prev / counter / next + key hints + progress line; the engine's own 
 hidden). The engine's scale calc reserves the chrome height, and slide 2 (blank page-number-only
 slide in the PPTX export) is dropped in both the DOM sections and the positional `deck-motion`
 JSON `slides` array — they must always stay aligned.
+
+**Self-contained SQL export decks (CO3, 2026-12-10):** `co3-theory.html` (source export
+`Relational_Data_SQL_Slides.html`, 56 slides) is a *fully self-contained* deck — one `<script>`
+owns everything (`.slide` sections, a `#deck` 1920×1080 canvas scaled by `scaleDeck()`, hash
+routing via `history.replaceState` + a `hashchange` listener, a TOC overlay, fullscreen and an
+idle-hiding `#ui` pill). It is not the PPT-HTML `deck-motion` engine, so there is **no
+`deck-motion` JSON and no blank-slide drop** — all 56 sections are kept as-is. It gets the same
+`pfb-co3-chrome` layer (top header brand / Course crumb / Notes / All modules; bottom bar
+prev / counter / next + TOC + fullscreen + key hints + progress line). Two mechanical patches:
+(1) `scaleDeck()` reserves chrome height — `Math.min(window.innerWidth/1920,
+(window.innerHeight - 130)/1080)`; (2) the engine's own `#ui` pill and `#progress` bar are hidden
+(`display:none !important`), and the chrome's counter/progress line sync from the engine's
+`#count` element via `MutationObserver` (the engine navigates with `replaceState`, which fires no
+`hashchange` event). If this export is ever regenerated, re-apply both patches; a regeneration
+with a new slide count still works because `total` is derived from `querySelectorAll('.slide')`.
 
 ---
 

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming for Business - CO3 Slides</title>
+<style>
+  :root{
+    --navy:#14213D; --orange:#FCA311; --ink:#0F172A; --body:#1E293B; --slate:#64748B; --line:#E2E8F0; --blue:#1D4ED8;
+    --sans:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono:Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0B1120;overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  #stage{position:fixed;inset:0}
+  #deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#fff;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+
+  .slide{position:absolute;inset:0;background:#fff;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s linear .25s;overflow:hidden}
+  .slide.on{visibility:visible;opacity:1;transition:opacity .25s ease}
+  .slide::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:linear-gradient(90deg,var(--navy) 0 82%,var(--orange) 82% 100%)}
+  .frame{position:absolute;left:80px;right:80px;top:44px;bottom:84px}
+  .fit{transform-origin:0 0;display:flow-root;color:var(--body);font-size:32px;line-height:1.4}
+  .fit > *{margin-top:0}
+  .fit > * + *{margin-top:18px}
+
+  .pill{display:inline-block;background:var(--navy);color:var(--orange);font-size:20px;font-weight:700;letter-spacing:2px;padding:6px 16px;border-radius:7px}
+  .fit h2{margin:12px 0 0;font-size:56px;line-height:1.12;color:#2563EB;font-weight:800;letter-spacing:-.5px}
+  .fit h2 + *{margin-top:22px}
+  .lead{font-size:33px;color:var(--body);margin-bottom:0}
+  code{font-family:var(--mono);font-size:.88em;background:#E2E8F0;color:#0F172A;padding:1px 7px;border-radius:5px;white-space:nowrap}
+  b{color:var(--ink)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .cols > div > * + *{margin-top:18px}
+
+  /* callout boxes */
+  .box{border-left:9px solid;border-radius:8px;padding:14px 22px 16px;font-size:31px;line-height:1.38}
+  .box .bt{font-weight:700;font-size:32px;margin-bottom:4px}
+  .box p{margin:0}
+  .box ul{margin:2px 0 0;padding-left:30px}
+  .box li + li{margin-top:2px}
+  .box.info{background:#EFF6FF;border-color:#2563EB;color:#1E293B}
+  .box.do{background:#ECFDF5;border-color:#16A34A;color:#14532D}
+  .box.do .bt{color:#15803D}
+  .box.dont{background:#FEF2F2;border-color:#DC2626;color:#7F1D1D}
+  .box.dont .bt{color:#B91C1C}
+  .box.warn{background:#FFFBEB;border-color:#D97706;color:#78350F}
+  .box.warn .bt{color:#B45309}
+  .box.tip{background:#F5F3FF;border-color:#7C3AED;color:#3B0764}
+  .box.tip .bt{color:#6D28D9}
+  .box b{color:inherit}
+
+  /* reference tables */
+  table.ref{border-collapse:collapse;width:100%;font-size:29px;line-height:1.3}
+  table.ref th{background:var(--blue);color:#fff;text-align:left;padding:10px 16px;font-weight:700}
+  table.ref td{padding:9px 16px;border-bottom:1px solid #E2E8F0;vertical-align:top}
+  table.ref tbody tr:nth-child(odd) td{background:#F8FAFC}
+  table.ref b{color:var(--ink)}
+  table.errs td{vertical-align:middle;font-size:27px}
+  table.errs td.em{font-family:var(--mono);color:#B91C1C;font-weight:600;font-size:24px}
+
+  /* SQL code */
+  pre.sql{margin:0;background:#0F172A;color:#E2E8F0;font-family:var(--mono);font-size:26px;line-height:1.42;padding:16px 22px;border-radius:10px;white-space:pre;tab-size:4}
+  pre.sql.inline{display:inline-block;padding:4px 12px;font-size:22px;border-radius:7px;white-space:pre-wrap}
+  pre.diagram{margin:0;background:#0F172A;color:#E2E8F0;font-family:var(--mono);font-size:27px;padding:16px 22px;border-radius:10px;white-space:pre}
+  .sql .kw{color:#FCA311;font-weight:700}.sql .fn{color:#7DD3FC;font-weight:600}.sql .st{color:#86EFAC}.sql .nu{color:#F9A8D4}.sql .cm{color:#8A9BB8;font-style:italic}
+
+  /* example cards: SQL + real result */
+  .ex{border:2px solid #DBE3EE;border-radius:12px;overflow:hidden;background:#fff}
+  .ex-h{background:#F1F5F9;padding:6px 18px;font-weight:700;font-size:28px;color:var(--navy);border-bottom:2px solid #DBE3EE}
+  .ex-b{display:flex;flex-wrap:wrap;gap:12px 22px;padding:12px 14px;align-items:flex-start}
+  .ex-b > *{flex:0 0 auto}
+  .ex-b > pre.sql{font-size:25px}
+  .ex-x{padding:0 18px 12px;font-size:28px;color:#334155}
+  .ex-x::before{content:"→ ";color:var(--orange);font-weight:800}
+  .res{overflow:hidden}
+  .res table{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;border:1.5px solid #DBE3EE;border-radius:8px;overflow:hidden}
+  .res th{background:var(--navy);color:var(--orange);text-align:left;font-weight:700;padding:7px 14px;white-space:nowrap}
+  .res td{padding:6px 14px;border-top:1px solid #EEF2F7;white-space:nowrap;color:var(--ink)}
+  .res tbody tr:nth-child(even) td{background:#F8FAFC}
+  .res .nl{color:#94A3B8;font-style:italic}
+  .res .cap{font-size:20px;color:var(--slate);margin-top:5px}
+
+  footer{position:absolute;left:80px;right:80px;bottom:0;height:66px;border-top:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:20px;color:var(--slate)}
+  .f-l{font-weight:600;color:var(--navy)}
+  .f-c{position:absolute;left:50%;transform:translateX(-50%);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:17px;color:#94A3B8}
+  .pg{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);font-size:22px}
+  .pg em{font-style:normal;color:#94A3B8;font-weight:500}
+
+  /* section title slides */
+  .slide.hero{background:radial-gradient(1200px 700px at 78% 18%,#1E3264 0%,rgba(30,50,100,0) 60%),var(--navy)}
+  .slide.hero::before{height:14px;background:var(--orange);width:240px;left:120px;right:auto}
+  .slide.hero .frame{left:120px;right:120px;top:80px;bottom:120px}
+  .slide.hero .fit{text-align:center;color:#fff}
+  .h-tag{color:var(--orange);font-size:34px;font-weight:700;letter-spacing:6px}
+  .slide.hero h1{font-size:92px;line-height:1.1;margin:26px 0 0;font-weight:800;letter-spacing:-1px;color:#fff}
+  .h-bar{width:130px;height:7px;background:var(--orange);border-radius:4px;margin:38px auto 0}
+  .h-sub{font-size:38px;color:rgba(255,255,255,.78);margin-top:34px}
+  .hero-deco{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(900px 600px at 50% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(900px 600px at 50% 50%,#000 20%,transparent 75%)}
+  .hero-foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;color:rgba(255,255,255,.45);font-size:21px;letter-spacing:1px}
+
+  #progress{position:absolute;left:0;bottom:0;height:6px;background:var(--orange);z-index:9;transition:width .3s ease}
+  #ui{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;background:rgba(15,23,42,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#E2E8F0;font:600 14px/1 var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .3s ease,transform .3s ease;z-index:20}
+  body.idle #ui{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+  #ui button{all:unset;cursor:pointer;height:34px;min-width:34px;padding:0 10px;border-radius:9px;display:grid;place-items:center;color:#E2E8F0;box-sizing:border-box}
+  #ui button:hover{background:rgba(255,255,255,.12)}
+  #ui .count{padding:0 10px;font-variant-numeric:tabular-nums;color:#CBD5E1;min-width:84px;text-align:center}
+  #ui .sep{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 4px}
+  #ui svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  #toc{position:fixed;inset:0;z-index:30;background:rgba(11,17,32,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none}
+  #toc.on{display:block}
+  #toc .box2{position:absolute;top:4vh;bottom:4vh;left:50%;transform:translateX(-50%);width:min(760px,92vw);background:#fff;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  #toc .th{padding:18px 22px;background:var(--navy);color:#fff;font:700 18px var(--sans);display:flex;justify-content:space-between;align-items:center}
+  #toc .th span{color:var(--orange);font-size:13px;letter-spacing:2px}
+  #toc ol{list-style:none;margin:0;padding:8px;overflow:auto}
+  #toc li{display:flex;gap:14px;align-items:baseline;padding:9px 14px;border-radius:9px;cursor:pointer;font:15px/1.35 var(--sans);color:var(--ink)}
+  #toc li:hover{background:#F1F5F9}
+  #toc li.cur{background:#FFF7E6}
+  #toc li.sec{margin-top:8px;font-weight:700;color:var(--navy)}
+  #toc li b{font:600 13px var(--mono);color:#94A3B8;min-width:28px}
+
+  @page{size:1920px 1080px;margin:0}
+  @media print{
+    html,body{overflow:visible;height:auto;background:#fff}
+    #stage{position:static}
+    #deck{position:static;transform:none!important;box-shadow:none;height:auto;overflow:visible}
+    .slide{position:relative;visibility:visible!important;opacity:1!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+    #ui,#toc,#progress{display:none!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+
+/* pfb-co3-chrome: hide the deck's own pager; the site chrome replaces it */
+#ui{display:none!important;}
+#progress{display:none!important;}
+</head>
+<body>
+<!-- pfb-co3-chrome: CO1-style navigation (top header + bottom prev/next bar) -->
+<style id="pfb-co3-chrome">
+.pfb-header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 18px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(43,58,85,.8);}
+.pfb-brand{font-size:13px;letter-spacing:2px;color:#F5B041;font-weight:700;}
+.pfb-crumb{font-size:13px;color:#94A3B8;}
+.pfb-crumb a{color:#94A3B8;text-decoration:none;}
+.pfb-crumb a:hover{color:#E2E8F0;}
+.pfb-grow{flex:1;}
+.pfb-btn{display:inline-flex;align-items:center;text-decoration:none;background:#F5B041;color:#14213D;
+  font-weight:700;font-size:13px;padding:7px 15px;border-radius:7px;}
+.pfb-btn.ghost{background:transparent;color:#E2E8F0;border:1px solid #2B3A55;}
+.pfb-btn.ghost:hover{border-color:#F5B041;color:#F5B041;}
+.pfb-footer{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  justify-content:center;padding:8px 0 10px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);
+  border-top:1px solid rgba(43,58,85,.8);}
+.pfb-step{background:#1E293B;color:#E2E8F0;border:1px solid #2B3A55;width:40px;height:40px;
+  border-radius:50%;font-size:17px;cursor:pointer;}
+.pfb-step:hover{border-color:#F5B041;color:#F5B041;}
+.pfb-count{font-size:14px;color:#94A3B8;min-width:70px;text-align:center;font-variant-numeric:tabular-nums;}
+.pfb-hint{font-size:12px;color:#94A3B8;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.pfb-hint kbd{background:#1E293B;border:1px solid #2B3A55;border-radius:4px;padding:1px 6px;font-size:11px;color:#E2E8F0;}
+.pfb-bar{position:absolute;left:0;bottom:0;height:3px;background:#F5B041;width:0;transition:width .2s ease;}
+#toc{z-index:70;}
+@media (max-width:560px){.pfb-brand{display:none;}.pfb-hint{display:none;}}
+</style>
+<header class="pfb-header">
+  <div class="pfb-brand">PFBS &middot; 26MB5207E</div>
+  <div class="pfb-crumb"><a href="../index.html">Course</a> &nbsp;/&nbsp; CO3 Slides</div>
+  <div class="pfb-grow"></div>
+  <a class="pfb-btn" href="co3-notes.html">Notes</a>
+  <a class="pfb-btn ghost" href="../index.html">All modules</a>
+</header>
+<div class="pfb-footer">
+  <button class="pfb-step" id="pfb-prev" aria-label="Previous">&lang;</button>
+  <span class="pfb-count" id="pfb-count"></span>
+  <button class="pfb-step" id="pfb-next" aria-label="Next">&rang;</button>
+  <button class="pfb-step" id="pfb-tocbtn" style="font-size:13px;font-weight:700" aria-label="Contents">TOC</button>
+  <button class="pfb-step" id="pfb-fsbtn" style="font-size:13px;font-weight:700" aria-label="Fullscreen">&#x26F6;</button>
+  <div class="pfb-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> turn &middot; <kbd>O</kbd> contents &middot; <kbd>F</kbd> fullscreen &middot; tap the slide or swipe</div>
+  <div class="pfb-bar" id="pfb-bar"></div>
+</div>
+<div id="stage">
+  <div id="deck">
+    <section class="slide hero" data-n="1" data-title="Relational Data Modelling &amp; Your First Queries">
+      <div class="hero-deco"></div>
+      <div class="frame"><div class="fit"><div class="h-tag">LECTURE 1</div><h1>Relational Data Modelling &amp; Your First Queries</h1><div class="h-bar"></div><div class="h-sub">Tables · Keys · Relationships · SELECT · WHERE · ORDER BY</div></div></div>
+      <div class="hero-foot"><span>Relational Data &amp; SQL</span><span>01 / 56</span></div>
+    </section>
+    <section class="slide" data-n="2" data-title="🔌 Setup: Connect DBeaver to retail.db">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🔌 Setup: Connect DBeaver to retail.db</h2><div class="cols "><div><div class="box do"><div class="bt">✅ Option A · open the ready-made file</div><ul><li><b>Database → New Database Connection → SQLite</b></li><li>Next to <b>Path</b>, click <b>Browse</b> and choose <code>retail.db</code></li><li>Accept the driver download if asked, then <b>Finish</b></li></ul></div></div><div><div class="box do"><div class="bt">✅ Option B · build it from the script</div><ul><li>New SQLite connection with a <b>new</b> file name</li><li><b>File → Open File</b> and pick <code>retail_setup.sql</code></li><li>Press <b>Alt+X</b> (Execute Script), then right-click <b>Tables → Refresh</b></li></ul></div></div></div><div class="cols " style="grid-template-columns:1.15fr 1fr"><div><div class="box tip"><div class="bt">🧭 Running SQL in DBeaver</div><ul><li><b>Ctrl+]</b> opens a new SQL editor for the connection</li><li><b>Ctrl+Enter</b> runs the statement under the cursor</li><li><b>Alt+X</b> runs every statement in the editor</li><li>Results appear in the grid below the editor</li></ul></div></div><div><div class="ex"><div class="ex-h">Check the connection</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> tables
+<span class="kw">FROM</span> sqlite_master
+<span class="kw">WHERE</span> type = <span class="st">'table'</span>;</pre><div class="res"><table><thead><tr><th>tables</th></tr></thead><tbody><tr><td>7</td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x">Seven tables means the database is ready.</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">02 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="3" data-title="🗄️ What Is a Database? DBMS vs RDBMS">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🗄️ What Is a Database? DBMS vs RDBMS</h2><div class="cols " style="grid-template-columns:1fr 1fr"><div><div class="box info"><div class="bt">💡 Four terms to keep straight</div><ul><li><b>Database</b>: an organised collection of related data</li><li><b>DBMS</b>: the <b>software</b> that stores, protects and serves the data</li><li><b>RDBMS</b>: a DBMS that keeps data in <b>tables</b> linked by <b>keys</b></li><li><b>SQL</b>: the <b>language</b> we use to talk to an RDBMS</li></ul></div></div><div><table class="ref "><thead><tr><th>Spreadsheet</th><th>RDBMS</th></tr></thead><tbody><tr><td>Any cell can hold anything</td><td><b>Rules enforced</b>: types, keys, required values</td></tr><tr><td>Tabs are separate, links by hand</td><td>Tables <b>linked</b> by keys, kept consistent</td></tr><tr><td>Slow with huge data, one editor</td><td>Millions of rows, <b>many users</b> at once</td></tr><tr><td>Easy to break by accident</td><td>Changes are <b>all-or-nothing</b> (transactions)</td></tr></tbody></table></div></div><div class="cols " style="grid-template-columns:1fr 1.1fr"><div><div class="ex"><div class="ex-h">Which RDBMS are we talking to?</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">sqlite_version</span>() <span class="kw">AS</span> rdbms_version;</pre><div class="res"><table><thead><tr><th>rdbms_version</th></tr></thead><tbody><tr><td>3.53.1</td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x"><b>SQLite</b> keeps the whole database in <b>one file</b>: <code>retail.db</code>.</div></div></div><div><table class="ref "><thead><tr><th>Popular RDBMS</th><th>Where you meet it</th></tr></thead><tbody><tr><td><b>SQLite</b></td><td>One file, no server: what we use</td></tr><tr><td>MySQL / MariaDB</td><td>Behind many websites</td></tr><tr><td>PostgreSQL</td><td>Open source, rich features</td></tr><tr><td>SQL Server / Oracle</td><td>Large companies</td></tr></tbody></table></div></div><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Think <b>tables + keys + SQL</b></li><li>Expect SQL to be <b>mostly the same</b> across products</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Call DBeaver a database: it is a <b>client tool</b></li><li>Mix up <code>retail.db</code> (the data) with SQL (the language)</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">03 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="4" data-title="🧩 Anatomy of a Table: Rows, Columns &amp; Cells">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🧩 Anatomy of a Table: Rows, Columns &amp; Cells</h2><div style="font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;overflow-x:auto;margin:8px 0"><div style="font-size:27px;font-weight:700;color:#14213D;margin-bottom:4px">Table: customers</div><table style="border-collapse:collapse;font-size:27px"><tr><th style="background:#14213D;color:#FCA311;padding:6px 10px;border:2px solid #14213D;text-align:left">customer_id</th><th style="background:#14213D;color:#FCA311;padding:6px 10px;border:2px solid #14213D;text-align:left">customer_name</th><th style="background:#14213D;color:#FCA311;padding:6px 10px;border:2px solid #14213D;text-align:left">city</th><th style="background:#14213D;color:#FCA311;padding:6px 10px;border:2px solid #14213D;text-align:left">email</th><th style="background:#14213D;color:#FCA311;padding:6px 10px;border:2px solid #14213D;text-align:left">signup_date</th><th style="background:#14213D;color:#FCA311;padding:6px 10px;border:2px solid #14213D;text-align:left">loyalty_tier</th></tr><tr><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">C0001</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Farah Bose</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Mumbai</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">farah.bose1@example.com</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">2025-04-22</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Gold</td></tr><tr><td style="background:#FEF3C7;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">C0002</td><td style="background:#FEF3C7;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Diya Gill</td><td style="background:#FEF3C7;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Coimbatore</td><td style="background:#FCA311;color:#14213D;font-weight:700;padding:6px 10px;border:2px solid #CBD5E1">diya.gill2@example.com</td><td style="background:#FEF3C7;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">2024-06-20</td><td style="background:#FEF3C7;color:#B91C1C;font-weight:700;padding:6px 10px;border:2px solid #CBD5E1">NULL</td></tr><tr><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">C0003</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Jyoti Gupta</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Mumbai</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">jyoti.gupta3@example.com</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">2025-01-23</td><td style="background:#F8FAFC;color:#0F172A;font-weight:400;padding:6px 10px;border:2px solid #CBD5E1">Gold</td></tr></table><div style="font-size:27px;margin-top:6px"><span style="display:inline-block;background:#14213D;color:#0F172A;border:2px solid #94A3B8;border-radius:6px;padding:2px 10px;margin:4px 8px 4px 0;font-weight:600"><span style="color:#FCA311">column names (fields)</span></span><span style="display:inline-block;background:#FEF3C7;color:#0F172A;border:2px solid #94A3B8;border-radius:6px;padding:2px 10px;margin:4px 8px 4px 0;font-weight:600">one row (a record)</span><span style="display:inline-block;background:#FCA311;color:#0F172A;border:2px solid #94A3B8;border-radius:6px;padding:2px 10px;margin:4px 8px 4px 0;font-weight:600">one cell (a single value)</span></div></div><table class="ref "><thead><tr><th>Term</th><th>Meaning</th><th>Also called</th></tr></thead><tbody><tr><td><b>Table</b></td><td>One kind of thing, e.g. customers</td><td>relation, entity</td></tr><tr><td><b>Column</b></td><td>One fact about every row, with a fixed data type</td><td>field, attribute</td></tr><tr><td><b>Row</b></td><td>One thing, e.g. one customer</td><td>record, tuple</td></tr><tr><td><b>Cell</b></td><td>Where a row meets a column: <b>exactly one value</b></td><td>field value</td></tr><tr><td><b>Schema</b></td><td>The design: table names, columns, types and rules</td><td>structure</td></tr><tr><td><code>NULL</code></td><td>No value recorded: <b>unknown</b>, not zero, not blank</td><td>missing value</td></tr></tbody></table>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">04 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="5" data-title="🧩 Rows, Cells &amp; Schema in SQL">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🧩 Rows, Cells &amp; Schema in SQL</h2><div class="ex"><div class="ex-h">① One ROW: a whole record</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> *
+<span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> customer_id = <span class="st">'C0002'</span>;</pre><div class="res"><table><thead><tr><th>customer_id</th><th>customer_name</th><th>city</th><th>email</th><th>signup_date</th><th>loyalty_tier</th></tr></thead><tbody><tr><td>C0002</td><td>Diya Gill</td><td>Coimbatore</td><td>diya.gill2@example.com</td><td>2024-06-20</td><td><span class="nl">NULL</span></td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x"><code>*</code> means every column. C0002 has no loyalty tier, so that cell is <code>NULL</code>.</div></div><div class="cols "><div><div class="ex"><div class="ex-h">② One CELL: one row × one column</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> email
+<span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> customer_id = <span class="st">'C0001'</span>;</pre><div class="res"><table><thead><tr><th>email</th></tr></thead><tbody><tr><td>farah.bose1@example.com</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ The SCHEMA: columns and types</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> name <span class="kw">AS</span> column_name,
+       type <span class="kw">AS</span> data_type
+<span class="kw">FROM</span> <span class="fn">pragma_table_info</span>(<span class="st">'customers'</span>);</pre><div class="res"><table><thead><tr><th>column_name</th><th>data_type</th></tr></thead><tbody><tr><td>customer_id</td><td>TEXT</td></tr><tr><td>customer_name</td><td>TEXT</td></tr><tr><td>city</td><td>TEXT</td></tr><tr><td>email</td><td>TEXT</td></tr></tbody></table><div class="cap">6 rows · first 4 shown</div></div></div></div></div></div><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Keep <b>one value per cell</b></li><li>Use <code>NULL</code> for missing data</li><li>Pick the right type: <code>INTEGER</code>, <code>REAL</code>, <code>TEXT</code></li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Put two values in one cell, like <code>'Mumbai, Pune'</code></li><li>Use <code>0</code>, <code>''</code> or <code>'N/A'</code> for missing: they are real values</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">05 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="6" data-title="🔑 Keys: Primary, Candidate, Secondary &amp; Foreign">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🔑 Keys: Primary, Candidate, Secondary &amp; Foreign</h2><table class="ref "><thead><tr><th>Key</th><th>What it is</th><th>Example here</th></tr></thead><tbody><tr><td><b>Candidate key</b></td><td>Any column (or set) that <b>could</b> identify a row uniquely</td><td><code>customer_id</code>, <code>product_name</code></td></tr><tr><td><b>Primary key (PK)</b></td><td>The chosen candidate: unique, never NULL, never changes</td><td><code>customers.customer_id</code></td></tr><tr><td><b>Secondary / alternate</b></td><td>A unique or often-searched column that is not the PK; can be <b>indexed</b></td><td><code>customers.email</code></td></tr><tr><td><b>Composite key</b></td><td>Two or more columns together</td><td><code>(order_id, product_id)</code></td></tr><tr><td><b>Surrogate key</b></td><td>A made-up ID with no business meaning</td><td><code>order_item_id</code></td></tr><tr><td><b>Foreign key (FK)</b></td><td>A column holding <b>another table's PK</b></td><td><code>orders.customer_id</code></td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Choose a <b>stable</b> PK that never changes</li><li>Prefer short IDs (<code>C0001</code>) to long text</li><li>Index the columns you <b>search</b> by often</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Use a <b>name or city</b> as the PK: they repeat</li><li>Reuse an old PK for a different row</li><li>Leave a PK column empty (<code>NULL</code>)</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">06 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="7" data-title="🔑 Keys in SQL: Test, Combine, Index">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🔑 Keys in SQL: Test, Combine, Index</h2><div class="ex"><div class="ex-h">① Is a column a good key? Compare COUNT(*) with COUNT(DISTINCT …)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*)                    <span class="kw">AS</span> rows_in_table,
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> customer_id) <span class="kw">AS</span> distinct_ids,   <span class="cm">-- same as rows: a key</span>
+       <span class="fn">COUNT</span>(email)                <span class="kw">AS</span> emails_filled,  <span class="cm">-- fewer: some NULL</span>
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> city)        <span class="kw">AS</span> distinct_cities <span class="cm">-- repeats: not a key</span>
+<span class="kw">FROM</span> customers;</pre><div class="res"><table><thead><tr><th>rows_in_table</th><th>distinct_ids</th><th>emails_filled</th><th>distinct_cities</th></tr></thead><tbody><tr><td>1200</td><td>1200</td><td>1118</td><td>29</td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x"><code>customer_id</code> is unique and never NULL, so it is the <b>primary key</b>. <code>city</code> repeats, so it can never be a key.</div></div><div class="cols " style="grid-template-columns:1fr 1fr"><div><div class="ex"><div class="ex-h">② Composite key: order_id alone repeats</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> order_id, product_id, quantity
+<span class="kw">FROM</span> order_items
+<span class="kw">WHERE</span> order_id = <span class="nu">10005</span>;</pre><div class="res"><table><thead><tr><th>order_id</th><th>product_id</th><th>quantity</th></tr></thead><tbody><tr><td>10005</td><td>P0403</td><td>2</td></tr><tr><td>10005</td><td>P0021</td><td>2</td></tr><tr><td>10005</td><td>P0589</td><td>1</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ Why index? SEARCH is fast, SCAN reads every row</div><div class="ex-b"><pre class="sql "><span class="kw">EXPLAIN</span> <span class="kw">QUERY</span> <span class="kw">PLAN</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> city = <span class="st">'Mumbai'</span>;  <span class="cm">-- no index: SCAN</span></pre><div class="res"><table><thead><tr><th>detail</th></tr></thead><tbody><tr><td>SCAN customers</td></tr></tbody></table><div class="cap">query plan</div></div></div><div class="ex-x">With <code>CREATE INDEX idx_city ON customers (city);</code> it becomes a <b>SEARCH</b>.</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">07 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="8" data-title="🔗 Table Relationships: 1-to-Many, Many-to-Many">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🔗 Table Relationships: 1-to-Many, Many-to-Many</h2><pre class="diagram">customers ──1:N──▶ orders ──1:N──▶ order_items ◀──N:1── products ◀──N:1── categories</pre><table class="ref "><thead><tr><th>Relationship</th><th>Example in our database</th><th>How it is built</th></tr></thead><tbody><tr><td><b>One-to-many</b> (1:N)</td><td>One customer has <b>many orders</b></td><td>FK on the <b>many</b> side: <code>orders.customer_id</code></td></tr><tr><td><b>Many-to-many</b> (M:N)</td><td>An order has many products; a product is on many orders</td><td>A <b>junction table</b> with two FKs: <code>order_items</code></td></tr><tr><td><b>One-to-one</b> (1:1)</td><td>Employee ↔ staff badge (not in our data)</td><td>An FK that is also <code>UNIQUE</code></td></tr><tr><td><b>Self-reference</b></td><td>An employee’s manager is also an employee</td><td><code>employees.manager_id → employee_id</code></td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Put the FK on the <b>many</b> side</li><li>Use a <b>junction table</b> for many-to-many</li><li>Remember a parent can have <b>zero</b> children</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Store a <b>list</b> of product IDs in one cell</li><li>Link many-to-many with just two tables</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">08 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="9" data-title="🔗 Relationships in SQL">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🔗 Relationships in SQL</h2><div class="cols "><div><div class="ex"><div class="ex-h">① One-to-many: customer C0001 and their orders</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> order_id, order_date, customer_id
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> customer_id = <span class="st">'C0001'</span>
+<span class="kw">LIMIT</span> <span class="nu">4</span>;</pre><div class="res"><table><thead><tr><th>order_id</th><th>order_date</th><th>customer_id</th></tr></thead><tbody><tr><td>11154</td><td>2025-06-22</td><td>C0001</td></tr><tr><td>11209</td><td>2025-06-30</td><td>C0001</td></tr><tr><td>11551</td><td>2025-08-17</td><td>C0001</td></tr><tr><td>12980</td><td>2026-01-11</td><td>C0001</td></tr></tbody></table><div class="cap">4 rows</div></div></div><div class="ex-x">The FK <code>orders.customer_id</code> repeats: <b>many</b> orders, <b>one</b> customer.</div></div></div><div><div class="ex"><div class="ex-h">② Many-to-many through order_items</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> order_id, product_id, quantity
+<span class="kw">FROM</span> order_items
+<span class="kw">WHERE</span> product_id = <span class="st">'P0589'</span>
+<span class="kw">LIMIT</span> <span class="nu">4</span>;</pre><div class="res"><table><thead><tr><th>order_id</th><th>product_id</th><th>quantity</th></tr></thead><tbody><tr><td>10002</td><td>P0589</td><td>1</td></tr><tr><td>10005</td><td>P0589</td><td>1</td></tr><tr><td>10046</td><td>P0589</td><td>2</td></tr><tr><td>10062</td><td>P0589</td><td>2</td></tr></tbody></table><div class="cap">4 rows</div></div></div><div class="ex-x">One product on many orders (and one order holds many products).</div></div></div></div><div class="ex"><div class="ex-h">③ Self-reference: the boss has no manager</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> employee_id, employee_name, job_title, manager_id
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> manager_id <span class="kw">IS</span> <span class="kw">NULL</span>;</pre><div class="res"><table><thead><tr><th>employee_id</th><th>employee_name</th><th>job_title</th><th>manager_id</th></tr></thead><tbody><tr><td>E0001</td><td>Tanvi Krishnan</td><td>Chief Executive</td><td><span class="nl">NULL</span></td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x">Everyone else has a <code>manager_id</code> that points back to another row of <b>the same table</b>.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">09 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="10" data-title="🛡️ Integrity: Rules the Database Enforces">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🛡️ Integrity: Rules the Database Enforces</h2><div class="cols " style="grid-template-columns:0.9fr 1.1fr"><div><table class="ref "><thead><tr><th>Constraint</th><th>Guarantees</th></tr></thead><tbody><tr><td><code>PRIMARY KEY</code></td><td><b>Entity integrity</b>: every row unique</td></tr><tr><td><code>NOT NULL</code></td><td>A value must be given</td></tr><tr><td><code>UNIQUE</code></td><td>No two rows share the value</td></tr><tr><td><code>CHECK</code></td><td><b>Domain integrity</b>: value passes a test</td></tr><tr><td><code>FOREIGN KEY</code></td><td><b>Referential integrity</b>: must match a real parent row</td></tr></tbody></table></div><div><div class="ex"><div class="ex-h">The rules live in the table definition</div><div class="ex-b"><pre class="sql "><span class="kw">CREATE</span> <span class="kw">TABLE</span> order_items (
+    order_item_id  <span class="kw">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+    order_id       <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> orders (order_id),
+    product_id     <span class="kw">TEXT</span>    <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> products (product_id),
+    quantity       <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (quantity &gt; <span class="nu">0</span>),
+    unit_price     <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>         <span class="cm">-- price charged</span>
+)</pre></div><div class="ex-x">Read the real one with <code>SELECT sql FROM sqlite_master WHERE name = 'order_items';</code></div></div></div></div><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Let the <b>database</b> reject bad data, not just your app</li><li>Store each fact <b>once</b>, in the right table</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Copy a customer's name into every order</li><li>Delete a parent row that still has children (orphans)</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">10 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="11" data-title="🛡️ Integrity in SQL: Try to Break the Rules">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🛡️ Integrity in SQL: Try to Break the Rules</h2><p class="lead">In a <b>scratch</b> database (DBeaver: new SQLite connection, any new file name), create two small tables, then try each bad statement.</p><pre class="sql "><span class="kw">PRAGMA</span> foreign_keys = <span class="kw">ON</span>;   <span class="cm">-- SQLite checks foreign keys only when this is ON</span>
+<span class="kw">CREATE</span> <span class="kw">TABLE</span> dept (dept_id <span class="kw">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>, dept_name <span class="kw">TEXT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>);
+<span class="kw">CREATE</span> <span class="kw">TABLE</span> emp  (emp_id <span class="kw">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>, emp_name <span class="kw">TEXT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,
+                   salary <span class="kw">INTEGER</span> <span class="kw">CHECK</span> (salary &gt; <span class="nu">0</span>), dept_id <span class="kw">INTEGER</span> <span class="kw">REFERENCES</span> dept (dept_id));
+<span class="kw">INSERT</span> <span class="kw">INTO</span> dept <span class="kw">VALUES</span> (<span class="nu">1</span>, <span class="st">'Sales'</span>), (<span class="nu">2</span>, <span class="st">'Finance'</span>);
+<span class="kw">INSERT</span> <span class="kw">INTO</span> emp  <span class="kw">VALUES</span> (<span class="nu">101</span>, <span class="st">'Asha'</span>, <span class="nu">50000</span>, <span class="nu">1</span>);</pre><table class="ref errs"><thead><tr><th>Statement</th><th>Error you get</th><th>Why</th></tr></thead><tbody><tr><td><pre class="sql inline"><span class="kw">INSERT</span> <span class="kw">INTO</span> emp <span class="kw">VALUES</span> (<span class="nu">101</span>, <span class="st">'Bala'</span>, <span class="nu">40000</span>, <span class="nu">2</span>);</pre></td><td class="em">UNIQUE constraint failed: emp.emp_id</td><td>Duplicate primary key</td></tr><tr><td><pre class="sql inline"><span class="kw">INSERT</span> <span class="kw">INTO</span> emp <span class="kw">VALUES</span> (<span class="nu">102</span>, <span class="kw">NULL</span>, <span class="nu">40000</span>, <span class="nu">2</span>);</pre></td><td class="em">NOT NULL constraint failed: emp.emp_name</td><td>Required name missing</td></tr><tr><td><pre class="sql inline"><span class="kw">INSERT</span> <span class="kw">INTO</span> emp <span class="kw">VALUES</span> (<span class="nu">103</span>, <span class="st">'Charu'</span>, -<span class="nu">5</span>, <span class="nu">2</span>);</pre></td><td class="em">CHECK constraint failed: salary &gt; 0</td><td>Salary must be &gt; 0</td></tr><tr><td><pre class="sql inline"><span class="kw">INSERT</span> <span class="kw">INTO</span> emp <span class="kw">VALUES</span> (<span class="nu">104</span>, <span class="st">'Dev'</span>, <span class="nu">45000</span>, <span class="nu">9</span>);</pre></td><td class="em">FOREIGN KEY constraint failed</td><td>Department 9 does not exist</td></tr><tr><td><pre class="sql inline"><span class="kw">INSERT</span> <span class="kw">INTO</span> dept <span class="kw">VALUES</span> (<span class="nu">3</span>, <span class="st">'Sales'</span>);</pre></td><td class="em">UNIQUE constraint failed: dept.dept_name</td><td>Name already used</td></tr><tr><td><pre class="sql inline"><span class="kw">DELETE</span> <span class="kw">FROM</span> dept <span class="kw">WHERE</span> dept_id = <span class="nu">1</span>;</pre></td><td class="em">FOREIGN KEY constraint failed</td><td>Asha still belongs to Sales</td></tr></tbody></table>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">11 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="12" data-title="🏬 Our Database: A Retail Chain">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🏬 Our Database: A Retail Chain</h2><p class="lead"><b>25 stores</b> sell <b>1,040 products</b> to <b>1,200 customers</b>: <b>5,000 orders</b> (Jan 2025 – Sep 2026) with about <b>11,000 order lines</b>.</p><div class="cols " style="grid-template-columns:1.15fr 1fr"><div><table class="ref "><thead><tr><th>Table</th><th>One row is…</th><th>Rows</th></tr></thead><tbody><tr><td><code>customers</code></td><td>a person who buys from us</td><td>1,200</td></tr><tr><td><code>orders</code></td><td>one purchase (invoice header)</td><td>5,000</td></tr><tr><td><code>order_items</code></td><td>one product on an order (invoice line)</td><td>~11,000</td></tr><tr><td><code>products</code> · <code>categories</code></td><td>a product · a product group</td><td>1,040 · 12</td></tr><tr><td><code>stores</code> · <code>employees</code></td><td>a shop · a staff member</td><td>25 · 1,094</td></tr></tbody></table></div><div><div class="ex"><div class="ex-h">What period do the orders cover?</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*)        <span class="kw">AS</span> total_orders,
+       <span class="fn">MIN</span>(order_date) <span class="kw">AS</span> first_day,
+       <span class="fn">MAX</span>(order_date) <span class="kw">AS</span> last_day
+<span class="kw">FROM</span> orders;</pre><div class="res"><table><thead><tr><th>total_orders</th><th>first_day</th><th>last_day</th></tr></thead><tbody><tr><td>5000</td><td>2025-01-01</td><td>2026-09-30</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div></div><div class="ex"><div class="ex-h">An invoice = one header row in orders + its lines in order_items</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> * <span class="kw">FROM</span> order_items <span class="kw">WHERE</span> order_id = <span class="nu">10001</span>;</pre><div class="res"><table><thead><tr><th>order_item_id</th><th>order_id</th><th>product_id</th><th>quantity</th><th>unit_price</th></tr></thead><tbody><tr><td>1</td><td>10001</td><td>P0675</td><td>1</td><td>229</td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x">Order 10001 holds three different products, each on its own line.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">12 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="13" data-title="🗺️ Our Data Model: The ER Diagram">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🗺️ Our Data Model: The ER Diagram</h2><p class="lead">🔑 marks the <b>primary key</b>, 🔗 a <b>foreign key</b>. Every 🔗 points to a 🔑 in another table: that is a <b>relationship</b>.</p><div style="font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0"><div style="flex:1;min-width:200px;border:3px solid #1D4ED8;border-radius:8px;background:#F8FAFC;color:#0F172A;overflow:hidden"><div style="background:#1D4ED8;color:#FFFFFF;font-weight:700;padding:4px 10px">customers</div><div style="padding:6px 10px;font-size:24px;line-height:1.35"><div style="padding:2px 0;font-weight:700;">🔑 customer_id</div><div style="padding:2px 0;">customer_name</div><div style="padding:2px 0;">city</div><div style="padding:2px 0;">email</div><div style="padding:2px 0;">signup_date</div><div style="padding:2px 0;">loyalty_tier</div></div></div><div style="flex:1;min-width:200px;border:3px solid #0F766E;border-radius:8px;background:#F8FAFC;color:#0F172A;overflow:hidden"><div style="background:#0F766E;color:#FFFFFF;font-weight:700;padding:4px 10px">orders</div><div style="padding:6px 10px;font-size:24px;line-height:1.35"><div style="padding:2px 0;font-weight:700;">🔑 order_id</div><div style="padding:2px 0;">order_date</div><div style="padding:2px 0;">🔗 store_id</div><div style="padding:2px 0;">🔗 customer_id</div><div style="padding:2px 0;">payment_mode</div></div></div><div style="flex:1;min-width:200px;border:3px solid #7C2D12;border-radius:8px;background:#F8FAFC;color:#0F172A;overflow:hidden"><div style="background:#7C2D12;color:#FFFFFF;font-weight:700;padding:4px 10px">order_items</div><div style="padding:6px 10px;font-size:24px;line-height:1.35"><div style="padding:2px 0;font-weight:700;">🔑 order_item_id</div><div style="padding:2px 0;">🔗 order_id</div><div style="padding:2px 0;">🔗 product_id</div><div style="padding:2px 0;">quantity</div><div style="padding:2px 0;">unit_price</div></div></div></div><div style="font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0"><div style="flex:1;min-width:200px;border:3px solid #6D28D9;border-radius:8px;background:#F8FAFC;color:#0F172A;overflow:hidden"><div style="background:#6D28D9;color:#FFFFFF;font-weight:700;padding:4px 10px">stores</div><div style="padding:6px 10px;font-size:24px;line-height:1.35"><div style="padding:2px 0;font-weight:700;">🔑 store_id</div><div style="padding:2px 0;">city</div><div style="padding:2px 0;">region</div><div style="padding:2px 0;">opened_date</div></div></div><div style="flex:1;min-width:200px;border:3px solid #B45309;border-radius:8px;background:#F8FAFC;color:#0F172A;overflow:hidden"><div style="background:#B45309;color:#FFFFFF;font-weight:700;padding:4px 10px">products</div><div style="padding:6px 10px;font-size:24px;line-height:1.35"><div style="padding:2px 0;font-weight:700;">🔑 product_id</div><div style="padding:2px 0;">product_name</div><div style="padding:2px 0;">🔗 category_id</div><div style="padding:2px 0;">cost_price</div><div style="padding:2px 0;">list_price</div></div></div><div style="flex:1;min-width:200px;border:3px solid #475569;border-radius:8px;background:#F8FAFC;color:#0F172A;overflow:hidden"><div style="background:#475569;color:#FFFFFF;font-weight:700;padding:4px 10px">categories</div><div style="padding:6px 10px;font-size:24px;line-height:1.35"><div style="padding:2px 0;font-weight:700;">🔑 category_id</div><div style="padding:2px 0;">category_name</div></div></div><div style="flex:1;min-width:200px;border:3px solid #BE185D;border-radius:8px;background:#F8FAFC;color:#0F172A;overflow:hidden"><div style="background:#BE185D;color:#FFFFFF;font-weight:700;padding:4px 10px">employees</div><div style="padding:6px 10px;font-size:24px;line-height:1.35"><div style="padding:2px 0;font-weight:700;">🔑 employee_id</div><div style="padding:2px 0;">employee_name</div><div style="padding:2px 0;">job_title</div><div style="padding:2px 0;">🔗 store_id</div><div style="padding:2px 0;">🔗 manager_id</div><div style="padding:2px 0;">hire_date</div><div style="padding:2px 0;">monthly_salary</div></div></div></div><div class="box tip"><div class="bt">🧭 In DBeaver</div><p>Open any table and click the <b>ER Diagram</b> tab, or right-click the connection → <b>View Diagram</b> to draw this for the whole database.</p></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">13 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="14" data-title="🗺️ Inspecting the Structure in SQL">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🗺️ Inspecting the Structure in SQL</h2><div class="cols " style="grid-template-columns:0.8fr 1.2fr"><div><div class="ex"><div class="ex-h">① Which tables exist?</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> name
+<span class="kw">FROM</span> sqlite_master
+<span class="kw">WHERE</span> type = <span class="st">'table'</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> name;</pre><div class="res"><table><thead><tr><th>name</th></tr></thead><tbody><tr><td>categories</td></tr><tr><td>customers</td></tr><tr><td>employees</td></tr><tr><td>order_items</td></tr><tr><td>orders</td></tr><tr><td>products</td></tr><tr><td>stores</td></tr></tbody></table><div class="cap">7 rows</div></div></div></div></div><div><div class="ex"><div class="ex-h">② Columns of a table (pk = 1 marks the PK)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> name, type, "notnull", pk
+<span class="kw">FROM</span> <span class="fn">pragma_table_info</span>(<span class="st">'orders'</span>);</pre><div class="res"><table><thead><tr><th>name</th><th>type</th><th>notnull</th><th>pk</th></tr></thead><tbody><tr><td>order_id</td><td>INTEGER</td><td>0</td><td>1</td></tr><tr><td>order_date</td><td>TEXT</td><td>1</td><td>0</td></tr><tr><td>store_id</td><td>TEXT</td><td>1</td><td>0</td></tr><tr><td>customer_id</td><td>TEXT</td><td>1</td><td>0</td></tr><tr><td>payment_mode</td><td>TEXT</td><td>0</td><td>0</td></tr></tbody></table><div class="cap">5 rows</div></div></div></div></div></div><div class="cols " style="grid-template-columns:1fr 1fr"><div><div class="ex"><div class="ex-h">③ Where does each foreign key point?</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> "<span class="kw">from</span>", "<span class="kw">table</span>", "to"
+<span class="kw">FROM</span> <span class="fn">pragma_foreign_key_list</span>(<span class="st">'orders'</span>);</pre><div class="res"><table><thead><tr><th>from</th><th>table</th><th>to</th></tr></thead><tbody><tr><td>customer_id</td><td>customers</td><td>customer_id</td></tr><tr><td>store_id</td><td>stores</td><td>store_id</td></tr></tbody></table><div class="cap">2 rows</div></div></div></div></div><div><div class="box info"><div class="bt">💡 Good to know</div><ul><li><code>PRAGMA</code> is <b>SQLite-specific</b>; other databases use <code>information_schema</code></li><li>In DBeaver the same facts are in a table’s <b>Properties</b>, <b>References</b> and <b>ER Diagram</b> tabs</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">14 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="15" data-title="📋 SELECT &amp; FROM: Choosing Columns">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>📋 SELECT &amp; FROM: Choosing Columns</h2><div class="cols " style="grid-template-columns:1.1fr 1fr"><div><pre class="sql "><span class="kw">SELECT</span> column1, column2      <span class="cm">-- WHAT to show</span>
+<span class="kw">FROM</span>   table_name;           <span class="cm">-- WHERE it lives</span></pre></div><div><div class="box info"><div class="bt">💡 The basic query</div><p>Every query says <b>what</b> you want (<code>SELECT</code>) and <b>where</b> it comes from (<code>FROM</code>).</p></div></div></div><div class="ex"><div class="ex-h">① Only the columns you need</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> product_name, list_price
+<span class="kw">FROM</span> products
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>product_name</th><th>list_price</th></tr></thead><tbody><tr><td>Aria File Folder (Premium)</td><td>89</td></tr><tr><td>Aria File Folder (Value Pack)</td><td>56</td></tr><tr><td>Kiwi File Folder (Value Pack)</td><td>43</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div><div class="cols " style="grid-template-columns:1.25fr 0.75fr"><div><div class="ex"><div class="ex-h">② A calculated column, named with AS</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> product_name,
+       list_price - cost_price <span class="kw">AS</span> margin_rs
+<span class="kw">FROM</span> products
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>product_name</th><th>margin_rs</th></tr></thead><tbody><tr><td>Aria File Folder (Premium)</td><td>20</td></tr><tr><td>Aria File Folder (Value Pack)</td><td>19</td></tr><tr><td>Kiwi File Folder (Value Pack)</td><td>17</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ DISTINCT removes repeats</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> region
+<span class="kw">FROM</span> stores;</pre><div class="res"><table><thead><tr><th>region</th></tr></thead><tbody><tr><td>North</td></tr><tr><td>West</td></tr><tr><td>South</td></tr><tr><td>East</td></tr><tr><td>Central</td></tr></tbody></table><div class="cap">5 rows</div></div></div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">15 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="16" data-title="📋 SELECT: Cheat Sheet, Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>📋 SELECT: Cheat Sheet, Do’s &amp; Don’ts</h2><table class="ref "><thead><tr><th>Need</th><th>SQL</th></tr></thead><tbody><tr><td>All columns</td><td><code>SELECT * FROM stores</code></td></tr><tr><td>Some columns</td><td><code>SELECT city, region FROM stores</code></td></tr><tr><td>Rename a column</td><td><code>SELECT list_price AS price FROM products</code></td></tr><tr><td>Calculate</td><td><code>SELECT list_price - cost_price AS margin FROM products</code></td></tr><tr><td>Remove repeats</td><td><code>SELECT DISTINCT region FROM stores</code></td></tr><tr><td>Only a few rows</td><td><code>SELECT * FROM stores LIMIT 5</code></td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Name the columns you need</li><li>Use <code>AS</code> to give calculated columns clear names</li><li>Use <code>LIMIT</code> when exploring big tables</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Use <code>SELECT *</code> in finished reports</li><li>Misspell column names: keywords can be any case, names must match</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">16 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="17" data-title="🔍 WHERE: Filtering Rows">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🔍 WHERE: Filtering Rows</h2><p class="lead"><code>WHERE</code> comes <b>after</b> <code>FROM</code>. A row is kept only when the condition is <b>TRUE</b>.</p><div class="ex"><div class="ex-h">① Compare + AND (text and dates in single quotes)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> order_id, order_date, store_id, payment_mode
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> payment_mode = <span class="st">'Cash'</span>
+  <span class="kw">AND</span> order_date &gt;= <span class="st">'2026-09-25'</span>;</pre><div class="res"><table><thead><tr><th>order_id</th><th>order_date</th><th>store_id</th><th>payment_mode</th></tr></thead><tbody><tr><td>14943</td><td>2026-09-25</td><td>S20</td><td>Cash</td></tr><tr><td>14945</td><td>2026-09-25</td><td>S10</td><td>Cash</td></tr></tbody></table><div class="cap">11 rows · first 2 shown</div></div></div></div><div class="ex"><div class="ex-h">② IN (a list) and BETWEEN (a range, both ends included)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> product_name, category_id, list_price
+<span class="kw">FROM</span> products
+<span class="kw">WHERE</span> category_id <span class="kw">IN</span> (<span class="nu">1</span>, <span class="nu">2</span>)
+  <span class="kw">AND</span> list_price <span class="kw">BETWEEN</span> <span class="nu">100</span> <span class="kw">AND</span> <span class="nu">130</span>;</pre><div class="res"><table><thead><tr><th>product_name</th><th>category_id</th><th>list_price</th></tr></thead><tbody><tr><td>Kiwi Geometry Box (Value Pack)</td><td>1</td><td>108</td></tr><tr><td>Terra Geometry Box (Value Pack)</td><td>1</td><td>115</td></tr></tbody></table><div class="cap">20 rows · first 2 shown</div></div></div></div><div class="ex"><div class="ex-h">③ LIKE (% = any text, _ = one character) and IS NOT NULL</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> customer_name, city, loyalty_tier
+<span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> customer_name <span class="kw">LIKE</span> <span class="st">'Aa%'</span>
+  <span class="kw">AND</span> loyalty_tier <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;</pre><div class="res"><table><thead><tr><th>customer_name</th><th>city</th><th>loyalty_tier</th></tr></thead><tbody><tr><td>Aarav Raman</td><td>Bhubaneswar</td><td>Silver</td></tr><tr><td>Aarav Hegde</td><td>Indore</td><td>Silver</td></tr></tbody></table><div class="cap">9 rows · first 2 shown</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">17 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="18" data-title="🔍 WHERE: Operators, Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🔍 WHERE: Operators, Do’s &amp; Don’ts</h2><table class="ref "><thead><tr><th>Need</th><th>SQL</th></tr></thead><tbody><tr><td>Compare</td><td><code>=</code>   <code>&lt;&gt;</code>   <code>&gt;</code>   <code>&lt;</code>   <code>&gt;=</code>   <code>&lt;=</code></td></tr><tr><td>Combine</td><td><code>AND</code>   <code>OR</code>   <code>NOT</code></td></tr><tr><td>One of a list</td><td><code>category_id IN (1, 2, 3)</code></td></tr><tr><td>Within a range</td><td><code>list_price BETWEEN 100 AND 500</code></td></tr><tr><td>Text pattern</td><td><code>customer_name LIKE 'A%'</code></td></tr><tr><td>Missing value</td><td><code>email IS NULL</code>   <code>email IS NOT NULL</code></td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Put text in <b>single quotes</b>: <code>'Cash'</code></li><li>Write dates as <code>'2026-03-15'</code> (year-month-day)</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Write <code>"Cash"</code>: double quotes mean a <b>column name</b></li><li>Write <code>= NULL</code>: use <code>IS NULL</code></li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">18 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="19" data-title="🚧 WHERE Pitfalls in SQL">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🚧 WHERE Pitfalls in SQL</h2><div class="cols "><div><div class="ex"><div class="ex-h">① = NULL never matches</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> wrong_answer
+<span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> email = <span class="kw">NULL</span>;</pre><div class="res"><table><thead><tr><th>wrong_answer</th></tr></thead><tbody><tr><td>0</td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x">NULL means <b>unknown</b>, so <code>=</code> is never TRUE.</div></div></div><div><div class="ex"><div class="ex-h">…use IS NULL</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> right_answer
+<span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> email <span class="kw">IS</span> <span class="kw">NULL</span>;</pre><div class="res"><table><thead><tr><th>right_answer</th></tr></thead><tbody><tr><td>82</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div></div><div class="ex"><div class="ex-h">② AND runs before OR: brackets change the answer</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> region, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> stores
+<span class="kw">FROM</span> stores
+<span class="kw">WHERE</span> (region = <span class="st">'North'</span> <span class="kw">OR</span> region = <span class="st">'South'</span>)
+  <span class="kw">AND</span> opened_date &gt; <span class="st">'2020-01-01'</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> region;</pre><div class="res"><table><thead><tr><th>region</th><th>stores</th></tr></thead><tbody><tr><td>North</td><td>3</td></tr><tr><td>South</td><td>4</td></tr></tbody></table><div class="cap">2 rows</div></div></div><div class="ex-x">Without the brackets you get <b>all</b> North stores plus only the <b>newer</b> South stores.</div></div><div class="cols "><div><div class="ex"><div class="ex-h">③ = is case-sensitive…</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> city <span class="kw">FROM</span> stores
+<span class="kw">WHERE</span> city = <span class="st">'delhi'</span>;</pre><div class="res"><table><thead><tr><th>city</th></tr></thead><tbody></tbody></table><div class="cap">0 rows</div></div></div></div></div><div><div class="ex"><div class="ex-h">…LIKE is not</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> city <span class="kw">FROM</span> stores
+<span class="kw">WHERE</span> city <span class="kw">LIKE</span> <span class="st">'delhi'</span>;</pre><div class="res"><table><thead><tr><th>city</th></tr></thead><tbody><tr><td>Delhi</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">19 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="20" data-title="🚧 WHERE: Do’s, Don’ts &amp; Errors">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>🚧 WHERE: Do’s, Don’ts &amp; Errors</h2><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Use <code>IS NULL</code> to find missing values</li><li>Use <b>brackets</b> when mixing <code>AND</code> and <code>OR</code></li><li>Store dates as <code>YYYY-MM-DD</code> text so comparing works</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Write <code>WHERE email = NULL</code>: it returns nothing</li><li>Forget that <code>AND</code> is applied <b>before</b> <code>OR</code></li><li>Assume <code>=</code> ignores capital letters</li></ul></div></div></div><table class="ref errs"><thead><tr><th>Statement</th><th>Error you get</th><th>Why</th></tr></thead><tbody><tr><td><pre class="sql inline"><span class="kw">SELECT</span> * <span class="kw">FROM</span> custmers;</pre></td><td class="em">no such table: custmers</td><td>A typo in the table name</td></tr><tr><td><pre class="sql inline"><span class="kw">SELECT</span> customer_nme <span class="kw">FROM</span> customers;</pre></td><td class="em">no such column: customer_nme</td><td>A typo in the column name</td></tr><tr><td><pre class="sql inline"><span class="kw">SELECT</span> * FORM stores;</pre></td><td class="em">near &quot;FORM&quot;: syntax error</td><td>The error names the word <b>after</b> the typo</td></tr><tr><td><pre class="sql inline"><span class="kw">SELECT</span> * <span class="kw">FROM</span> stores <span class="kw">WHERE</span> city = Delhi;</pre></td><td class="em">no such column: Delhi</td><td>Text without quotes is read as a column</td></tr></tbody></table>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">20 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="21" data-title="📶 ORDER BY, LIMIT, CASE &amp; Functions">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>📶 ORDER BY, LIMIT, CASE &amp; Functions</h2><div class="ex"><div class="ex-h">① Newest orders first, ties broken by order_id: the top 3</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> order_id, order_date, store_id
+<span class="kw">FROM</span> orders
+<span class="kw">ORDER</span> <span class="kw">BY</span> order_date <span class="kw">DESC</span>, order_id <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>order_id</th><th>order_date</th><th>store_id</th></tr></thead><tbody><tr><td>15000</td><td>2026-09-30</td><td>S05</td></tr><tr><td>14999</td><td>2026-09-30</td><td>S09</td></tr><tr><td>14998</td><td>2026-09-30</td><td>S02</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div><div class="ex"><div class="ex-h">② CASE builds a label; ROUND builds a percentage</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> product_name, list_price,
+       <span class="kw">CASE</span> <span class="kw">WHEN</span> list_price &gt;= <span class="nu">1500</span> <span class="kw">THEN</span> <span class="st">'Premium'</span>
+            <span class="kw">WHEN</span> list_price &gt;= <span class="nu">500</span>  <span class="kw">THEN</span> <span class="st">'Mid'</span>
+            <span class="kw">ELSE</span> <span class="st">'Budget'</span> <span class="kw">END</span>                     <span class="kw">AS</span> price_band,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * (list_price - cost_price) / list_price, <span class="nu">1</span>) <span class="kw">AS</span> margin_pct
+<span class="kw">FROM</span> products
+<span class="kw">ORDER</span> <span class="kw">BY</span> margin_pct <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>product_name</th><th>list_price</th><th>price_band</th><th>margin_pct</th></tr></thead><tbody><tr><td>Zenith Plant Pot (Standard)</td><td>311</td><td>Budget</td><td>42.1</td></tr><tr><td>Pulse Pen Pack (Value Pack)</td><td>88</td><td>Budget</td><td>42</td></tr><tr><td>Kiwi Gym Gloves (Premium)</td><td>400</td><td>Budget</td><td>42</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div><div class="ex"><div class="ex-h">③ A month from a date with strftime</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> order_date, <span class="fn">strftime</span>(<span class="st">'%Y-%m'</span>, order_date) <span class="kw">AS</span> month
+<span class="kw">FROM</span> orders
+<span class="kw">LIMIT</span> <span class="nu">1</span>;</pre><div class="res"><table><thead><tr><th>order_date</th><th>month</th></tr></thead><tbody><tr><td>2025-01-01</td><td>2025-01</td></tr></tbody></table><div class="cap">1 row</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">21 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="22" data-title="📶 Sorting &amp; Shaping: Cheat Sheet, Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 1</div><h2>📶 Sorting &amp; Shaping: Cheat Sheet, Do’s &amp; Don’ts</h2><table class="ref "><thead><tr><th>Need</th><th>SQL</th></tr></thead><tbody><tr><td>Sort (ASC is the default)</td><td><code>ORDER BY list_price DESC</code></td></tr><tr><td>Sort by several columns</td><td><code>ORDER BY region, city</code></td></tr><tr><td>Top N / skip rows</td><td><code>ORDER BY … DESC LIMIT 5</code>   <code>LIMIT 5 OFFSET 5</code></td></tr><tr><td>If / else column</td><td><code>CASE WHEN … THEN … ELSE … END</code></td></tr><tr><td>Round / text / dates</td><td><code>ROUND(x, 1)</code>   <code>UPPER(text)</code>   <code>strftime('%Y-%m', order_date)</code></td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Always write <code>ORDER BY</code> when order matters</li><li>Use <code>100.0 * a / b</code> for percentages</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Trust the default row order: it is <b>not guaranteed</b></li><li>Divide two whole numbers: <code>7 / 2 = 3</code></li></ul></div></div></div><div class="ex"><div class="ex-h">Integer division drops the decimals</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="nu">7</span> / <span class="nu">2</span>   <span class="kw">AS</span> wrong,
+       <span class="nu">7</span> / <span class="nu">2.0</span> <span class="kw">AS</span> right_answer;</pre><div class="res"><table><thead><tr><th>wrong</th><th>right_answer</th></tr></thead><tbody><tr><td>3</td><td>3.5</td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x">Make one number decimal (<code>2.0</code> or <code>100.0 * …</code>) to keep the fraction.</div></div><div class="box warn"><div class="bt">⚠️ Dialect note</div><p>SQLite sorts <code>NULL</code> <b>first</b> in ascending order. Add <code>NULLS LAST</code> to move them to the end.</p></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 1</span><span class="pg">22 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide hero" data-n="23" data-title="Aggregations, GROUP BY &amp; Joins">
+      <div class="hero-deco"></div>
+      <div class="frame"><div class="fit"><div class="h-tag">LECTURE 2</div><h1>Aggregations, GROUP BY &amp; Joins</h1><div class="h-bar"></div><div class="h-sub">COUNT · SUM · AVG · GROUP BY · HAVING · INNER JOIN · LEFT JOIN</div></div></div>
+      <div class="hero-foot"><span>Relational Data &amp; SQL</span><span>23 / 56</span></div>
+    </section>
+    <section class="slide" data-n="24" data-title="🧮 Aggregate Functions: One Answer from Many Rows">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>🧮 Aggregate Functions: One Answer from Many Rows</h2><p class="lead">An aggregate function reads <b>many rows</b> and returns <b>one value</b>.</p><div class="ex"><div class="ex-h">① Summarise a whole table in one row</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*)                  <span class="kw">AS</span> lines,
+       <span class="fn">SUM</span>(quantity)             <span class="kw">AS</span> units_sold,
+       <span class="fn">MIN</span>(unit_price)           <span class="kw">AS</span> cheapest,
+       <span class="fn">MAX</span>(unit_price)           <span class="kw">AS</span> dearest,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(unit_price), <span class="nu">2</span>) <span class="kw">AS</span> average_price
+<span class="kw">FROM</span> order_items;</pre><div class="res"><table><thead><tr><th>lines</th><th>units_sold</th><th>cheapest</th><th>dearest</th><th>average_price</th></tr></thead><tbody><tr><td>10956</td><td>23724</td><td>23</td><td>3643</td><td>645.95</td></tr></tbody></table><div class="cap">1 row</div></div></div></div><div class="cols " style="grid-template-columns:0.85fr 1.15fr"><div><div class="ex"><div class="ex-h">② Revenue: multiply on every row, THEN add up</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">SUM</span>(quantity * unit_price) <span class="kw">AS</span> total_revenue
+<span class="kw">FROM</span> order_items;</pre><div class="res"><table><thead><tr><th>total_revenue</th></tr></thead><tbody><tr><td>12710605</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*)             <span class="kw">AS</span> all_customers,
+       <span class="fn">COUNT</span>(email)         <span class="kw">AS</span> with_email,  <span class="cm">-- NULLs skipped</span>
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> city) <span class="kw">AS</span> cities
+<span class="kw">FROM</span> customers;</pre><div class="res"><table><thead><tr><th>all_customers</th><th>with_email</th><th>cities</th></tr></thead><tbody><tr><td>1200</td><td>1118</td><td>29</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">24 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="25" data-title="🧮 Aggregates: Cheat Sheet, Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>🧮 Aggregates: Cheat Sheet, Do’s &amp; Don’ts</h2><table class="ref "><thead><tr><th>Function</th><th>Gives</th><th>NULLs</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>Number of rows</td><td>Counts every row</td></tr><tr><td><code>COUNT(column)</code></td><td>Number of non-empty values</td><td>Skips NULL</td></tr><tr><td><code>COUNT(DISTINCT column)</code></td><td>Number of different values</td><td>Skips NULL</td></tr><tr><td><code>SUM(x)</code>   <code>AVG(x)</code></td><td>Total / average</td><td>Skips NULL</td></tr><tr><td><code>MIN(x)</code>   <code>MAX(x)</code></td><td>Smallest / largest</td><td>Skips NULL</td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Use <code>COUNT(*)</code> to count rows</li><li>Use <code>COUNT(DISTINCT …)</code> for “how many different”</li><li>Calculate the row value first: <code>SUM(quantity * unit_price)</code></li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Mix a plain column with an aggregate and no <code>GROUP BY</code></li><li>Put an aggregate in <code>WHERE</code> (use <code>HAVING</code>)</li><li>Expect <code>AVG</code> to count NULLs as zero</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">25 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="26" data-title="🗂️ GROUP BY &amp; HAVING">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>🗂️ GROUP BY &amp; HAVING</h2><div class="cols " style="grid-template-columns:1.15fr 1fr"><div><pre class="sql "><span class="kw">SELECT</span>   column, AGGREGATE(...)
+<span class="kw">FROM</span>     <span class="kw">table</span>
+<span class="kw">WHERE</span>    row_condition    <span class="cm">-- filters ROWS, before grouping</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> column
+<span class="kw">HAVING</span>   group_condition  <span class="cm">-- filters GROUPS, after grouping</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> ...
+<span class="kw">LIMIT</span>    ...;</pre></div><div><div class="ex"><div class="ex-h">① One row per payment mode</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> payment_mode, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> orders
+<span class="kw">FROM</span> orders
+<span class="kw">GROUP</span> <span class="kw">BY</span> payment_mode
+<span class="kw">ORDER</span> <span class="kw">BY</span> orders <span class="kw">DESC</span>;</pre><div class="res"><table><thead><tr><th>payment_mode</th><th>orders</th></tr></thead><tbody><tr><td>UPI</td><td>2250</td></tr><tr><td>Card</td><td>1438</td></tr><tr><td>Cash</td><td>991</td></tr><tr><td>Wallet</td><td>271</td></tr></tbody></table><div class="cap">5 rows · first 4 shown</div></div></div></div></div></div><div class="cols " style="grid-template-columns:1.15fr 1fr"><div><div class="ex"><div class="ex-h">② Revenue per month</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">strftime</span>(<span class="st">'%Y-%m'</span>, o.order_date) <span class="kw">AS</span> month,
+       <span class="fn">SUM</span>(i.quantity * i.unit_price)  <span class="kw">AS</span> revenue
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+<span class="kw">GROUP</span> <span class="kw">BY</span> month
+<span class="kw">ORDER</span> <span class="kw">BY</span> month
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>month</th><th>revenue</th></tr></thead><tbody><tr><td>2025-01</td><td>503149</td></tr><tr><td>2025-02</td><td>478826</td></tr><tr><td>2025-03</td><td>540602</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ HAVING keeps groups that pass</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> customer_id, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> orders
+<span class="kw">FROM</span> orders
+<span class="kw">GROUP</span> <span class="kw">BY</span> customer_id
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt;= <span class="nu">25</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> orders <span class="kw">DESC</span>;</pre><div class="res"><table><thead><tr><th>customer_id</th><th>orders</th></tr></thead><tbody><tr><td>C0985</td><td>32</td></tr><tr><td>C1044</td><td>27</td></tr><tr><td>C0507</td><td>25</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">26 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="27" data-title="🚧 GROUP BY in SQL: WHERE vs HAVING &amp; the SQLite Trap">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>🚧 GROUP BY in SQL: WHERE vs HAVING &amp; the SQLite Trap</h2><div class="ex"><div class="ex-h">① WHERE filters rows BEFORE grouping, HAVING filters groups AFTER</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> store_id, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> cash_orders
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> payment_mode = <span class="st">'Cash'</span>    <span class="cm">-- only cash rows are grouped</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> store_id
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt;= <span class="nu">50</span>          <span class="cm">-- only stores with 50+ cash orders</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> cash_orders <span class="kw">DESC</span>;</pre><div class="res"><table><thead><tr><th>store_id</th><th>cash_orders</th></tr></thead><tbody><tr><td>S01</td><td>67</td></tr><tr><td>S02</td><td>59</td></tr><tr><td>S04</td><td>56</td></tr></tbody></table><div class="cap">7 rows · first 3 shown</div></div></div></div><div class="cols "><div><div class="ex"><div class="ex-h">② Group by two columns</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> store_id, payment_mode, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> orders
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> store_id = <span class="st">'S01'</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> store_id, payment_mode
+<span class="kw">ORDER</span> <span class="kw">BY</span> orders <span class="kw">DESC</span>;</pre><div class="res"><table><thead><tr><th>store_id</th><th>payment_mode</th><th>orders</th></tr></thead><tbody><tr><td>S01</td><td>UPI</td><td>124</td></tr><tr><td>S01</td><td>Card</td><td>78</td></tr><tr><td>S01</td><td>Cash</td><td>67</td></tr></tbody></table><div class="cap">4 rows · first 3 shown</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ Trap: order_date is not in GROUP BY</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> store_id, order_date, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> orders
+<span class="kw">FROM</span> orders
+<span class="kw">GROUP</span> <span class="kw">BY</span> store_id
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>store_id</th><th>order_date</th><th>orders</th></tr></thead><tbody><tr><td>S01</td><td>2025-01-01</td><td>290</td></tr><tr><td>S02</td><td>2025-01-02</td><td>307</td></tr><tr><td>S03</td><td>2025-01-01</td><td>309</td></tr></tbody></table><div class="cap">3 rows</div></div></div><div class="ex-x">No error in SQLite, but the date is <b>one arbitrary row</b>. Other databases refuse.</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">27 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="28" data-title="🚧 GROUP BY: Do’s, Don’ts &amp; Errors">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>🚧 GROUP BY: Do’s, Don’ts &amp; Errors</h2><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Put every plain <code>SELECT</code> column in <code>GROUP BY</code></li><li><code>WHERE</code> = filter <b>rows</b> · <code>HAVING</code> = filter <b>groups</b></li><li>Clause order: <code>WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</code></li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Trust a plain column missing from <code>GROUP BY</code></li><li>Group by a <b>name</b> when you mean an <b>ID</b></li><li>Join to order lines, then count orders: each order repeats</li></ul></div></div></div><table class="ref errs"><thead><tr><th>Statement</th><th>Error you get</th><th>Why</th></tr></thead><tbody><tr><td><pre class="sql inline"><span class="kw">SELECT</span> store_id <span class="kw">FROM</span> orders <span class="kw">WHERE</span> <span class="fn">COUNT</span>(*) &gt; <span class="nu">100</span> <span class="kw">GROUP</span> <span class="kw">BY</span> store_id;</pre></td><td class="em">misuse of aggregate: COUNT()</td><td>Aggregates are not allowed in <code>WHERE</code>: use <code>HAVING COUNT(*) &gt; 100</code></td></tr></tbody></table><div class="box warn"><div class="bt">⚠️ Dialect note: SQLite is too forgiving</div><p>PostgreSQL, MySQL and SQL Server reject a plain column missing from <code>GROUP BY</code>. SQLite silently picks one row. Never rely on it.</p></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">28 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="29" data-title="🔗 INNER JOIN: Combining Tables">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>🔗 INNER JOIN: Combining Tables</h2><div class="cols " style="grid-template-columns:1.35fr 1fr"><div><pre class="sql "><span class="kw">SELECT</span> o.order_id, c.customer_name
+<span class="kw">FROM</span>   orders o                                 <span class="cm">-- o is an alias</span>
+<span class="kw">JOIN</span>   customers c <span class="kw">ON</span> c.customer_id = o.customer_id; <span class="cm">-- the matching rule</span></pre></div><div><div class="box info"><div class="bt">💡 How it works</div><ul><li>Rows line up where the <b>FK</b> matches the <b>PK</b></li><li><code>JOIN</code> (= <code>INNER JOIN</code>) keeps only rows that match in <b>both</b></li></ul></div></div></div><div class="ex"><div class="ex-h">① Orders with the customer’s name (2 tables)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> o.order_id, o.order_date, c.customer_name, c.city
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> c.customer_id = o.customer_id
+<span class="kw">ORDER</span> <span class="kw">BY</span> o.order_id
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>order_id</th><th>order_date</th><th>customer_name</th><th>city</th></tr></thead><tbody><tr><td>10001</td><td>2025-01-01</td><td>Kritika Sen</td><td>Gurugram</td></tr><tr><td>10002</td><td>2025-01-01</td><td>Sita Shankar</td><td>Ahmedabad</td></tr><tr><td>10003</td><td>2025-01-01</td><td>Amit Bose</td><td>Pune</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div><div class="ex"><div class="ex-h">② Chain joins + GROUP BY: revenue by category (3 tables)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> cat.category_name, <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> revenue
+<span class="kw">FROM</span> order_items i
+<span class="kw">JOIN</span> products   p   <span class="kw">ON</span> p.product_id    = i.product_id
+<span class="kw">JOIN</span> categories cat <span class="kw">ON</span> cat.category_id = p.category_id
+<span class="kw">GROUP</span> <span class="kw">BY</span> cat.category_name
+<span class="kw">ORDER</span> <span class="kw">BY</span> revenue <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>category_name</th><th>revenue</th></tr></thead><tbody><tr><td>Home &amp; Kitchen</td><td>2208831</td></tr><tr><td>Footwear</td><td>1998568</td></tr><tr><td>Electronics</td><td>1740320</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">29 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="30" data-title="⬅️ LEFT JOIN: Keep Everything, Find the Gaps">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>⬅️ LEFT JOIN: Keep Everything, Find the Gaps</h2><p class="lead"><code>LEFT JOIN</code> keeps <b>every row of the left table</b>. With no match on the right, the right-hand columns are <code>NULL</code>.</p><div class="ex"><div class="ex-h">① Products that have NEVER been sold</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> p.product_id, p.product_name
+<span class="kw">FROM</span> products p
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.product_id = p.product_id
+<span class="kw">WHERE</span> i.order_item_id <span class="kw">IS</span> <span class="kw">NULL</span>      <span class="cm">-- no matching line</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>product_id</th><th>product_name</th></tr></thead><tbody><tr><td>P0008</td><td>Terra File Folder (Value Pack)</td></tr><tr><td>P0016</td><td>Terra Geometry Box (Standard)</td></tr><tr><td>P0051</td><td>Zenith Notebook (Value Pack)</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div><div class="cols " style="grid-template-columns:1.2fr 1fr"><div><div class="ex"><div class="ex-h">② Stores with the fewest orders (zero included)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> s.store_id, s.city,
+       <span class="fn">COUNT</span>(o.order_id) <span class="kw">AS</span> orders  <span class="cm">-- skips the empty row</span>
+<span class="kw">FROM</span> stores s
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> orders o <span class="kw">ON</span> o.store_id = s.store_id
+<span class="kw">GROUP</span> <span class="kw">BY</span> s.store_id, s.city
+<span class="kw">ORDER</span> <span class="kw">BY</span> orders
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>store_id</th><th>city</th><th>orders</th></tr></thead><tbody><tr><td>S24</td><td>Raipur</td><td>0</td></tr><tr><td>S25</td><td>Guwahati</td><td>0</td></tr><tr><td>S23</td><td>Mysuru</td><td>78</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ How many customers never ordered?</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> never_ordered
+<span class="kw">FROM</span> customers c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> orders o
+       <span class="kw">ON</span> o.customer_id = c.customer_id
+<span class="kw">WHERE</span> o.order_id <span class="kw">IS</span> <span class="kw">NULL</span>;</pre><div class="res"><table><thead><tr><th>never_ordered</th></tr></thead><tbody><tr><td>166</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">30 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="31" data-title="🔗 Joins: Cheat Sheet, Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>🔗 Joins: Cheat Sheet, Do’s &amp; Don’ts</h2><table class="ref "><thead><tr><th>Join type</th><th>Keeps</th><th>Use it for</th></tr></thead><tbody><tr><td><code>JOIN</code> (inner)</td><td>Only rows matching in both</td><td>Normal lookups</td></tr><tr><td><code>LEFT JOIN</code></td><td>All left rows + matches</td><td>“Show everything, even without orders”</td></tr><tr><td><code>LEFT JOIN … WHERE right.key IS NULL</code></td><td>Left rows with <b>no</b> match</td><td>Unsold products, customers who never ordered</td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Join on <b>keys</b> (IDs), not on names</li><li>Alias every table and prefix every column</li><li>Put the table you want to keep on the <b>left</b></li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Forget the <code>ON</code>: you get every combination</li><li>Filter the right table in <code>WHERE</code>: it becomes an inner join (put it in <code>ON</code>)</li><li>Use <code>COUNT(*)</code> after a left join (use <code>COUNT(right.key)</code>)</li></ul></div></div></div><div class="box warn"><div class="bt">⚠️ Dialect note</div><p><code>RIGHT JOIN</code> and <code>FULL JOIN</code> need SQLite 3.39+. The safe way: swap the tables and use <code>LEFT JOIN</code>.</p></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">31 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="32" data-title="⚠️ Join Pitfalls &amp; Self-Joins in SQL">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>⚠️ Join Pitfalls &amp; Self-Joins in SQL</h2><div class="ex"><div class="ex-h">① The fan-out trap: one order has several lines, so the join multiplies rows</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> (<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> orders) <span class="kw">AS</span> real_orders,
+       <span class="fn">COUNT</span>(*)                       <span class="kw">AS</span> rows_after_join,
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> o.order_id)     <span class="kw">AS</span> counted_correctly
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id;</pre><div class="res"><table><thead><tr><th>real_orders</th><th>rows_after_join</th><th>counted_correctly</th></tr></thead><tbody><tr><td>5000</td><td>10956</td><td>5000</td></tr></tbody></table><div class="cap">1 row</div></div></div></div><div class="ex"><div class="ex-h">② Self-join: the same table twice, as employee and as manager</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> e.employee_name <span class="kw">AS</span> employee, e.job_title, m.employee_name <span class="kw">AS</span> manager
+<span class="kw">FROM</span> employees e
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> employees m <span class="kw">ON</span> m.employee_id = e.manager_id
+<span class="kw">WHERE</span> e.store_id = <span class="st">'S01'</span> <span class="kw">AND</span> e.job_title &lt;&gt; <span class="st">'Cashier'</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>employee</th><th>job_title</th><th>manager</th></tr></thead><tbody><tr><td>Suresh Shankar</td><td>Store Manager</td><td>Varun Agarwal</td></tr><tr><td>Swati Mehta</td><td>Assistant Manager</td><td>Suresh Shankar</td></tr><tr><td>Sameer Yadav</td><td>Assistant Manager</td><td>Suresh Shankar</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div><table class="ref errs"><thead><tr><th>Statement</th><th>Error you get</th><th>Why</th></tr></thead><tbody><tr><td><pre class="sql inline"><span class="kw">SELECT</span> store_id <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> stores s <span class="kw">ON</span> s.store_id = o.store_id;</pre></td><td class="em">ambiguous column name: store_id</td><td>The column is in both tables: write <code>o.store_id</code></td></tr></tbody></table>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">32 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="33" data-title="⚠️ Join Pitfalls: Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 2</div><h2>⚠️ Join Pitfalls: Do’s &amp; Don’ts</h2><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Compare row counts <b>before and after</b> a join</li><li>Use <code>COUNT(DISTINCT o.order_id)</code> after joining order lines</li><li>Self-join with <b>two different aliases</b> (employee → manager)</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Sum an order-level value after joining lines: it counts once per line</li><li>Use a column name without a table alias when it is in both tables</li></ul></div></div></div><div class="ex"><div class="ex-h">A wrong join gives no error, just nonsense</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> rows_returned
+<span class="kw">FROM</span> stores s
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> c.city = s.city;   <span class="cm">-- not a key!</span></pre><div class="res"><table><thead><tr><th>rows_returned</th></tr></thead><tbody><tr><td>971</td></tr></tbody></table><div class="cap">1 row</div></div></div><div class="ex-x">Every customer in a store city matches every store there: <b>far too many rows</b>.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 2</span><span class="pg">33 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide hero" data-n="34" data-title="Subqueries, CTEs &amp; Window Functions">
+      <div class="hero-deco"></div>
+      <div class="frame"><div class="fit"><div class="h-tag">LECTURE 3</div><h1>Subqueries, CTEs &amp; Window Functions</h1><div class="h-bar"></div><div class="h-sub">Subqueries · EXISTS · WITH · RANK · Running totals · LAG</div></div></div>
+      <div class="hero-foot"><span>Relational Data &amp; SQL</span><span>34 / 56</span></div>
+    </section>
+    <section class="slide" data-n="35" data-title="🪆 Subqueries: A Query Inside a Query">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🪆 Subqueries: A Query Inside a Query</h2><p class="lead">A subquery is a <code>SELECT</code> in brackets inside another query. The <b>inner</b> query runs first and hands its result to the <b>outer</b> one.</p><div class="ex"><div class="ex-h">① Scalar subquery (one value): products above the average price</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> product_name, list_price
+<span class="kw">FROM</span> products
+<span class="kw">WHERE</span> list_price &gt; (<span class="kw">SELECT</span> <span class="fn">AVG</span>(list_price) <span class="kw">FROM</span> products)
+<span class="kw">ORDER</span> <span class="kw">BY</span> list_price <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>product_name</th><th>list_price</th></tr></thead><tbody><tr><td>Orbit Dinner Set (Premium)</td><td>3643</td></tr><tr><td>Orbit Sports Shoes (Premium)</td><td>3643</td></tr><tr><td>Zenith Dinner Set (Premium)</td><td>3373</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div><div class="cols "><div><div class="ex"><div class="ex-h">② IN (a list): customers who ordered in Sep 2026</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> customer_id, customer_name
+<span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> customer_id <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> customer_id <span class="kw">FROM</span> orders
+    <span class="kw">WHERE</span> order_date &gt;= <span class="st">'2026-09-01'</span>)
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>customer_id</th><th>customer_name</th></tr></thead><tbody><tr><td>C0011</td><td>Anil Hegde</td></tr><tr><td>C0025</td><td>Lata Menon</td></tr><tr><td>C0026</td><td>Vikram Kulkarni</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ Derived table in FROM: totals, then a summary</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*)                   <span class="kw">AS</span> customers,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(total_spend), <span class="nu">0</span>) <span class="kw">AS</span> avg_spend
+<span class="kw">FROM</span> (<span class="kw">SELECT</span> o.customer_id,
+             <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> total_spend
+      <span class="kw">FROM</span> orders o
+      <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+      <span class="kw">GROUP</span> <span class="kw">BY</span> o.customer_id) <span class="kw">AS</span> per_customer;</pre><div class="res"><table><thead><tr><th>customers</th><th>avg_spend</th></tr></thead><tbody><tr><td>1034</td><td>12293</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">35 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="36" data-title="🔁 Correlated Subqueries, EXISTS &amp; the NOT IN Trap">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🔁 Correlated Subqueries, EXISTS &amp; the NOT IN Trap</h2><div class="ex"><div class="ex-h">① Correlated: above the average of THEIR OWN category</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> p.product_name, p.category_id, p.list_price
+<span class="kw">FROM</span> products p
+<span class="kw">WHERE</span> p.list_price &gt; (<span class="kw">SELECT</span> <span class="fn">AVG</span>(p2.list_price)
+                      <span class="kw">FROM</span> products p2
+                      <span class="kw">WHERE</span> p2.category_id = p.category_id) <span class="cm">-- outer row</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> p.list_price <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>product_name</th><th>category_id</th><th>list_price</th></tr></thead><tbody><tr><td>Orbit Dinner Set (Premium)</td><td>4</td><td>3643</td></tr><tr><td>Orbit Sports Shoes (Premium)</td><td>9</td><td>3643</td></tr><tr><td>Zenith Dinner Set (Premium)</td><td>4</td><td>3373</td></tr></tbody></table><div class="cap">3 rows</div></div></div><div class="ex-x">It re-runs <b>for each outer row</b>.</div></div><div class="cols "><div><div class="ex"><div class="ex-h">② NOT EXISTS: customers who never ordered</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> never_ordered
+<span class="kw">FROM</span> customers c
+<span class="kw">WHERE</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> (<span class="kw">SELECT</span> <span class="nu">1</span> <span class="kw">FROM</span> orders o
+                  <span class="kw">WHERE</span> o.customer_id = c.customer_id);</pre><div class="res"><table><thead><tr><th>never_ordered</th></tr></thead><tbody><tr><td>166</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div><div><div class="ex"><div class="ex-h">③ NOT IN trap: one NULL in the list, nothing matches</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="st">'Cheque'</span> <span class="kw">AS</span> mode
+<span class="kw">WHERE</span> <span class="st">'Cheque'</span> <span class="kw">NOT</span> <span class="kw">IN</span>
+      (<span class="kw">SELECT</span> payment_mode <span class="kw">FROM</span> orders);</pre><div class="res"><table><thead><tr><th>mode</th></tr></thead><tbody></tbody></table><div class="cap">0 rows</div></div></div><div class="ex-x"><code>payment_mode</code> has NULLs, so the answer is <b>0 rows</b>.</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">36 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="37" data-title="🪆 Subqueries: Do’s, Don’ts &amp; Errors">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🪆 Subqueries: Do’s, Don’ts &amp; Errors</h2><table class="ref "><thead><tr><th>Where it sits</th><th>Returns</th><th>Example</th></tr></thead><tbody><tr><td><code>WHERE x &gt; (…)</code></td><td>One value (scalar)</td><td><code>list_price &gt; (SELECT AVG(list_price) FROM products)</code></td></tr><tr><td><code>WHERE x IN (…)</code></td><td>A list of values</td><td><code>customer_id IN (SELECT customer_id FROM orders)</code></td></tr><tr><td><code>FROM (…) AS t</code></td><td>A table (derived table)</td><td><code>FROM (SELECT … GROUP BY …) AS per_customer</code></td></tr><tr><td><code>WHERE EXISTS (…)</code></td><td>TRUE / FALSE</td><td><code>EXISTS (SELECT 1 FROM orders o WHERE …)</code></td></tr></tbody></table><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Test the <b>inner</b> query alone first</li><li>Give a derived table an alias</li><li>Use <code>NOT EXISTS</code> (or <code>LEFT JOIN … IS NULL</code>) for “has no…”</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Use <code>NOT IN (subquery)</code> when it can return <code>NULL</code></li><li>Nest five levels deep: use a CTE</li><li>Return two columns where one value is expected</li></ul></div></div></div><table class="ref errs"><thead><tr><th>Statement</th><th>Error you get</th><th>Why</th></tr></thead><tbody><tr><td><pre class="sql inline"><span class="kw">SELECT</span> product_name <span class="kw">FROM</span> products <span class="kw">WHERE</span> list_price &gt; (<span class="kw">SELECT</span> <span class="fn">AVG</span>(list_price), <span class="fn">MAX</span>(list_price) <span class="kw">FROM</span> products);</pre></td><td class="em">row value misused</td><td>Two columns where one value is expected</td></tr></tbody></table>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">37 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="38" data-title="🧱 CTEs: Name Your Steps with WITH">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🧱 CTEs: Name Your Steps with WITH</h2><div class="cols " style="grid-template-columns:0.9fr 1.1fr"><div><pre class="sql "><span class="kw">WITH</span> step_one <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> ...
+),
+step_two <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> ... <span class="kw">FROM</span> step_one ...
+)
+<span class="kw">SELECT</span> ... <span class="kw">FROM</span> step_two;</pre></div><div><div class="box info"><div class="bt">💡 Definition</div><p>A <b>CTE</b> (Common Table Expression) gives a query a <b>name</b> so you can use it like a table. Nested queries become a readable, top-to-bottom story.</p></div></div></div><div class="ex"><div class="ex-h">① One CTE: total spend per customer, then the top 3 with names</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> customer_spend <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> o.customer_id, <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> total_spend
+    <span class="kw">FROM</span> orders o
+    <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> o.customer_id
+)
+<span class="kw">SELECT</span> c.customer_name, cs.total_spend
+<span class="kw">FROM</span> customer_spend cs
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> c.customer_id = cs.customer_id
+<span class="kw">ORDER</span> <span class="kw">BY</span> cs.total_spend <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>customer_name</th><th>total_spend</th></tr></thead><tbody><tr><td>Harish Yadav</td><td>82234</td></tr><tr><td>Rohit Mishra</td><td>68787</td></tr><tr><td>Amit Hegde</td><td>66221</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">38 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="39" data-title="🧱 CTEs: Chaining Steps, Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🧱 CTEs: Chaining Steps, Do’s &amp; Don’ts</h2><div class="ex"><div class="ex-h">② Two chained CTEs: which months beat the average month?</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> monthly <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> <span class="fn">strftime</span>(<span class="st">'%Y-%m'</span>, o.order_date) <span class="kw">AS</span> month,
+           <span class="fn">SUM</span>(i.quantity * i.unit_price)  <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> month
+),
+average_month <span class="kw">AS</span> (<span class="kw">SELECT</span> <span class="fn">AVG</span>(revenue) <span class="kw">AS</span> avg_revenue <span class="kw">FROM</span> monthly)
+<span class="kw">SELECT</span> m.month, m.revenue
+<span class="kw">FROM</span> monthly m <span class="kw">CROSS</span> <span class="kw">JOIN</span> average_month a
+<span class="kw">WHERE</span> m.revenue &gt; a.avg_revenue
+<span class="kw">ORDER</span> <span class="kw">BY</span> m.revenue <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>month</th><th>revenue</th></tr></thead><tbody><tr><td>2025-11</td><td>939798</td></tr><tr><td>2025-10</td><td>918773</td></tr><tr><td>2025-12</td><td>727186</td></tr></tbody></table><div class="cap">3 rows</div></div></div><div class="ex-x"><code>average_month</code> reads from <code>monthly</code>: later steps can use earlier ones.</div></div><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Name each step for what it means</li><li>Chain CTEs with <b>commas</b></li><li>Use CTEs instead of deep nesting</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Put a comma after the <b>last</b> CTE</li><li>Expect a CTE to exist after the query: it lives for <b>one query</b></li></ul></div></div></div><table class="ref errs"><thead><tr><th>Statement</th><th>Error you get</th><th>Why</th></tr></thead><tbody><tr><td><pre class="sql inline"><span class="kw">WITH</span> a <span class="kw">AS</span> (<span class="kw">SELECT</span> <span class="nu">1</span> <span class="kw">AS</span> x), <span class="kw">SELECT</span> x <span class="kw">FROM</span> a;</pre></td><td class="em">near &quot;SELECT&quot;: syntax error</td><td>A stray comma before the final <code>SELECT</code></td></tr></tbody></table>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">39 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="40" data-title="🏅 Window Functions I: Ranking">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🏅 Window Functions I: Ranking</h2><div class="cols " style="grid-template-columns:1fr 1fr"><div><pre class="sql ">function() <span class="kw">OVER</span> (
+    <span class="kw">PARTITION</span> <span class="kw">BY</span> group_column  <span class="cm">-- restart per group</span>
+    <span class="kw">ORDER</span> <span class="kw">BY</span>     sort_column   <span class="cm">-- order inside it</span>
+)</pre></div><div><div class="box info"><div class="bt">💡 The big idea</div><p><code>GROUP BY</code> <b>collapses</b> rows into one per group. A window function calculates across related rows but <b>keeps every row</b>.</p></div></div></div><div class="ex"><div class="ex-h">① ROW_NUMBER vs RANK vs DENSE_RANK with a tie</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> scores(student, points) <span class="kw">AS</span> (
+    <span class="kw">VALUES</span> (<span class="st">'Asha'</span>, <span class="nu">90</span>), (<span class="st">'Bala'</span>, <span class="nu">85</span>), (<span class="st">'Charu'</span>, <span class="nu">85</span>), (<span class="st">'Dev'</span>, <span class="nu">70</span>))
+<span class="kw">SELECT</span> student, points,
+       <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> points <span class="kw">DESC</span>) <span class="kw">AS</span> row_no,
+       <span class="fn">RANK</span>()       <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> points <span class="kw">DESC</span>) <span class="kw">AS</span> rnk,
+       <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> points <span class="kw">DESC</span>) <span class="kw">AS</span> dense_rnk
+<span class="kw">FROM</span> scores;</pre><div class="res"><table><thead><tr><th>student</th><th>points</th><th>row_no</th><th>rnk</th><th>dense_rnk</th></tr></thead><tbody><tr><td>Asha</td><td>90</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Bala</td><td>85</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Charu</td><td>85</td><td>3</td><td>2</td><td>2</td></tr><tr><td>Dev</td><td>70</td><td>4</td><td>4</td><td>3</td></tr></tbody></table><div class="cap">4 rows</div></div></div><div class="ex-x">Ties: <code>ROW_NUMBER</code> never shares · <code>RANK</code> shares then skips · <code>DENSE_RANK</code> shares, no gap.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">40 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="41" data-title="🏅 Ranking Inside Groups: PARTITION BY">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🏅 Ranking Inside Groups: PARTITION BY</h2><div class="ex"><div class="ex-h">② Rank stores by revenue INSIDE their own region</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> store_revenue <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> s.region, s.city, <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> orders o
+    <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">JOIN</span> stores s      <span class="kw">ON</span> s.store_id = o.store_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> s.store_id, s.region, s.city
+)
+<span class="kw">SELECT</span> region, city, revenue,
+       <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> region <span class="kw">ORDER</span> <span class="kw">BY</span> revenue <span class="kw">DESC</span>) <span class="kw">AS</span> rank_in_region
+<span class="kw">FROM</span> store_revenue
+<span class="kw">ORDER</span> <span class="kw">BY</span> region, rank_in_region
+<span class="kw">LIMIT</span> <span class="nu">6</span>;</pre><div class="res"><table><thead><tr><th>region</th><th>city</th><th>revenue</th><th>rank_in_region</th></tr></thead><tbody><tr><td>Central</td><td>Indore</td><td>569354</td><td>1</td></tr><tr><td>Central</td><td>Bhopal</td><td>440752</td><td>2</td></tr><tr><td>East</td><td>Kolkata</td><td>640769</td><td>1</td></tr><tr><td>East</td><td>Patna</td><td>437257</td><td>2</td></tr><tr><td>East</td><td>Bhubaneswar</td><td>374927</td><td>3</td></tr><tr><td>North</td><td>Delhi</td><td>694676</td><td>1</td></tr></tbody></table><div class="cap">6 rows</div></div></div><div class="ex-x">The rank <b>restarts at 1</b> for each region; every store row is kept.</div></div><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Use <code>PARTITION BY</code> to rank <b>within</b> each group</li><li>Choose <code>RANK</code> vs <code>DENSE_RANK</code> on purpose</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Forget <code>ORDER BY</code> inside <code>OVER</code>: the ranking is meaningless</li><li>Use <code>ROW_NUMBER</code> when ties should share a rank</li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">41 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="42" data-title="📈 Window Functions II: Running Totals &amp; LAG">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>📈 Window Functions II: Running Totals &amp; LAG</h2><div class="ex"><div class="ex-h">① Running total and month-over-month growth with LAG</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> monthly <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> <span class="fn">strftime</span>(<span class="st">'%Y-%m'</span>, o.order_date) <span class="kw">AS</span> month,
+           <span class="fn">SUM</span>(i.quantity * i.unit_price)  <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> month
+)
+<span class="kw">SELECT</span> month, revenue,
+       <span class="fn">SUM</span>(revenue) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month) <span class="kw">AS</span> running_total,
+       <span class="fn">LAG</span>(revenue) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month) <span class="kw">AS</span> previous_month,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * (revenue - <span class="fn">LAG</span>(revenue) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month))
+             / <span class="fn">LAG</span>(revenue) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month), <span class="nu">1</span>) <span class="kw">AS</span> growth_pct
+<span class="kw">FROM</span> monthly
+<span class="kw">ORDER</span> <span class="kw">BY</span> month
+<span class="kw">LIMIT</span> <span class="nu">4</span>;</pre><div class="res"><table><thead><tr><th>month</th><th>revenue</th><th>running_total</th><th>previous_month</th><th>growth_pct</th></tr></thead><tbody><tr><td>2025-01</td><td>503149</td><td>503149</td><td><span class="nl">NULL</span></td><td><span class="nl">NULL</span></td></tr><tr><td>2025-02</td><td>478826</td><td>981975</td><td>503149</td><td>-4.8</td></tr><tr><td>2025-03</td><td>540602</td><td>1522577</td><td>478826</td><td>12.9</td></tr><tr><td>2025-04</td><td>501722</td><td>2024299</td><td>540602</td><td>-7.2</td></tr></tbody></table><div class="cap">4 rows</div></div></div><div class="ex-x"><code>LAG</code> is <code>NULL</code> on the first row because there is no previous month.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">42 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="43" data-title="📈 Moving Averages, Shares, Do’s &amp; Don’ts">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>📈 Moving Averages, Shares, Do’s &amp; Don’ts</h2><div class="ex"><div class="ex-h">② 3-month moving average and share of the total</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> monthly <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> <span class="fn">strftime</span>(<span class="st">'%Y-%m'</span>, o.order_date) <span class="kw">AS</span> month,
+           <span class="fn">SUM</span>(i.quantity * i.unit_price)  <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> month
+)
+<span class="kw">SELECT</span> month, revenue,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(revenue) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month
+             <span class="kw">ROWS</span> <span class="kw">BETWEEN</span> <span class="nu">2</span> <span class="kw">PRECEDING</span> <span class="kw">AND</span> <span class="kw">CURRENT</span> <span class="kw">ROW</span>), <span class="nu">0</span>) <span class="kw">AS</span> moving_avg_3m,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * revenue / <span class="fn">SUM</span>(revenue) <span class="kw">OVER</span> (), <span class="nu">1</span>)    <span class="kw">AS</span> share_pct
+<span class="kw">FROM</span> monthly <span class="kw">ORDER</span> <span class="kw">BY</span> month <span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>month</th><th>revenue</th><th>moving_avg_3m</th><th>share_pct</th></tr></thead><tbody><tr><td>2025-01</td><td>503149</td><td>503149</td><td>4</td></tr><tr><td>2025-02</td><td>478826</td><td>490988</td><td>3.8</td></tr><tr><td>2025-03</td><td>540602</td><td>507526</td><td>4.3</td></tr></tbody></table><div class="cap">3 rows</div></div></div><div class="ex-x">An <b>empty</b> <code>OVER ()</code> means the whole table.</div></div><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Aggregate to the level you want first (per month), <b>then</b> apply the window</li><li>Round percentages for display</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Forget <code>ORDER BY</code> in a running total: you get one grand total on every row</li><li>Divide by <code>LAG()</code> without handling the first-row <code>NULL</code></li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">43 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="44" data-title="🧩 Putting It Together: Top-N per Group">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🧩 Putting It Together: Top-N per Group</h2><div class="ex"><div class="ex-h">Top 2 products by revenue in EACH category: CTE → rank → filter</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> product_revenue <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> p.category_id, p.product_name, <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> order_items i <span class="kw">JOIN</span> products p <span class="kw">ON</span> p.product_id = i.product_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> p.product_id, p.category_id, p.product_name
+),
+ranked <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> *, <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> category_id
+                                 <span class="kw">ORDER</span> <span class="kw">BY</span> revenue <span class="kw">DESC</span>) <span class="kw">AS</span> rn
+    <span class="kw">FROM</span> product_revenue
+)
+<span class="kw">SELECT</span> category_id, product_name, revenue, rn
+<span class="kw">FROM</span> ranked
+<span class="kw">WHERE</span> rn &lt;= <span class="nu">2</span>   <span class="cm">-- allowed: rn was calculated in an earlier step</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> category_id, rn;</pre><div class="res"><table><thead><tr><th>category_id</th><th>product_name</th><th>revenue</th><th>rn</th></tr></thead><tbody><tr><td>1</td><td>Nova Stapler (Premium)</td><td>293042</td><td>1</td></tr><tr><td>1</td><td>Terra Pen Pack (Standard)</td><td>36899</td><td>2</td></tr><tr><td>2</td><td>Pulse Bluetooth Speaker (Standard)</td><td>603759</td><td>1</td></tr><tr><td>2</td><td>Terra Bluetooth Speaker (Standard)</td><td>230540</td><td>2</td></tr></tbody></table><div class="cap">24 rows · first 4 shown</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">44 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="45" data-title="🧩 Analytical Patterns: Do’s, Don’ts &amp; Errors">
+      <div class="frame"><div class="fit">
+<div class="pill">LECTURE 3</div><h2>🧩 Analytical Patterns: Do’s, Don’ts &amp; Errors</h2><div class="box warn"><div class="bt">⚠️ Why? The order SQL runs things</div><p><code>FROM → JOIN → WHERE → GROUP BY → HAVING →</code> <b>window functions</b> <code>→ SELECT → ORDER BY → LIMIT</code>. Windows are calculated <b>after</b> <code>WHERE</code>, so <code>WHERE</code> cannot use them.</p></div><div class="cols "><div><div class="box do"><div class="bt">✅ Do</div><ul><li>Wrap the window function in a <b>CTE</b>, then filter</li><li>Use <code>ROW_NUMBER()</code> when you want <b>exactly N</b> rows per group</li></ul></div></div><div><div class="box dont"><div class="bt">❌ Don't</div><ul><li>Put a window function in <code>WHERE</code> or <code>GROUP BY</code></li><li>Expect a window to see rows that <code>WHERE</code> removed</li></ul></div></div></div><table class="ref errs"><thead><tr><th>Statement</th><th>Error you get</th><th>Why</th></tr></thead><tbody><tr><td><pre class="sql inline"><span class="kw">SELECT</span> order_id <span class="kw">FROM</span> orders <span class="kw">WHERE</span> <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> order_id) &lt;= <span class="nu">3</span>;</pre></td><td class="em">misuse of window function ROW_NUMBER()</td><td>Window functions cannot go in <code>WHERE</code>: rank in a CTE first</td></tr></tbody></table>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Lecture 3</span><span class="pg">45 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide hero" data-n="46" data-title="Code-Along: Answering a Management Brief with SQL">
+      <div class="hero-deco"></div>
+      <div class="frame"><div class="fit"><div class="h-tag">TUTORIAL 1</div><h1>Code-Along: Answering a Management Brief with SQL</h1><div class="h-bar"></div><div class="h-sub">Retail analytics · uses every topic so far</div></div></div>
+      <div class="hero-foot"><span>Relational Data &amp; SQL</span><span>46 / 56</span></div>
+    </section>
+    <section class="slide" data-n="47" data-title="🎯 The Brief &amp; Our Plan">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>🎯 The Brief &amp; Our Plan</h2><div class="box info"><div class="bt">💡 The brief</div><p>The Operations Head wants a <b>one-page picture</b> of the business before next quarter’s planning: how revenue is trending, which products and customers matter, and how each store is doing. <b>Every number must come from the database.</b></p></div><table class="ref "><thead><tr><th>Stage</th><th>Question</th><th>Topics used</th></tr></thead><tbody><tr><td>1</td><td>How big is the business?</td><td>Aggregates, joins, LEFT JOIN check</td></tr><tr><td>2</td><td>Is revenue growing?</td><td>CTE, GROUP BY, LAG</td></tr><tr><td>3</td><td>Which products and categories make the money?</td><td>Joins, ROW_NUMBER, LEFT JOIN</td></tr><tr><td>4</td><td>Who are our best customers?</td><td>CTEs, CASE, subqueries</td></tr><tr><td>5</td><td>How is each store doing?</td><td>LEFT JOIN, RANK, PARTITION BY</td></tr><tr><td>6</td><td>One summary for the meeting</td><td>Everything together</td></tr></tbody></table><div class="box tip"><div class="bt">🧭 How we work in DBeaver</div><p>Open a new SQL editor (<b>Ctrl+]</b>), type each query yourself, run it with <b>Ctrl+Enter</b> and compare your grid with the slide.</p></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">47 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="48" data-title="1️⃣ Stage 1 · How Big Is the Business?">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>1️⃣ Stage 1 · How Big Is the Business?</h2><div class="ex"><div class="ex-h">Size and period</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> (<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> customers) <span class="kw">AS</span> customers,
+       (<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> products)  <span class="kw">AS</span> products,
+       (<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> stores)    <span class="kw">AS</span> stores,
+       <span class="fn">COUNT</span>(*)                         <span class="kw">AS</span> orders,
+       <span class="fn">MIN</span>(order_date) <span class="kw">AS</span> first_order, <span class="fn">MAX</span>(order_date) <span class="kw">AS</span> last_order
+<span class="kw">FROM</span> orders;</pre><div class="res"><table><thead><tr><th>customers</th><th>products</th><th>stores</th><th>orders</th><th>first_order</th><th>last_order</th></tr></thead><tbody><tr><td>1200</td><td>1040</td><td>25</td><td>5000</td><td>2025-01-01</td><td>2026-09-30</td></tr></tbody></table><div class="cap">1 row</div></div></div></div><div class="cols " style="grid-template-columns:0.85fr 1.15fr"><div><div class="ex"><div class="ex-h">Data check: orders with no lines (expect 0)</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> orders_without_lines
+<span class="kw">FROM</span> orders o
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+<span class="kw">WHERE</span> i.order_item_id <span class="kw">IS</span> <span class="kw">NULL</span>;</pre><div class="res"><table><thead><tr><th>orders_without_lines</th></tr></thead><tbody><tr><td>0</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div><div><div class="ex"><div class="ex-h">The headline numbers</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> o.order_id)     <span class="kw">AS</span> orders,
+       <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> revenue,
+       <span class="fn">ROUND</span>(<span class="nu">1.0</span> * <span class="fn">SUM</span>(i.quantity * i.unit_price)
+             / <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> o.order_id), <span class="nu">0</span>) <span class="kw">AS</span> avg_order_value
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id;</pre><div class="res"><table><thead><tr><th>orders</th><th>revenue</th><th>avg_order_value</th></tr></thead><tbody><tr><td>5000</td><td>12710605</td><td>2542</td></tr></tbody></table><div class="cap">1 row</div></div></div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">48 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="49" data-title="2️⃣ Stage 2 · Is Revenue Growing?">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>2️⃣ Stage 2 · Is Revenue Growing?</h2><div class="ex"><div class="ex-h">Monthly revenue vs last month (MoM) and the same month last year (YoY)</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> monthly <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> <span class="fn">strftime</span>(<span class="st">'%Y-%m'</span>, o.order_date) <span class="kw">AS</span> month,
+           <span class="fn">SUM</span>(i.quantity * i.unit_price)  <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> month
+)
+<span class="kw">SELECT</span> month, revenue,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * (revenue - <span class="fn">LAG</span>(revenue) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month))
+             / <span class="fn">LAG</span>(revenue) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month), <span class="nu">1</span>)         <span class="kw">AS</span> mom_pct,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * (revenue - <span class="fn">LAG</span>(revenue, <span class="nu">12</span>) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month))
+             / <span class="fn">LAG</span>(revenue, <span class="nu">12</span>) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> month), <span class="nu">1</span>)     <span class="kw">AS</span> yoy_pct
+<span class="kw">FROM</span> monthly
+<span class="kw">ORDER</span> <span class="kw">BY</span> month <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">4</span>;</pre><div class="res"><table><thead><tr><th>month</th><th>revenue</th><th>mom_pct</th><th>yoy_pct</th></tr></thead><tbody><tr><td>2026-09</td><td>708414</td><td>-0.1</td><td>5.8</td></tr><tr><td>2026-08</td><td>708794</td><td>34.9</td><td>16.9</td></tr><tr><td>2026-07</td><td>525485</td><td>-11.9</td><td>3.8</td></tr><tr><td>2026-06</td><td>596235</td><td>8.2</td><td>34.5</td></tr></tbody></table><div class="cap">4 rows</div></div></div></div><div class="ex"><div class="ex-h">A fair comparison: January–September of each year</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> <span class="fn">substr</span>(o.order_date, <span class="nu">1</span>, <span class="nu">4</span>)     <span class="kw">AS</span> year,
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> o.order_id)     <span class="kw">AS</span> orders,
+       <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> revenue
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+<span class="kw">WHERE</span> <span class="fn">substr</span>(o.order_date, <span class="nu">6</span>, <span class="nu">5</span>) &lt;= <span class="st">'09-30'</span>   <span class="cm">-- months 01 to 09 only</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> year;</pre><div class="res"><table><thead><tr><th>year</th><th>orders</th><th>revenue</th></tr></thead><tbody><tr><td>2025</td><td>1903</td><td>4830477</td></tr><tr><td>2026</td><td>2096</td><td>5294371</td></tr></tbody></table><div class="cap">2 rows</div></div></div><div class="ex-x">Revenue <b>grew about 10%</b> year on year for the same nine months.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">49 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="50" data-title="3️⃣ Stage 3 · Products &amp; Categories">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>3️⃣ Stage 3 · Products &amp; Categories</h2><div class="ex"><div class="ex-h">Revenue, profit and margin by category</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> cat.category_name,
+       <span class="fn">SUM</span>(i.quantity * i.unit_price)                  <span class="kw">AS</span> revenue,
+       <span class="fn">SUM</span>((i.unit_price - p.cost_price) * i.quantity) <span class="kw">AS</span> profit,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * <span class="fn">SUM</span>((i.unit_price - p.cost_price) * i.quantity)
+             / <span class="fn">SUM</span>(i.quantity * i.unit_price), <span class="nu">1</span>)      <span class="kw">AS</span> margin_pct
+<span class="kw">FROM</span> order_items i
+<span class="kw">JOIN</span> products   p   <span class="kw">ON</span> p.product_id    = i.product_id
+<span class="kw">JOIN</span> categories cat <span class="kw">ON</span> cat.category_id = p.category_id
+<span class="kw">GROUP</span> <span class="kw">BY</span> cat.category_name
+<span class="kw">ORDER</span> <span class="kw">BY</span> profit <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">4</span>;</pre><div class="res"><table><thead><tr><th>category_name</th><th>revenue</th><th>profit</th><th>margin_pct</th></tr></thead><tbody><tr><td>Home &amp; Kitchen</td><td>2208831</td><td>735770</td><td>33.3</td></tr><tr><td>Footwear</td><td>1998568</td><td>569607</td><td>28.5</td></tr><tr><td>Electronics</td><td>1740320</td><td>549436</td><td>31.6</td></tr><tr><td>Accessories</td><td>1179210</td><td>362060</td><td>30.7</td></tr></tbody></table><div class="cap">4 rows</div></div></div></div><div class="ex"><div class="ex-h">Dead stock: products that never sold, by category</div><div class="ex-b"><pre class="sql "><span class="kw">SELECT</span> cat.category_name, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> unsold_products
+<span class="kw">FROM</span> products p
+<span class="kw">JOIN</span> categories cat <span class="kw">ON</span> cat.category_id = p.category_id
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.product_id = p.product_id
+<span class="kw">WHERE</span> i.order_item_id <span class="kw">IS</span> <span class="kw">NULL</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> cat.category_name
+<span class="kw">ORDER</span> <span class="kw">BY</span> unsold_products <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>category_name</th><th>unsold_products</th></tr></thead><tbody><tr><td>Electronics</td><td>6</td></tr><tr><td>Toys &amp; Games</td><td>6</td></tr><tr><td>Personal Care</td><td>5</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">50 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="51" data-title="3️⃣ Stage 3 · The Best Product in Each Category">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>3️⃣ Stage 3 · The Best Product in Each Category</h2><div class="ex"><div class="ex-h">CTE → window function → filter</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> product_profit <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> cat.category_name, p.product_name,
+           <span class="fn">SUM</span>((i.unit_price - p.cost_price) * i.quantity) <span class="kw">AS</span> profit
+    <span class="kw">FROM</span> order_items i
+    <span class="kw">JOIN</span> products   p   <span class="kw">ON</span> p.product_id    = i.product_id
+    <span class="kw">JOIN</span> categories cat <span class="kw">ON</span> cat.category_id = p.category_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> p.product_id, cat.category_name, p.product_name
+),
+ranked <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> *, <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> category_name
+                                 <span class="kw">ORDER</span> <span class="kw">BY</span> profit <span class="kw">DESC</span>) <span class="kw">AS</span> rn
+    <span class="kw">FROM</span> product_profit
+)
+<span class="kw">SELECT</span> category_name, product_name, profit
+<span class="kw">FROM</span> ranked
+<span class="kw">WHERE</span> rn = <span class="nu">1</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> profit <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">6</span>;</pre><div class="res"><table><thead><tr><th>category_name</th><th>product_name</th><th>profit</th></tr></thead><tbody><tr><td>Home &amp; Kitchen</td><td>Terra Dinner Set (Premium)</td><td>311730</td></tr><tr><td>Electronics</td><td>Pulse Bluetooth Speaker (Standard)</td><td>230007</td></tr><tr><td>Stationery</td><td>Nova Stapler (Premium)</td><td>98057</td></tr><tr><td>Footwear</td><td>Pulse Formal Shoes (Standard)</td><td>90702</td></tr><tr><td>Accessories</td><td>Pulse Sunglasses (Value Pack)</td><td>58638</td></tr><tr><td>Grocery &amp; Snacks</td><td>Orbit Chocolate Box (Standard)</td><td>39086</td></tr></tbody></table><div class="cap">6 rows</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">51 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="52" data-title="4️⃣ Stage 4 · Customers: Spend Tiers">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>4️⃣ Stage 4 · Customers: Spend Tiers</h2><div class="ex"><div class="ex-h">Spend per customer → a tier for each → a summary per tier</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> customer_spend <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> o.customer_id, <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> total_spend
+    <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> o.customer_id
+),
+tiered <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> *, <span class="kw">CASE</span> <span class="kw">WHEN</span> total_spend &gt;= <span class="nu">15000</span> <span class="kw">THEN</span> <span class="st">'High'</span>
+                   <span class="kw">WHEN</span> total_spend &gt;= <span class="nu">5000</span>  <span class="kw">THEN</span> <span class="st">'Medium'</span>
+                   <span class="kw">ELSE</span> <span class="st">'Low'</span> <span class="kw">END</span> <span class="kw">AS</span> spend_tier
+    <span class="kw">FROM</span> customer_spend
+)
+<span class="kw">SELECT</span> spend_tier, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> customers, <span class="fn">SUM</span>(total_spend) <span class="kw">AS</span> revenue,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * <span class="fn">SUM</span>(total_spend)
+             / (<span class="kw">SELECT</span> <span class="fn">SUM</span>(total_spend) <span class="kw">FROM</span> tiered), <span class="nu">1</span>) <span class="kw">AS</span> revenue_share_pct
+<span class="kw">FROM</span> tiered
+<span class="kw">GROUP</span> <span class="kw">BY</span> spend_tier
+<span class="kw">ORDER</span> <span class="kw">BY</span> revenue <span class="kw">DESC</span>;</pre><div class="res"><table><thead><tr><th>spend_tier</th><th>customers</th><th>revenue</th><th>revenue_share_pct</th></tr></thead><tbody><tr><td>High</td><td>324</td><td>7800938</td><td>61.4</td></tr><tr><td>Medium</td><td>445</td><td>4195349</td><td>33</td></tr><tr><td>Low</td><td>265</td><td>714318</td><td>5.6</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">52 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="53" data-title="4️⃣ Stage 4 · Customers: Loyalty &amp; Win-Back">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>4️⃣ Stage 4 · Customers: Loyalty &amp; Win-Back</h2><div class="ex"><div class="ex-h">Does the loyalty scheme pay off?</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> customer_spend <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> o.customer_id, <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> total_spend
+    <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> o.customer_id
+)
+<span class="kw">SELECT</span> <span class="fn">COALESCE</span>(c.loyalty_tier, <span class="st">'Not enrolled'</span>) <span class="kw">AS</span> tier,
+       <span class="fn">COUNT</span>(*)                      <span class="kw">AS</span> customers,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(cs.total_spend), <span class="nu">0</span>) <span class="kw">AS</span> avg_spend
+<span class="kw">FROM</span> customers c
+<span class="kw">JOIN</span> customer_spend cs <span class="kw">ON</span> cs.customer_id = c.customer_id
+<span class="kw">GROUP</span> <span class="kw">BY</span> tier
+<span class="kw">ORDER</span> <span class="kw">BY</span> avg_spend <span class="kw">DESC</span>;</pre><div class="res"><table><thead><tr><th>tier</th><th>customers</th><th>avg_spend</th></tr></thead><tbody><tr><td>Gold</td><td>96</td><td>13176</td></tr><tr><td>Bronze</td><td>290</td><td>12355</td></tr><tr><td>Not enrolled</td><td>466</td><td>12272</td></tr></tbody></table><div class="cap">4 rows · first 3 shown</div></div></div></div><div class="ex"><div class="ex-h">Win-back list: no order in the last 90 days of the data</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> last_order <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> customer_id, <span class="fn">MAX</span>(order_date) <span class="kw">AS</span> last_order_date, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> orders
+    <span class="kw">FROM</span> orders <span class="kw">GROUP</span> <span class="kw">BY</span> customer_id
+)
+<span class="kw">SELECT</span> c.customer_name, lo.orders, lo.last_order_date
+<span class="kw">FROM</span> last_order lo
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> c.customer_id = lo.customer_id
+<span class="kw">WHERE</span> lo.last_order_date &lt; <span class="fn">date</span>((<span class="kw">SELECT</span> <span class="fn">MAX</span>(order_date) <span class="kw">FROM</span> orders), <span class="st">'-90 days'</span>)
+<span class="kw">ORDER</span> <span class="kw">BY</span> lo.orders <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>customer_name</th><th>orders</th><th>last_order_date</th></tr></thead><tbody><tr><td>Amit Hegde</td><td>25</td><td>2026-04-04</td></tr><tr><td>Ayaan Kulkarni</td><td>17</td><td>2026-05-02</td></tr><tr><td>Priya Agarwal</td><td>16</td><td>2026-06-06</td></tr></tbody></table><div class="cap">3 rows</div></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">53 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="54" data-title="5️⃣ Stage 5 · Store Scorecard">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>5️⃣ Stage 5 · Store Scorecard</h2><div class="ex"><div class="ex-h">Every store (even with no orders), ranked inside its region, with its share of revenue</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> store_stats <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> s.store_id, s.city, s.region,
+           <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> o.order_id)     <span class="kw">AS</span> orders,
+           <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> stores s
+    <span class="kw">LEFT</span> <span class="kw">JOIN</span> orders o      <span class="kw">ON</span> o.store_id = s.store_id
+    <span class="kw">LEFT</span> <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> s.store_id, s.city, s.region
+)
+<span class="kw">SELECT</span> store_id, city, region, orders,
+       <span class="fn">COALESCE</span>(revenue, <span class="nu">0</span>)                                 <span class="kw">AS</span> revenue,
+       <span class="fn">ROUND</span>(<span class="nu">1.0</span> * revenue / <span class="fn">NULLIF</span>(orders, <span class="nu">0</span>), <span class="nu">0</span>)          <span class="kw">AS</span> avg_order,
+       <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> region
+                    <span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fn">COALESCE</span>(revenue, <span class="nu">0</span>) <span class="kw">DESC</span>)     <span class="kw">AS</span> rank_in_region,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * revenue / <span class="fn">SUM</span>(revenue) <span class="kw">OVER</span> (), <span class="nu">1</span>)     <span class="kw">AS</span> share_pct
+<span class="kw">FROM</span> store_stats
+<span class="kw">ORDER</span> <span class="kw">BY</span> revenue <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nu">3</span>;</pre><div class="res"><table><thead><tr><th>store_id</th><th>city</th><th>region</th><th>orders</th><th>revenue</th><th>avg_order</th><th>rank_in_region</th><th>share_pct</th></tr></thead><tbody><tr><td>S02</td><td>Mumbai</td><td>West</td><td>307</td><td>833006</td><td>2713</td><td>1</td><td>6.6</td></tr><tr><td>S05</td><td>Chennai</td><td>South</td><td>311</td><td>823042</td><td>2646</td><td>1</td><td>6.5</td></tr><tr><td>S03</td><td>Bengaluru</td><td>South</td><td>309</td><td>793091</td><td>2567</td><td>2</td><td>6.2</td></tr></tbody></table><div class="cap">3 rows</div></div></div><div class="ex-x"><code>NULLIF(orders, 0)</code> avoids dividing by zero for stores with no orders.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">54 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="55" data-title="6️⃣ Stage 6 · The Executive Summary">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>6️⃣ Stage 6 · The Executive Summary</h2><div class="ex"><div class="ex-h">One query the Operations Head can paste into a slide</div><div class="ex-b"><pre class="sql "><span class="kw">WITH</span> store_revenue <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> s.store_id, s.region,
+           <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> o.order_id)     <span class="kw">AS</span> orders,
+           <span class="fn">SUM</span>(i.quantity * i.unit_price) <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> stores s
+    <span class="kw">JOIN</span> orders o      <span class="kw">ON</span> o.store_id = s.store_id
+    <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.order_id
+    <span class="kw">GROUP</span> <span class="kw">BY</span> s.store_id, s.region
+)
+<span class="kw">SELECT</span> region,
+       <span class="fn">COUNT</span>(*)     <span class="kw">AS</span> stores_trading,
+       <span class="fn">SUM</span>(orders)  <span class="kw">AS</span> orders,
+       <span class="fn">SUM</span>(revenue) <span class="kw">AS</span> revenue,
+       <span class="fn">ROUND</span>(<span class="nu">100.0</span> * <span class="fn">SUM</span>(revenue) / <span class="fn">SUM</span>(<span class="fn">SUM</span>(revenue)) <span class="kw">OVER</span> (), <span class="nu">1</span>) <span class="kw">AS</span> share_pct,
+       <span class="fn">ROUND</span>(<span class="nu">1.0</span> * <span class="fn">SUM</span>(revenue) / <span class="fn">COUNT</span>(*), <span class="nu">0</span>)                    <span class="kw">AS</span> revenue_per_store
+<span class="kw">FROM</span> store_revenue
+<span class="kw">GROUP</span> <span class="kw">BY</span> region
+<span class="kw">ORDER</span> <span class="kw">BY</span> revenue <span class="kw">DESC</span>;</pre><div class="res"><table><thead><tr><th>region</th><th>stores_trading</th><th>orders</th><th>revenue</th><th>share_pct</th><th>revenue_per_store</th></tr></thead><tbody><tr><td>South</td><td>7</td><td>1603</td><td>4061625</td><td>32</td><td>580232</td></tr><tr><td>West</td><td>5</td><td>1233</td><td>3254268</td><td>25.6</td><td>650854</td></tr><tr><td>North</td><td>6</td><td>1198</td><td>2931653</td><td>23.1</td><td>488609</td></tr></tbody></table><div class="cap">5 rows · first 3 shown</div></div></div><div class="ex-x"><code>SUM(SUM(revenue)) OVER ()</code> = grand total over the grouped rows.</div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">55 <em>/ 56</em></span></footer>
+    </section>
+    <section class="slide" data-n="56" data-title="✍️ Final Challenge">
+      <div class="frame"><div class="fit">
+<div class="pill">TUTORIAL 1</div><h2>✍️ Final Challenge</h2><div class="box info"><div class="bt">💡 Your task</div><p>Write one query that returns the <b>top 3 customers by total spend</b> (total spend = <code>SUM(quantity * unit_price)</code>). The result must have exactly these columns: <code>customer_name</code>, <code>total_spend</code>, <code>spend_rank</code> (highest spend = 1).</p></div><div class="cols "><div><div class="box tip"><div class="bt">🧭 Hints</div><ul><li>Start with a <b>CTE</b> of spend per customer</li><li>Rank it with <code>RANK() OVER (ORDER BY total_spend DESC)</code></li><li>Filter the rank in the <b>outer</b> query</li></ul></div></div><div><div class="box do"><div class="bt">✅ Check your answer</div><ul><li>Exactly <b>3 rows</b>, best customer first</li><li>Run it in DBeaver with <b>Ctrl+Enter</b></li></ul></div></div></div>
+      </div></div>
+      <footer><span class="f-l">Relational Data &amp; SQL</span><span class="f-c">Tutorial 1</span><span class="pg">56 <em>/ 56</em></span></footer>
+    </section>
+    <div id="progress"></div>
+  </div>
+</div>
+
+<div id="ui" role="toolbar" aria-label="Slide controls">
+  <button id="b-prev" title="Previous (←)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="count" id="count">1 / 56</div>
+  <button id="b-next" title="Next (→)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="sep"></div>
+  <button id="b-toc" title="All slides (O)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <button id="b-fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div id="toc"><div class="box2"><div class="th">All slides <span>PRESS O OR ESC TO CLOSE</span></div><ol id="toc-list"></ol></div></div>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var N = slides.length, cur = 0;
+  var progress = document.getElementById('progress'), count = document.getElementById('count');
+
+  /* ---- scale the 1920x1080 canvas to the window ---- */
+  function scaleDeck(){
+    var s = Math.min(window.innerWidth / 1920, (window.innerHeight - 130) / 1080);
+    deck.style.transform = 'scale(' + s + ')';
+    deck.style.left = ((window.innerWidth - 1920 * s) / 2) + 'px';
+    deck.style.top  = ((window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+
+  /* ---- shrink-to-fit: every slide's content is measured (with all answers open)
+         and scaled so nothing ever overflows its frame ---- */
+  function fitSlide(sl){
+    var frame = sl.querySelector('.frame'), fit = sl.querySelector('.fit');
+    if (!frame || !fit) return;
+    var W = frame.clientWidth, H = frame.clientHeight;
+    var hero = sl.classList.contains('hero');
+    var maxS = 1;
+    var det = Array.prototype.slice.call(fit.querySelectorAll('details'));
+    var was = det.map(function(d){ return d.open; });
+    det.forEach(function(d){ d.open = true; });
+    fit.classList.add('measure');
+    fit.style.transform = 'none';
+    function ok(s){
+      fit.style.width = (W / s) + 'px';
+      return fit.scrollHeight * s <= H + 0.5 && fit.scrollWidth <= W / s + 1;
+    }
+    var s;
+    if (ok(maxS)) s = maxS;
+    else { var lo = 0.25, hi = maxS; for (var k = 0; k < 16; k++){ var m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; } s = lo; }
+    ok(s);
+    fit.style.transform = 'scale(' + s + ')';
+    fit.style.height = '';
+    fit.style.marginTop = hero ? ((H - fit.scrollHeight * s) / 2) + 'px' : '';
+    det.forEach(function(d, j){ d.open = was[j]; });
+    fit.classList.remove('measure');
+    sl.setAttribute('data-scale', s.toFixed(3));
+  }
+  function fitAll(){ slides.forEach(fitSlide); }
+
+  /* ---- navigation ---- */
+  function go(n, fromHash){
+    n = Math.max(0, Math.min(N - 1, n));
+    slides[cur].classList.remove('on');
+    cur = n;
+    slides[cur].classList.add('on');
+    progress.style.width = ((cur + 1) / N * 100) + '%';
+    count.textContent = (cur + 1) + ' / ' + N;
+    if (!fromHash) history.replaceState(null, '', '#' + (cur + 1));
+    markToc();
+  }
+  function fullscreen(){
+    var d = document;
+    if (!d.fullscreenElement && !d.webkitFullscreenElement){
+      var el = d.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+    } else { (d.exitFullscreen || d.webkitExitFullscreen || function(){}).call(d); }
+  }
+
+  /* ---- table of contents ---- */
+  var toc = document.getElementById('toc'), tocList = document.getElementById('toc-list');
+  slides.forEach(function(sl, i){
+    var li = document.createElement('li');
+    if (sl.classList.contains('hero')) li.className = 'sec';
+    li.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span></span>' + '';
+    li.querySelector('span').textContent = sl.getAttribute('data-title');
+    li.addEventListener('click', function(){ go(i); toggleToc(false); });
+    tocList.appendChild(li);
+  });
+  function markToc(){
+    Array.prototype.forEach.call(tocList.children, function(li, i){ li.classList.toggle('cur', i === cur); });
+  }
+  function toggleToc(force){
+    var on = typeof force === 'boolean' ? force : !toc.classList.contains('on');
+    toc.classList.toggle('on', on);
+    if (on && tocList.children[cur]) tocList.children[cur].scrollIntoView({block: 'center'});
+  }
+  toc.addEventListener('click', function(e){ if (e.target === toc) toggleToc(false); });
+
+  /* ---- events ---- */
+  deck.addEventListener('click', function(e){
+  });
+  document.getElementById('b-prev').onclick = function(){ go(cur - 1); };
+  document.getElementById('b-next').onclick = function(){ go(cur + 1); };
+  document.getElementById('b-toc').onclick = function(){ toggleToc(); };
+  document.getElementById('b-fs').onclick = fullscreen;
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (toc.classList.contains('on')) { if (k === 'Escape' || k === 'o' || k === 'O') toggleToc(false); return; }
+    if (k === 'f' || k === 'F') { fullscreen(); return; }
+    if (k === 'o' || k === 'O' || k === 'g' || k === 'G') { toggleToc(true); return; }
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(N - 1);
+  });
+
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  var idleT;
+  function wake(){ document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(function(){ document.body.classList.add('idle'); }, 2500); }
+  ['mousemove', 'mousedown', 'touchstart'].forEach(function(ev){ document.addEventListener(ev, wake, {passive: true}); });
+
+  window.addEventListener('resize', scaleDeck);
+  window.addEventListener('hashchange', function(){ var n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1, true); });
+
+  scaleDeck();
+  fitAll();
+  var start = parseInt(location.hash.slice(1), 10);
+  go(start ? start - 1 : 0, true);
+  wake();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  window.addEventListener('load', fitAll);
+  window.__fitAll = fitAll;
+})();
+</script>
+
+<script id="pfb-co3-chrome-js">
+(function(){
+  // Drive the deck's own hash engine: navigate via location.hash (the engine
+  // watches hashchange); the counter + progress line sync from the engine's #count.
+  var total = document.querySelectorAll('.slide').length;
+  function cur(){ var m=/^#(\d+)$/.exec(location.hash); return m ? Math.min(+m[1], total) : 1; }
+  function goto(n){ n=Math.max(1,Math.min(total,n)); location.hash=String(n); }
+  var pv=document.getElementById('pfb-prev'), nx=document.getElementById('pfb-next'),
+      ct=document.getElementById('pfb-count'), bar=document.getElementById('pfb-bar'),
+      toc=document.getElementById('pfb-tocbtn'), fsb=document.getElementById('pfb-fsbtn');
+  if(pv) pv.addEventListener('click',function(e){ e.stopPropagation(); if(cur()>1) goto(cur()-1); });
+  if(nx) nx.addEventListener('click',function(e){ e.stopPropagation(); if(cur()<total) goto(cur()+1); });
+  function sync(){
+    var c=cur();
+    if(ct) ct.textContent=c+' / '+total;
+    if(bar) bar.style.width=(c/total*100)+'%';
+  }
+  window.addEventListener('hashchange',sync);
+  // the deck's go() uses history.replaceState (no hashchange event) - watch its counter instead
+  var cnt=document.getElementById('count');
+  if(cnt && window.MutationObserver){
+    new MutationObserver(sync).observe(cnt,{childList:true,characterData:true,subtree:true});
+  }
+  if(toc) toc.addEventListener('click',function(e){
+    e.stopPropagation();
+    var t=document.getElementById('toc');
+    if(t) t.classList.toggle('on');
+  });
+  if(fsb) fsb.addEventListener('click',function(){
+    var d=document;
+    if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d);}
+    else{var el=d.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);}
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
