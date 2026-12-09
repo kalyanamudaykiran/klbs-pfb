@@ -570,9 +570,6 @@ by_cat = (full.groupby("category")[["revenue", "profit"]].sum())
 by_cat["margin_pct"] = (by_cat["profit"] / by_cat["revenue"] * 100).round(1)</code></pre>
 <p><b>Electronics</b> leads &mdash; 9906 profit on 26756 revenue, a 37.0% margin, ahead of Stationery (7445, 32.1%) and Accessories (3126, 32.1%). What is tested: chained merges, a vectorised profit column, and groupby + derived percentage in one table.</p></div></details>
 
-</div>
-
-
 <!-- ============================================================ -->
 <h2 class="sec" id="cases"><span class="no">CASE</span> Sample case studies &mdash; the question-paper pattern, new scenarios</h2>
 
@@ -652,5 +649,6 @@ print(club["visits"].sum(), club["amount"].sum())
 </div></details>
 
 <footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
+</div>
 </div>
 </body></html>
