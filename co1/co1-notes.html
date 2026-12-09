@@ -145,6 +145,7 @@ footer b { color:var(--ink); }
   <a class="l1" href="#cheat">Cheat sheets</a>
   <a class="l1" href="#final">CO1 final checklist</a>
   <a class="l1" href="#practice">Practice questions</a>
+  <a class="l1" href="#cases">Sample case studies</a>
 </aside>
 
 <div class="content">
@@ -883,6 +884,109 @@ def total_gst(invoice_amounts):
 
 print(round(total_gst([250, 1200, 80, 4500]), 2))   <span class="cm"># 1071.0 - unchanged</span></code></pre>
 <p>Habits applied: meaningful names (<code>x</code> &rarr; <code>invoice_amounts</code>, <code>t</code> &rarr; <code>gst</code>), named constants replacing the magic numbers <code>0.18</code> and <code>100</code>, a one-job function with a docstring, and consistent 4-space indentation &mdash; output identical.</p></div></details>
+
+
+<!-- ============================================================ -->
+<h2 class="sec" id="cases"><span class="no">CASE</span> Sample case studies &mdash; the question-paper pattern, new scenarios</h2>
+<p>These two cases are <b>new</b> &mdash; none of them appears in the question papers &mdash; but they run the exact same pattern the papers use: a short story, a small printed data set, and three questions worth <b>3 + 5 + 7 marks</b> in COI-1 &rarr; COI-2 &rarr; COI-3 order, each opened with the same verb style the papers use. Attempt all three questions of each case the way you would in the hall &mdash; on paper &mdash; before folding the model answers open. Every number quoted is the real output of the model answer run on the data set.</p>
+
+<h3><span class="tag">CASE 1 &middot; 15 MARKS</span> &ldquo;The College Photocopy Corner&rdquo;</h3>
+<p>The college photocopy corner near the main library keeps one morning&rsquo;s jobs in a short notebook: the member&rsquo;s name, the job &mdash; B&amp;W or Colour &mdash; the pages, and the rate. B&amp;W runs at one rupee a page, Colour at five. This morning Nila did two B&amp;W batches, forty pages then twenty-five; Arjun was not coming &mdash; it was Arun, who took ten colour prints; and Divya took eight colour pages. The corner bills per job, so the day&rsquo;s money is a few multiplications, but counting it by hand is where the mistakes creep in. The owner wants Python to answer three questions before the next batch arrives: how much the morning took in, how many members used the counter, and which member is which &mdash; bulk, regular or occasional. He will add a discount rule for bulk members next month, so the labels have to be machine-readable from day one, not written on the paper notebook.</p>
+<pre class="code"><code>jobs = [
+    {"member": "Nila",  "job": "B&W",   "pages": 40, "rate": 1.0},
+    {"member": "Arun",  "job": "Colour","pages": 10, "rate": 5.0},
+    {"member": "Nila",  "job": "B&W",   "pages": 25, "rate": 1.0},
+    {"member": "Divya", "job": "Colour","pages": 8,  "rate": 5.0},
+]</code></pre>
+<ol>
+<li><b>Q1 &middot; 3 marks &middot; COI-1</b> &mdash; <b>Compute</b> the morning&rsquo;s total revenue and the number of distinct members from <code>jobs</code> using a <code>for</code> loop. Print both.</li><li><b>Q2 &middot; 5 marks &middot; COI-2</b> &mdash; <b>Use</b> <code>if/elif/else</code> to label each member&rsquo;s morning from their total spend: 60 or more &rarr; <code>&quot;Bulk&quot;</code>, 45 or more &rarr; <code>&quot;Regular&quot;</code>, otherwise &rarr; <code>&quot;Occasional&quot;</code>. Print one line per member with the label.</li><li><b>Q3 &middot; 7 marks &middot; COI-3</b> &mdash; <b>Develop</b> a function <code>corner_report(jobs)</code> that returns the busiest job type (by total pages) and the morning&rsquo;s total revenue. The log may hold a job missing its <code>rate</code> key &mdash; <b>guard</b> the code against <code>KeyError</code> so the report still runs, billing the missing rate at zero and naming who was flagged. Demonstrate it on <code>jobs</code>.</li>
+</ol>
+<details class="qc"><summary>Model answers &mdash; expected code &amp; outputs</summary>
+<div class="ans"><div class="lbl">MODEL ANSWERS</div>
+<p><b>Q1.</b></p>
+<pre class="code"><code>total, members = 0.0, set()
+for j in jobs:
+    total += j["pages"] * j["rate"]
+    members.add(j["member"])
+print(total, len(members))
+<span class="out"># 155.0 3</span></code></pre>
+<p><b>Q2.</b></p>
+<pre class="code"><code>spend = {}
+for j in jobs:
+    spend[j["member"]] = spend.get(j["member"], 0.0) + j["pages"] * j["rate"]
+for m in spend:
+    s = spend[m]
+    if s &gt;= 60:      label = "Bulk"
+    elif s &gt;= 45:    label = "Regular"
+    else:            label = "Occasional"
+    print(m, s, label)
+<span class="out"># Nila 65.0 Bulk &middot; Arun 50.0 Regular &middot; Divya 40.0 Occasional</span></code></pre>
+<p><b>Q3.</b></p>
+<pre class="code"><code>def corner_report(jobs):
+    pages, flagged = {}, []
+    for j in jobs:
+        r = j.get("rate")
+        if r is None:
+            flagged.append(j["member"]); r = 0.0
+        pages[j["job"]] = pages.get(j["job"], 0) + j["pages"]
+    top = max(pages, key=pages.get)
+    revenue = sum(j["pages"] * (j.get("rate") or 0.0) for j in jobs)
+    return top, revenue, flagged
+
+print(corner_report(jobs))
+<span class="out"># ('B&W', 155.0, [])  - B&W moved 65 pages vs Color 18</span></code></pre>
+<p>With one <code>{"member": "Guest", "job": "B&W", "pages": 6}</code> line added (no rate key): the revenue stays <b>155.0</b>, the guard returns <code>flagged = ['Guest']</code>, and the report still runs &mdash; the guard is what the 7-mark question is testing, not the arithmetic.</p>
+</div></details>
+
+<!-- ============================================================ -->
+<h3><span class="tag">CASE 2 &middot; 15 MARKS</span> &ldquo;The Canteen Delivery Log&rdquo;</h3>
+<p>The hostel canteen runs a delivery desk between classes: runners carry packed lunch boxes up to the rooms, and one shift&rsquo;s log is short &mdash; each line is the runner, the room block, the boxes, and the price per box. Rooms in blocks A1 and C1 charge sixty a box; block B2 charges fifty-five. Vikram did two trips, four boxes to A1 and two to C1; Sangeetha did six to B2; Mohan did nine to B2; Karthik did one to A1. The canteen wants one clean record of the shift: how much the deliveries took in, how many runners worked it, and who ran heavy, steady or light so the rota next week is fair. A runner&rsquo;s line may arrive without a price &mdash; new runners are added mid-shift and the price is filled in later &mdash; so the total must still work when one is missing.</p>
+<pre class="code"><code>log = [
+    {"runner": "Vikram",    "room": "A1", "boxes": 4, "price": 60},
+    {"runner": "Sangeetha", "room": "B2", "boxes": 6, "price": 55},
+    {"runner": "Vikram",    "room": "C1", "boxes": 2, "price": 60},
+    {"runner": "Mohan",     "room": "B2", "boxes": 9, "price": 55},
+    {"runner": "Karthik",   "room": "A1", "boxes": 1, "price": 60},
+]</code></pre>
+<ol>
+<li><b>Q1 &middot; 3 marks &middot; COI-1</b> &mdash; <b>Compute</b> the shift&rsquo;s total delivery revenue and the number of distinct runners from <code>log</code> using a <code>for</code> loop. Print both.</li><li><b>Q2 &middot; 5 marks &middot; COI-2</b> &mdash; <b>Use</b> <code>if/elif/else</code> to label each runner&rsquo;s shift from their total revenue: 400 or more &rarr; <code>&quot;Heavy&quot;</code>, 200 or more &rarr; <code>&quot;Steady&quot;</code>, otherwise &rarr; <code>&quot;Light&quot;</code>. Print one line per runner, best first.</li><li><b>Q3 &middot; 7 marks &middot; COI-3</b> &mdash; <b>Develop</b> a function <code>canteen_report(log)</code> that returns the runner who delivered the most boxes and the shift&rsquo;s total revenue. A delivery may be missing its <code>price</code> key &mdash; <b>guard</b> the code against <code>KeyError</code> so the total still runs, billing the missing price at zero and naming the flagged runner. Demonstrate it on <code>log</code>.</li>
+</ol>
+<details class="qc"><summary>Model answers &mdash; expected code &amp; outputs</summary>
+<div class="ans"><div class="lbl">MODEL ANSWERS</div>
+<p><b>Q1.</b></p>
+<pre class="code"><code>total, runners = 0.0, set()
+for d in log:
+    total += d["boxes"] * d["price"]
+    runners.add(d["runner"])
+print(total, len(runners))
+<span class="out"># 1245.0 4</span></code></pre>
+<p><b>Q2.</b></p>
+<pre class="code"><code>rev = {}
+for d in log:
+    rev[d["runner"]] = rev.get(d["runner"], 0.0) + d["boxes"] * d["price"]
+for r in sorted(rev, key=rev.get, reverse=True):
+    v = rev[r]
+    if v &gt;= 400:   label = "Heavy"
+    elif v &gt;= 200: label = "Steady"
+    else:          label = "Light"
+    print(r, v, label)
+<span class="out"># Mohan 495.0 Heavy &middot; Vikram 360.0 Steady &middot; Sangeetha 330.0 Steady &middot; Karthik 60.0 Light</span></code></pre>
+<p><b>Q3.</b></p>
+<pre class="code"><code>def canteen_report(log):
+    boxes, flagged = {}, []
+    for d in log:
+        p = d.get("price")
+        if p is None:
+            flagged.append(d["runner"]); p = 0.0
+        boxes[d["runner"]] = boxes.get(d["runner"], 0) + d["boxes"]
+    top = max(boxes, key=boxes.get)
+    revenue = sum(d["boxes"] * (d.get("price") or 0.0) for d in log)
+    return top, revenue, flagged
+
+print(canteen_report(log))
+<span class="out"># ('Mohan', 1245.0, [])  - Mohan moved 9 boxes, the most</span></code></pre>
+<p>With one added delivery <code>{"runner": "Vikram", "room": "A1", "boxes": 3}</code> (no price key): revenue stays <b>1245.0</b>, the guard returns <code>flagged = ['Vikram']</code>, and the report still runs.</p>
+</div></details>
 
 <footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
 </div></div>

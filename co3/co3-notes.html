@@ -141,6 +141,7 @@ footer b { color:var(--ink); }
   <a class="l1" href="#cheat">Cheat sheets</a>
   <a class="l1" href="#final">CO3 final checklist</a>
   <a class="l1" href="#practice">Practice questions</a>
+  <a class="l1" href="#cases">Sample case studies</a>
 </aside>
 
 <div class="content">
@@ -504,6 +505,101 @@ FROM ranked
 WHERE spend_rank &lt;= 3
 ORDER BY spend_rank;</code></pre>
 <p>Harish Yadav 82,234 (rank 1) &middot; Rohit Mishra 68,787 (rank 2) &middot; Amit Hegde 66,221 (rank 3). What is tested: revenue across two joins, a named CTE, a window rank, and the &ldquo;keep the top three&rdquo; filter on the rank &mdash; the exact query the Tutorial&rsquo;s auto-checker scores.</p></div></details>
+
+
+<!-- ============================================================ -->
+<h2 class="sec" id="cases"><span class="no">CASE</span> Sample case studies &mdash; the question-paper pattern, new scenarios</h2>
+<p>These two cases are <b>new</b> &mdash; none of them appears in the question papers &mdash; but they run the exact same pattern the papers use: a short story, a small printed data set, and three questions worth <b>3 + 5 + 7 marks</b> in COI-1 &rarr; COI-2 &rarr; COI-3 order, each opened with the same verb style the papers use. Attempt all three questions of each case the way you would in the hall &mdash; on paper &mdash; before folding the model answers open. Every number quoted is the real output of the model answer run on the data set.</p>
+
+<h3><span class="tag">CASE 1 &middot; 15 MARKS</span> &ldquo;The Fest&rsquo;s Ticket Types&rdquo;</h3>
+<p>The college fest sells four ticket types &mdash; General, VIP, Student, and Group &mdash; and the counter&rsquo;s week is two short tables: <code>ticket</code> (the code, the name, and the price) and <code>sale</code> (the line, the ticket type, the quantity, and the day sold). General is the cheap one and it moves every day; VIP is the high-priced one in small batches; Student moves on opening day; and Group is sold only on request, and this week&rsquo;s request did not come through. The organizer wants three reads: which ticket types actually moved, what sold on the first two days, and how much each type took in. A report that shows only what sold would never mention the Group ticket &mdash; so the money read must still list it, at zero.</p>
+<pre class="code"><code>ticket : type_id | name    | price
+        T1       | General | 250
+        T2       | VIP     | 1000
+        T3       | Student | 150
+        T4       | Group   | 400
+
+sale   : sale_id | type_id | qty | sold_on
+        S1      | T1      | 12  | 2026-02-01
+        S2      | T3      | 8   | 2026-02-01
+        S3      | T2      | 4   | 2026-02-03
+        S4      | T1      | 8   | 2026-02-05</code></pre>
+<ol>
+<li><b>Q1 &middot; 3 marks &middot; COI-1</b> &mdash; <b>Execute</b> a single-table <code>SELECT DISTINCT</code> on <code>sale</code> listing the ticket types that actually moved this week (the Group ticket must <b>not</b> appear in the result).</li><li><b>Q2 &middot; 5 marks &middot; COI-2</b> &mdash; <b>Solve</b> two single-table filters on <code>sale</code>: the lines sold <code>BETWEEN</code> <code>2026-02-01</code> and <code>2026-02-02</code>, and, separately, the lines for <code>type_id IN ('T1','T3')</code>.</li><li><b>Q3 &middot; 7 marks &middot; COI-3</b> &mdash; <b>Apply</b> an <code>INNER JOIN</code> of <code>ticket</code> and <code>sale</code> to compute revenue per ticket type (<code>SUM(qty &times; price)</code>, <code>GROUP BY</code> the type, keep types with revenue of 2000 or more with <code>HAVING</code>, descending); then write the <code>LEFT JOIN</code> version with <code>COALESCE</code> so the type with no sales still appears, at zero.</li>
+</ol>
+<details class="qc"><summary>Model answers &mdash; expected code &amp; outputs</summary>
+<div class="ans"><div class="lbl">MODEL ANSWERS</div>
+<p><b>Q1.</b></p>
+<pre class="code"><code>SELECT DISTINCT type_id FROM sale ORDER BY type_id;
+<span class="out"># T1, T2, T3  - T4 (Group) has no sale row, so it is absent</span></code></pre>
+<p><b>Q2.</b></p>
+<pre class="code"><code>SELECT sale_id FROM sale WHERE sold_on BETWEEN '2026-02-01' AND '2026-02-02';
+<span class="out"># S1, S2  - both opening-day lines</span>
+SELECT sale_id FROM sale WHERE type_id IN ('T1','T3') ORDER BY sale_id;
+<span class="out"># S1, S2, S4</span></code></pre>
+<p><b>Q3.</b></p>
+<pre class="code"><code>SELECT t.name, SUM(s.qty * t.price) AS revenue
+FROM ticket t JOIN sale s ON s.type_id = t.type_id
+GROUP BY t.type_id
+HAVING SUM(s.qty * t.price) &gt;= 2000
+ORDER BY revenue DESC;
+<span class="out"># General 5000 &middot; VIP 4000  - Student (1200) and Group drop out</span>
+
+SELECT t.name, COALESCE(SUM(s.qty * t.price), 0) AS revenue
+FROM ticket t LEFT JOIN sale s ON s.type_id = t.type_id
+GROUP BY t.type_id
+ORDER BY revenue DESC;
+<span class="out"># General 5000 &middot; VIP 4000 &middot; Student 1200 &middot; Group 0  - the unsold type still shows</span></code></pre>
+<p>What is tested: <code>DISTINCT</code> as the &ldquo;what moved&rdquo; read, the two filter shapes, and the INNER-vs-LEFT contrast &mdash; the left version plus <code>COALESCE</code> is the report the organizer actually wants, because a type at zero is information.</p>
+</div></details>
+
+<!-- ============================================================ -->
+<h3><span class="tag">CASE 2 &middot; 15 MARKS</span> &ldquo;The Pizza Franchise&rsquo;s Zones&rdquo;</h3>
+<p>The small pizza franchise works by zones &mdash; Marina, Towers, Airport, and Old City &mdash; and the chain is three tables: <code>zone</code> (zone, name, the zone manager), <code>store</code> (store, its zone, and the store manager), and <code>txn</code> (the takings line, the store, and the amount). Two of the managers run a zone each, but &ldquo;manager&rdquo; is a column in <b>both</b> <code>zone</code> and <code>store</code> &mdash; a report that names it without saying which table is the one from is rejected by the engine as ambiguous, and that is half of what this week&rsquo;s exercise is checking. Only three stores are open: two in Marina and one in Towers; Airport and Old City are zones without a store yet. The week&rsquo;s takings file is short &mdash; three lines. The franchisor wants the total money, how many stores billed at all, the big lines, and the zone-level read that still names the two empty zones at zero.</p>
+<pre class="code"><code>zone   : zone_id | zone_name | manager
+        Z1      | Marina    | Meena
+        Z2      | Towers    | Raju
+        Z3      | Airport   | Latha
+        Z4      | Old City  | Meena
+
+store  : store_id | zone_id | manager
+        ST1      | Z1      | Meena
+        ST2      | Z1      | Raju
+        ST3      | Z2      | Latha
+
+txn    : txn_id | store_id | amount
+        TX1    | ST1      | 1200
+        TX2    | ST1      | 800
+        TX3    | ST2      | 1500</code></pre>
+<ol>
+<li><b>Q1 &middot; 3 marks &middot; COI-1</b> &mdash; <b>Execute</b> two single-table <code>SELECT</code> statements on <code>txn</code>: the week&rsquo;s total takings and the number of distinct stores that billed at all.</li><li><b>Q2 &middot; 5 marks &middot; COI-2</b> &mdash; <b>Solve</b> two single-table reads on <code>txn</code>: the lines with <code>amount &gt;= 1000</code> in descending order, and the number of <code>txn</code> lines per store.</li><li><b>Q3 &middot; 7 marks &middot; COI-3</b> &mdash; <b>Apply</b> a chain of <code>LEFT JOIN</code>s from <code>zone</code> through <code>store</code> to <code>txn</code> so the store-less zones still appear with their distinct-store count and zero revenue (<code>COALESCE</code>), and the per-zone takings descending. Qualify every column that lives in two tables &mdash; <code>manager</code> exists in both <code>zone</code> and <code>store</code>, so an unqualified <code>manager</code> is rejected as ambiguous.</li>
+</ol>
+<details class="qc"><summary>Model answers &mdash; expected code &amp; outputs</summary>
+<div class="ans"><div class="lbl">MODEL ANSWERS</div>
+<p><b>Q1.</b></p>
+<pre class="code"><code>SELECT SUM(amount) FROM txn;                     <span class="out"># 3500</span>
+SELECT COUNT(DISTINCT store_id) FROM txn;        <span class="out"># 2  - ST3 billed nothing</span></code></pre>
+<p><b>Q2.</b></p>
+<pre class="code"><code>SELECT txn_id, amount FROM txn WHERE amount &gt;= 1000 ORDER BY amount DESC;
+<span class="out"># TX3 1500 &middot; TX1 1200</span>
+SELECT store_id, COUNT(*) AS lines FROM txn GROUP BY store_id ORDER BY lines DESC;
+<span class="out"># ST1 2 &middot; ST2 1</span></code></pre>
+<p><b>Q3.</b></p>
+<pre class="code"><code>SELECT z.zone_name,
+       COUNT(DISTINCT st.store_id) AS stores,
+       COALESCE(SUM(t.amount), 0)  AS revenue
+FROM zone z
+LEFT JOIN store st ON st.zone_id = z.zone_id
+LEFT JOIN txn t    ON t.store_id  = st.store_id
+GROUP BY z.zone_id, z.zone_name
+ORDER BY revenue DESC;
+<span class="out"># Marina 2 stores 3500 &middot; Towers 1 store 0 &middot; Airport 0 0 &middot; Old City 0 0</span></code></pre>
+<p>And the ambiguity the question is pointing at:</p>
+<pre class="code"><code>SELECT manager FROM zone z LEFT JOIN store st ON st.zone_id = z.zone_id;
+<span class="out"># error: ambiguous column name &quot;manager&quot; - it is in both zone and store</span>
+<span class="cm"># fix: qualify it - z.manager or st.manager</span></code></pre>
+<p>What is tested: the LEFT-join chain that keeps the two store-less zones at zero, <code>COUNT(DISTINCT ...)</code> on the intermediate table, and qualifying a column that two joined tables both carry.</p>
+</div></details>
 
 <footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
 </div>

@@ -143,6 +143,7 @@ footer b { color:var(--ink); }
   <a class="l1" href="#cheat">Cheat sheets</a>
   <a class="l1" href="#final">CO2 final checklist</a>
   <a class="l1" href="#practice">Practice questions</a>
+  <a class="l1" href="#cases">Sample case studies</a>
 </aside>
 
 <div class="content">
@@ -570,6 +571,80 @@ by_cat["margin_pct"] = (by_cat["profit"] / by_cat["revenue"] * 100).round(1)</co
 <p><b>Electronics</b> leads &mdash; 9906 profit on 26756 revenue, a 37.0% margin, ahead of Stationery (7445, 32.1%) and Accessories (3126, 32.1%). What is tested: chained merges, a vectorised profit column, and groupby + derived percentage in one table.</p></div></details>
 
 </div>
+
+
+<!-- ============================================================ -->
+<h2 class="sec" id="cases"><span class="no">CASE</span> Sample case studies &mdash; the question-paper pattern, new scenarios</h2>
+<p>These two cases are <b>new</b> &mdash; none of them appears in the question papers &mdash; but they run the exact same pattern the papers use: a short story, a small printed data set, and three questions worth <b>3 + 5 + 7 marks</b> in COI-1 &rarr; COI-2 &rarr; COI-3 order, each opened with the same verb style the papers use. Attempt all three questions of each case the way you would in the hall &mdash; on paper &mdash; before folding the model answers open. Every number quoted is the real output of the model answer run on the data set.</p>
+
+<h3><span class="tag">CASE 1 &middot; 15 MARKS</span> &ldquo;The Water Tanker&rsquo;s Weekly Sheet&rdquo;</h3>
+<p>The water-tanker operator runs four tankers &mdash; V1 through V4 &mdash; supplying three areas of the town, and every evening the attendant writes one line per van-day into the weekly sheet: the van, the area, the litres delivered, and the rate per litre. The week&rsquo;s sheet is short. West runs at forty a litre, East at forty-five, and South at fifty; one van switches areas mid-week, so the same van appears under two areas. The operator wants three answers for the month-end: the total revenue of each area, a premium flag on the high-rate van-days, and a van-by-area pivot of the money. The sheet is typed by hand, so a column may arrive as text &mdash; that must be checked before any arithmetic, or one label will quietly throw off the pivot.</p>
+<pre class="code"><code>tanker.csv
+van,area,litres,rate
+V1,West,1000,40
+V1,East,1500,45
+V2,West,800,40
+V3,South,2000,50
+V4,East,600,45</code></pre>
+<ol>
+<li><b>Q1 &middot; 3 marks &middot; COI-1</b> &mdash; <b>Use</b> <code>read_csv</code> to load <code>tanker.csv</code> and audit the DataFrame: print its <code>shape</code> and <code>dtypes</code>, and mark with a one-line <code>#</code> comment which columns are labels and which are ready for arithmetic.</li><li><b>Q2 &middot; 5 marks &middot; COI-2</b> &mdash; <b>Apply</b> a boolean filter to keep only the van-days that delivered more than 1000 litres, tag a <code>premium</code> column with <code>np.where</code> (<code>True</code> when rate is 45 or more), and compute the revenue (<code>litres &times; rate</code>) of the filtered frame.</li><li><b>Q3 &middot; 7 marks &middot; COI-3</b> &mdash; <b>Demonstrate</b> two aggregates on the full frame: revenue per <code>area</code> with <code>groupby</code>, and a <code>van &times; area</code> <code>pivot_table</code> with revenue as the values (<code>fill_value=0</code>).</li>
+</ol>
+<details class="qc"><summary>Model answers &mdash; expected code &amp; outputs</summary>
+<div class="ans"><div class="lbl">MODEL ANSWERS</div>
+<p><b>Q1.</b></p>
+<pre class="code"><code>import pandas as pd, numpy as np
+tanker = pd.read_csv("tanker.csv")
+print(tanker.shape)                 <span class="out"># (5, 4)</span>
+print(tanker.dtypes)
+<span class="cm"># van, area -> labels (text); litres, rate -> ready for arithmetic</span></code></pre>
+<p><b>Q2.</b></p>
+<pre class="code"><code>big = tanker[tanker["litres"] &gt; 1000].copy()
+big["premium"] = np.where(big["rate"] &gt;= 45, True, False)
+big["revenue"] = big["litres"] * big["rate"]
+print(big[["van","area","premium","revenue"]].to_dict("records"))
+<span class="out"># V1 East premium=True revenue=67500</span>
+<span class="out"># V3 South premium=True revenue=100000  | filtered total: 167500</span></code></pre>
+<p><b>Q3.</b></p>
+<pre class="code"><code>tanker["revenue"] = tanker["litres"] * tanker["rate"]
+print(tanker.groupby("area")["revenue"].sum())
+<span class="out"># East 94500 &middot; South 100000 &middot; West 72000  - South leads on one big day</span>
+piv = tanker.pivot_table(index="area", columns="van",
+                         values="revenue", aggfunc="sum", fill_value=0)
+<span class="out"># East:  V1 67500, V4 27000 | South: V3 100000 | West: V1 40000, V2 32000</span></code></pre>
+<p>The pivot is the read the operator asked for: each van&rsquo;s mix area by area, and the zeros are real &mdash; V2 never served East or South.</p>
+</div></details>
+
+<!-- ============================================================ -->
+<h3><span class="tag">CASE 2 &middot; 15 MARKS</span> &ldquo;The Sports Club&rsquo;s Two Files&rdquo;</h3>
+<p>The small sports club keeps two short files. The first is the member roster: the member code, the name, and the membership tier. The second is the month&rsquo;s ticket sales: member code, visits, and the money collected. One member &mdash; a recent joiner &mdash; has not bought a ticket yet, so the sales file carries one fewer row than the roster, and the manager wants that person kept in the report at zero rather than dropped. The club wants one tidy per-member table joining the two files, a VIP flag on the heavy visitors, and the per-visit money. Nothing about the club&rsquo;s business changes &mdash; the point is combining two tables on the member code, labelling with a condition, and totalling the club off the joined frame.</p>
+<pre class="code"><code>members.csv                          tickets.csv
+member, name, tier                   member, visits, amount
+M1,    Arun,    Gold                 M1,  12,  3600
+M2,    Nila,    Silver               M2,   4,   600
+M3,    Karthik, Bronze              (none - no tickets this month)
+M4,    Divya,   Gold                 M4,  18,  5400</code></pre>
+<ol>
+<li><b>Q1 &middot; 3 marks &middot; COI-1</b> &mdash; <b>Use</b> <code>read_csv</code> to load both files and audit them: print each frame&rsquo;s <code>shape</code> and <code>dtypes</code>, and note that the sales file has one fewer row than the roster &mdash; one member never bought a ticket this month.</li><li><b>Q2 &middot; 5 marks &middot; COI-2</b> &mdash; <b>Tag</b> a <code>vip</code> column on the sales frame with <code>np.where</code> (10 visits or more &rarr; <code>&quot;VIP&quot;</code>, else &rarr; <code>&quot;Regular&quot;</code>), and add a <code>per_visit</code> column (<code>amount / visits</code>).</li><li><b>Q3 &middot; 7 marks &middot; COI-3</b> &mdash; <b>Demonstrate</b> a <code>left</code> <code>merge</code> of the roster with the sales on <code>member</code>, fill the missing <code>visits</code>/<code>amount</code> with 0, and report the club&rsquo;s total visits and total money. The member with no sales row must still appear.</li>
+</ol>
+<details class="qc"><summary>Model answers &mdash; expected code &amp; outputs</summary>
+<div class="ans"><div class="lbl">MODEL ANSWERS</div>
+<p><b>Q1.</b></p>
+<pre class="code"><code>members = pd.read_csv("members.csv")   <span class="out"># (4, 3)</span>
+sales   = pd.read_csv("tickets.csv")    <span class="out"># (3, 3) - M3 is missing: never bought</span>
+print(members.dtypes, sales.dtypes)</code></pre>
+<p><b>Q2.</b></p>
+<pre class="code"><code>sales["vip"] = np.where(sales["visits"] &gt;= 10, "VIP", "Regular")
+sales["per_visit"] = sales["amount"] / sales["visits"]
+<span class="out"># M1 VIP 300.0 &middot; M2 Regular 150.0 &middot; M4 VIP 300.0</span></code></pre>
+<p><b>Q3.</b></p>
+<pre class="code"><code>club = members.merge(sales, on="member", how="left")
+club[["visits","amount"]] = club[["visits","amount"]].fillna(0)
+print(club[["member","name","tier","visits","amount"]].to_dict("records"))
+<span class="out"># M3 Karthik (Bronze) shows 0 / 0 - kept, not dropped</span>
+print(club["visits"].sum(), club["amount"].sum())
+<span class="out"># 34 visits, 9600 collected</span></code></pre>
+<p>What is tested: the merge direction (<code>left</code> keeps every roster member), the <code>fillna(0)</code> decision for the no-visit member, and the club totals read off the merged frame.</p>
+</div></details>
 
 <footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
 </div>
