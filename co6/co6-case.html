@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming for Business - CO6 Case Study</title>
+<style>
+:root { --bg:#0F172A; --panel:#1E293B; --line:#2B3A55; --ink:#E2E8F0; --dim:#94A3B8; --amber:#F5B041; --code:#0B1220; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { min-height:100%; }
+body { min-height:100vh; background:var(--bg); color:var(--ink); font-family:Arial,"Helvetica Neue",sans-serif;
+  display:flex; flex-direction:column; }
+header.top { flex-shrink:0; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 18px; background:rgba(15,23,42,.93); border-bottom:1px solid var(--line); }
+.brand { font-size:13px; letter-spacing:2px; color:var(--amber); font-weight:700; }
+.crumb { font-size:13px; color:var(--dim); }
+.crumb a { color:var(--dim); text-decoration:none; }
+.crumb a:hover { color:var(--ink); }
+.top .grow { flex:1; }
+.btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  background:var(--amber); color:#14213D; font-weight:700; font-size:14px;
+  padding:8px 18px; border-radius:8px; border:0; cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.btn.ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+.wrap { max-width:880px; width:94%; margin:0 auto; padding:30px 0 48px; flex:1; }
+.kick0 { color:var(--amber); font-weight:700; letter-spacing:3px; font-size:13px; }
+h1 { font-size:34px; line-height:1.15; margin:10px 0 6px; }
+.sub { color:var(--dim); font-size:15px; margin-bottom:26px; line-height:1.55; }
+
+.hero { background:#14213D; border-radius:12px; text-align:center; padding:44px 30px; margin-bottom:26px; }
+.hero .co { color:var(--amber); font-size:18px; letter-spacing:3px; font-weight:600; }
+.hero .k { color:var(--dim); font-size:16px; margin-top:12px; }
+.hero .t { font-size:34px; font-weight:800; margin:8px 0 10px; line-height:1.2; }
+.hero .bar { width:90px; height:5px; background:var(--amber); margin:14px auto; border-radius:3px; }
+.hero .s { color:var(--ink); font-size:15px; line-height:1.6; }
+
+.badge { display:inline-block; background:#14213D; color:#FCA311; font-size:13px; font-weight:600;
+  letter-spacing:1.5px; padding:5px 14px; border-radius:6px; margin-bottom:10px; }
+.step-t { color:#3B82F6; font-size:24px; font-weight:700; margin:6px 0 12px; line-height:1.3; }
+
+.card-step { margin-bottom:26px; }
+.callout { border-radius:8px; padding:12px 16px; margin:12px 0; font-size:14px; line-height:1.6; }
+.callout .h { font-weight:700; font-size:15px; margin-bottom:6px; }
+.callout p, .callout li { line-height:1.65; }
+.callout ul { padding-left:20px; margin-top:6px; }
+.c-blue { background:#EFF6FF; border-left:4px solid #2563EB; color:#1E293B; }
+.c-blue .h { color:#1D4ED8; }
+.c-green { background:#ECFDF5; border-left:4px solid #16A34A; color:#14532D; }
+.c-green .h { color:#15803D; }
+.c-amber { background:#FFFBEB; border-left:4px solid #D97706; color:#78350F; }
+.c-amber .h { color:#B45309; }
+.c-purple { background:#F5F3FF; border-left:4px solid #7C3AED; color:#3B0764; }
+.c-purple .h { color:#6D28D9; }
+
+pre.code { background:var(--code); border:1px solid var(--line); border-radius:8px;
+  color:var(--ink); font-family:"Courier New",monospace; font-size:13.5px; line-height:1.55;
+  padding:14px 16px; overflow-x:auto; white-space:pre; }
+pre.out { background:#0F172A; border:1px solid var(--line); border-top:0; border-radius:0 0 8px 8px;
+  color:var(--dim); font-family:"Courier New",monospace; font-size:12.5px; line-height:1.55;
+  padding:12px 16px; overflow-x:auto; white-space:pre; }
+.out-label { border:1px solid var(--line); border-top:0; padding:6px 16px; background:var(--code);
+  color:#64748B; font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+pre.code + .out-label { border-top-left-radius:8px; }
+pre.out { border-radius:0; }
+
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+th { background:#1D4ED8; color:#fff; padding:8px 12px; text-align:left; border:1px solid #CBD5E1; }
+td { background:var(--panel); color:var(--ink); padding:8px 12px; border:1px solid var(--line); line-height:1.5; }
+code { font-family:"Courier New",monospace; font-size:0.9em; color:var(--amber); }
+
+details { margin-top:6px; }
+summary { cursor:pointer; color:#3B82F6; font-weight:700; font-size:13px; }
+
+.solution { margin-top:40px; border-top:1px solid var(--line); padding-top:22px; }
+.solution .h { font-size:13px; letter-spacing:2px; font-weight:700; color:var(--dim); margin-bottom:6px; }
+.solution .note { color:var(--dim); font-size:13px; line-height:1.6; margin-bottom:10px; }
+
+footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
+  border-top:1px solid var(--line); padding-top:16px; }
+
+@media (max-width:520px) {
+  h1 { font-size:26px; }
+  .hero .t { font-size:26px; }
+  .step-t { font-size:20px; }
+}
+.callout code { color:#9A3412; }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand">PFBS &middot; 26MB5207E</div>
+  <div class="crumb"><a href="../index.html">Course</a> &nbsp;/&nbsp; <a href="co6-labs.html">CO6 Labs</a> &nbsp;/&nbsp; Case Study</div>
+  <div class="grow"></div>
+  <a class="btn ghost" href="co6-labs.html">Labs</a>
+  <a class="btn ghost" href="../index.html">All modules</a>
+</header>
+
+<div class="wrap">
+<div class="hero"><div class="co">CO6</div><div class="k">CASE STUDY</div><div class="t">Sunday at the Craft Market</div><div class="bar"></div><div class="s">COI-1 to COI-5 in one short story &middot; 6 rows, one model, three bullets</div></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; THE STORY</div><div class="step-t">&#127912; The Story &amp; Our Plan</div><div class="callout c-blue"><div class="h">&#128161; The story</div>A craft market has a few stalls. The organiser asks: <b>&ldquo;If I send more helpers to a stall, will it sell more?&rdquo;</b> The data was typed in a hurry, so it has mistakes.</div>
+<table><tr><th>Step</th><th>What we do</th><th>COI</th></tr><tr><td>1</td><td>Ingest and clean</td><td>COI-1 &middot; COI-3</td></tr><tr><td>2</td><td>Analyse: add two columns</td><td>COI-3 &middot; COI-4</td></tr><tr><td>3</td><td>Chart: a scatter plot</td><td>COI-3</td></tr><tr><td>4</td><td>Predict with a line</td><td>COI-2 &middot; COI-3</td></tr><tr><td>5</td><td>Your turn: judge and advise</td><td>COI-5</td></tr></table>
+<div class="callout c-amber"><div class="h">&#9888;&#65039; How to use this page</div>You can paste each code block into a new Colab notebook, in order. Step 5 is yours.</div></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 1 / 5</div><div class="step-t">&#129529; Ingest and Clean &mdash; <span style="color:#3B82F6;font-weight:400">COI-1 &middot; COI-3</span></div><div class="callout c-blue"><div class="h">&#128161; In simple words</div>Six rows came in. One was a repeat and one had no sales, so four are left.</div>
+<pre class="code">import pandas as pd
+import numpy as np
+
+raw = pd.DataFrame({
+    "stall":   [" Books", "Snacks", "Snacks", "Plants", "Lamps", "Cards"],
+    "helpers": [2, 5, 5, 3, 4, 1],
+    "sales":   [2100, 5200, 5200, 2900, 4100, None],
+})
+print("Rows that came in:", len(raw))
+
+df = raw.drop_duplicates()                  # Snacks was typed twice
+df = df.dropna()                            # Cards has no sales figure
+df["stall"] = df["stall"].str.strip()       # " Books" becomes "Books"
+print("Rows after cleaning:", len(df))</pre><div class="out-label">Output</div><pre class="out">Rows that came in: 6
+Rows after cleaning: 4</pre></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 2 / 5</div><div class="step-t">&#128269; Analyse &mdash; <span style="color:#3B82F6;font-weight:400">COI-3 &middot; COI-4</span></div><div class="callout c-blue"><div class="h">&#128161; In simple words</div>A new column from two old ones. Then a label from a rule.</div>
+<pre class="code">df["per_helper"] = df["sales"] / df["helpers"]
+df["size"] = np.where(df["sales"] &gt;= 4000, "Big", "Small")
+print(df.round(0))</pre><div class="out-label">Output</div><pre class="out">    stall  helpers   sales  per_helper   size
+0   Books        2  2100.0      1050.0  Small
+1  Snacks        5  5200.0      1040.0    Big
+3  Plants        3  2900.0       967.0  Small
+4   Lamps        4  4100.0      1025.0    Big</pre>
+<div class="callout c-green"><div class="h">&#9989; What it means</div>Every stall sells about Rs 1,000 for each helper. No stall is much better or much worse.</div></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 3 / 5</div><div class="step-t">&#128200; Chart &mdash; <span style="color:#3B82F6;font-weight:400">COI-3</span></div><pre class="code">import matplotlib.pyplot as plt
+
+df.plot(x="helpers", y="sales", kind="scatter", color="navy")
+plt.show()</pre><div style="background:#fff;border-radius:0 0 8px 8px;padding:10px;text-align:center"><img src="data:image/png;base64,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" alt="Scatter plot of four stalls; sales rise as helpers rise" style="max-width:100%;width:540px"></div>
+<div class="callout c-green"><div class="h">&#9989; What it means</div>The dots go up to the right in almost a straight line. More helpers, more sales.</div></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 4 / 5</div><div class="step-t">&#129302; Predict &mdash; <span style="color:#3B82F6;font-weight:400">COI-2 &middot; COI-3</span></div><div class="callout c-blue"><div class="h">&#128161; In simple words</div>The answer is a number, so we use LinearRegression. <code>fit</code> learns, <code>score</code> gives R&sup2;, <code>predict</code> answers.</div>
+<pre class="code">from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+model.fit(df[["helpers"]], df["sales"])
+
+print("R-squared:", round(model.score(df[["helpers"]], df["sales"]), 2))
+new = pd.DataFrame({"helpers": [6]})
+print("Sales with 6 helpers:", model.predict(new).round())</pre><div class="out-label">Output</div><pre class="out">R-squared: 0.99
+Sales with 6 helpers: [6200.]</pre></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 5 / 5</div><div class="step-t">&#9997;&#65039; Your Turn: Judge and Advise &mdash; <span style="color:#3B82F6;font-weight:400">COI-5</span></div><div class="callout c-blue"><div class="h">&#128161; Quick check</div><ul><li>What does an R&sup2; near 1 mean? <details><summary>Show answer</summary>The line fits the data very well.</details></li><li>How many stalls did the model learn from? <details><summary>Show answer</summary>Only four. That is a big limit.</details></li><li>Which model would you use for &ldquo;Will this stall sell out? Yes or No&rdquo;? <details><summary>Show answer</summary>DecisionTreeClassifier</details></li></ul></div>
+<div class="callout c-purple"><div class="h">&#9997;&#65039; Your turn</div><b>1.</b> Write a function <code>clean(df)</code> that does the three cleaning steps and <b>returns</b> the clean table. Run it on <code>raw</code>.<br><b>2.</b> The organiser wants to send 6 helpers to every stall next Sunday. Write three bullets: what the data says, how far to trust it, and one recommendation.</div>
+<table><tr><th>Check</th><th>Your answer</th></tr><tr><td>How many rows does <code>clean(raw)</code> return?</td><td>&nbsp;</td></tr><tr><td>What does the data say?</td><td>&nbsp;</td></tr><tr><td>One limit of this model?</td><td>&nbsp;</td></tr><tr><td>Your one recommendation</td><td>&nbsp;</td></tr></table>
+<div class="solution"><div class="h">MODEL ANSWER</div><div class="note">Try it yourself first.</div><a href="co6-case-solution.html" style="color:var(--dim);text-decoration:underline">See the model answer on its own page &rarr;</a></div></div>
+
+<footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
+</div>
+</body></html>

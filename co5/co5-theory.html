@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming for Business - CO5 Slides</title>
+<style>
+:root {
+  --bg:#0F172A; --panel:#1E293B; --line:#2B3A55; --ink:#E2E8F0; --dim:#94A3B8;
+  --amber:#F5B041; --code:#0B1220;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { height:100%; }
+body { background:var(--bg); color:var(--ink); font-family:Arial,"Helvetica Neue",sans-serif;
+  height:100dvh; overflow:hidden; display:flex; flex-direction:column; }
+header.top { flex-shrink:0; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 18px; background:rgba(15,23,42,.93); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line); }
+.brand { font-size:13px; letter-spacing:2px; color:var(--amber); font-weight:700; }
+.crumb { font-size:13px; color:var(--dim); }
+.crumb a { color:var(--dim); text-decoration:none; }
+.crumb a:hover { color:var(--ink); }
+.top .grow { flex:1; }
+.btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  background:var(--amber); color:#14213D; font-weight:700; font-size:14px;
+  padding:8px 18px; border-radius:8px; border:0; cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+
+.deck-wrap { flex:1; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; padding:4px 8px; overflow:hidden; position:relative; }
+.stage-box { position:relative; margin:0 auto; }
+.stage { position:relative; width:1280px; height:720px; transform-origin:top left;
+  border-radius:10px; overflow:hidden; box-shadow:0 30px 80px -20px rgba(0,0,0,.65);
+  cursor:pointer; background:#14213D; font-size:16px; }
+.slide { position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .18s ease; }
+.slide.active { opacity:1; pointer-events:auto; }
+.slide .shp { color:#E8EEF8; }
+.slide .shp p { margin:0; }
+.nav { display:flex; align-items:center; gap:12px; padding:8px 0 2px; flex-wrap:wrap; justify-content:center; }
+.nav button { background:var(--panel); color:var(--ink); border:1px solid var(--line);
+  width:40px; height:40px; border-radius:50%; font-size:17px; cursor:pointer; }
+.nav button:hover { border-color:var(--amber); color:var(--amber); }
+.count { font-size:14px; color:var(--dim); min-width:70px; text-align:center; font-variant-numeric:tabular-nums; }
+.bar { position:absolute; left:0; top:0; height:3px; background:var(--amber); transition:width .2s ease; z-index:5; }
+.hint { font-size:12px; color:var(--dim); margin:0; text-align:center;
+  border-left:1px solid var(--line); padding-left:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.hint kbd { background:var(--panel); border:1px solid var(--line); border-radius:4px;
+  padding:1px 6px; font-size:11px; color:var(--ink); }
+
+/* CO1 look, CO3 content blocks (code + real output, "in simple words", do / don't) */
+.slide { padding:36px 62px; color:#14213D; }
+.light { background:#FAF7F0; } .dark { background:#14213D; color:#fff; } .amber { background:#F5B041; }
+.kick { letter-spacing:2.7px; font-size:24px; font-weight:700; color:#C2570C; line-height:36px; }
+.dark .kick { color:#F5B041; } .amber .kick { color:#14213D; }
+.slide h2 { font-size:50px; line-height:1.15; margin:6px 0 18px; }
+.body { display:flex; flex-direction:column; gap:14px; }
+.foot { position:absolute; left:62px; top:679px; font-size:19px; color:#4A5568; }
+.num { position:absolute; right:62px; top:679px; font-size:19px; color:#4A5568; }
+.next { position:absolute; right:130px; top:677px; font-size:19px; letter-spacing:.9px; color:#F5B041; }
+.slide ul { list-style:none; } pre.code + ul { margin-top:16px; } .slide li { line-height:1.28; margin-bottom:11px; }
+.slide ul li { padding-left:1em; text-indent:-1em; } .slide ul li::before { content:"\2022"; display:inline-block; width:1em; text-indent:0; }
+.slide code { font-family:"Courier New",monospace; font-weight:700; color:#C2570C; font-size:.95em; }
+.two { display:grid; gap:26px; align-items:start; }
+pre.code { background:#14213D; color:#E8EEF8; font-family:"Courier New",monospace; line-height:1.3; padding:18px 22px; border-radius:22px; white-space:pre; }
+.out { background:#fff; border:1.5px solid #E3DFD3; border-radius:16px; padding:10px 20px; margin-top:10px; }
+.out b { font-size:18px; color:#4A5568; } .out pre { font-family:"Courier New",monospace; line-height:1.25; color:#14213D; }
+.slide table { border-collapse:collapse; width:100%; background:#fff; }
+.slide th { background:#14213D; color:#F5B041; text-align:left; padding:8px 14px; }
+.slide td { padding:8px 14px; border:1.5px solid #E3DFD3; line-height:1.25; }
+.simple { background:#FDEFD3; border-left:8px solid #F5B041; border-radius:0 14px 14px 0; padding:11px 20px; font-size:25px; line-height:1.3; }
+.simple > b:first-child { color:#C2570C; margin-right:8px; }
+.dd { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.do,.dont { border-radius:14px; padding:10px 18px; font-size:22px; line-height:1.28; }
+.do { background:#EAF7EE; border-left:7px solid #16A34A; } .dont { background:#FDECEC; border-left:7px solid #DC2626; }
+.do b,.dont b { margin-right:6px; }
+.ex { background:#fff; border:1.5px solid #E3DFD3; border-radius:16px; padding:12px 20px; font-size:25px; line-height:1.32; }
+.cards { display:grid; gap:22px; } .card { background:#fff; border:1.5px solid #E3DFD3; border-radius:34px; padding:22px 26px; }
+.card .ck { color:#C2570C; font-size:25px; font-weight:700; } .card h3 { font-size:32px; line-height:1.15; margin:2px 0 10px; }
+.card p { font-size:25px; color:#4A5568; line-height:1.28; } .card svg { height:104px; display:block; margin:2px 0 8px; }
+.after { font-size:27px; color:#4A5568; margin-top:8px; }
+.words { display:grid; grid-template-columns:1fr 1fr; gap:16px 20px; } .words.three { grid-template-columns:repeat(3,1fr); }
+.words div { background:#fff; border:1.5px solid #E3DFD3; border-radius:24px; padding:18px 24px; }
+.words b { display:block; font-size:29px; color:#C2570C; margin-bottom:4px; } .words span { font-size:25px; line-height:1.28; display:block; }
+.lab { font-size:24px; color:#4A5568; margin-bottom:9px; } .cap { font-size:23px; color:#4A5568; margin-top:12px; line-height:1.3; }
+.calc { font-size:28px; margin-top:12px; line-height:1.4; } .calc b { color:#C2570C; }
+.chart { background:#fff; border:1.5px solid #E3DFD3; border-radius:18px; padding:10px; } .chart img { width:100%; display:block; }
+.ba { font-size:28px; color:#C2570C; margin-bottom:8px; }
+.md { background:#fff; border:1.5px solid #E3DFD3; border-radius:16px; padding:14px 24px; } .md h1 { font-size:34px; } .md h2 { font-size:27px; margin:4px 0 8px; }
+.md blockquote { border-left:6px solid #CBD5E1; padding-left:18px; } .md p { font-size:23px; margin:5px 0; }
+.div .kick { margin-bottom:70px; } h2.big { font-size:66px; margin-bottom:34px; } .lead { color:#F5B041; font-size:35px; font-weight:700; margin-bottom:22px; } .div ul { padding-left:36px; } .div li { margin-bottom:18px; }
+.amber ol { font-size:31px; padding-left:40px; } .amber li { margin-bottom:17px; } .amber code { color:#14213D; } .stretch h3 { color:#C2570C; } .stretch p { color:#14213D; font-size:28px; }
+.title h1 { font-size:67px; line-height:1.15; width:660px; margin-top:62px; } .tag { font-size:35px; color:#E8EEF8; width:620px; margin-top:34px; line-height:1.3; }
+.badges { position:absolute; left:62px; top:557px; display:flex; gap:20px; } .badges span { background:#F5B041; color:#14213D; font-weight:700; font-size:27px; width:150px; line-height:58px; text-align:center; border-radius:10px; }
+.hero { position:absolute; right:62px; top:210px; background:#1F2F55; border-radius:35px; padding:30px; font:31px "Courier New",monospace; line-height:1.45; } .hero i { color:#F5B041; font-style:normal; } .hero em { color:#8FA3C0; font-style:normal; }
+.hw { background:#1F2F55; border-radius:19px; padding:22px 26px; font-size:29px; line-height:1.3; margin-top:10px; } .hw b { color:#F5B041; }
+.stp { font-size:28px; padding-left:36px; } .stp li { margin-bottom:12px; } .dark code { color:#F5B041; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">PFBS &middot; 26MB5207E</div>
+  <div class="crumb"><a href="../index.html">Course</a> &nbsp;/&nbsp; CO5 Slides</div>
+  <div class="grow"></div>
+  <a class="btn" href="co5-notes.html">Notes</a>
+  <a class="btn ghost" href="../index.html">All modules</a>
+</header>
+<div class="deck-wrap">
+  <div class="stage-box">
+    <div class="stage"><div class="bar" id="pbar"></div>
+<section class="slide dark title"><div class="kick">CO5</div><h1>APIs, Data Acquisition &amp; Version Control</h1>
+<p class="tag">Get live data from the web. Keep your work safe on GitHub.</p><div class="badges"><span>COI1</span><span>COI2</span><span>COI3</span></div><pre class="hero">requests.get(url)
+<em># &lt;Response [200]&gt;</em></pre></section>
+<section class="slide light"><div class="kick">ROADMAP</div><h2>CO5 in three sessions</h2><div class="body"><div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card"><div class="ck">COI1</div><h3>Ask an API for data</h3><ul style="font-size:27px"><li>What an API is</li><li>Address, parameter, key</li><li>Status codes</li></ul></div><div class="card"><div class="ck">COI2</div><h3>Read JSON, follow the rules</h3><ul style="font-size:27px"><li>Keys and values</li><li>JSON to a table</li><li>Terms, limits, privacy</li></ul></div><div class="card"><div class="ck">COI3</div><h3>Save and share your work</h3><ul style="font-size:27px"><li>Git and GitHub</li><li>Good commits</li><li>Clean folders</li></ul></div></div><p class="after">So far, your data came in a file. Now your code will fetch it from the web.</p></div>
+<div class="foot">APIs, Data Acquisition &amp; Version Control &middot; CO5</div><div class="num">2</div></section>
+<section class="slide light"><div class="kick">CO5 / COI1 &middot; THE BIG PICTURE</div><h2>An API is like a waiter</h2><div class="body"><div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card"><div class="ck">You</div><h3>The customer</h3><p>You ask: &ldquo;One dosa, please.&rdquo; This is the <b>request</b>.</p></div><div class="card"><div class="ck">API</div><h3>The waiter</h3><p>Takes your order to the kitchen and brings the food back.</p></div><div class="card"><div class="ck">Server</div><h3>The kitchen</h3><p>Has the food (the data). It sends back the <b>response</b>.</p></div></div><div class="ex"><b>Real example.</b> Your weather app has no weather station. It asks a weather API, and the API replies with today&rsquo;s temperature.</div><div class="simple"><b>In simple words</b> API = a way for one program to ask another program for data. REST API = an API you call with a web address.</div></div>
+<div class="foot">APIs, Data Acquisition &amp; Version Control &middot; CO5</div><div class="num">3</div></section>
+<section class="slide light"><div class="kick">CO5 / COI1 &middot; NEW WORDS</div><h2>Six new words, in plain English</h2><div class="body"><div class="words"><div><b>Endpoint</b><span>The web address you call for one kind of data</span></div><div><b>Query parameter</b><span>A small detail added after <code>?</code>, such as <code>city=Guntur</code></span></div><div><b>API key</b><span>A secret password that tells the API who you are</span></div><div><b>JSON</b><span>Data written as <code>"key": value</code> pairs</span></div><div><b>Repository</b><span>Your project folder on GitHub</span></div><div><b>Commit</b><span>A saved version, with a short note about what changed</span></div></div></div>
+<div class="foot">APIs, Data Acquisition &amp; Version Control &middot; CO5</div><div class="num">4</div></section>
+<section class="slide dark div"><div class="kick">CO5 / COI1</div><h2 class="big">Ask an API for Data</h2><div class="lead">By the end of this lecture, you can:</div><ul style="font-size:35px"><li>Read an API address</li><li>Call it with Python</li><li>Understand the status code</li><li>Keep your API key secret</li></ul></section>
+<section class="slide light"><div class="kick">CO5 / COI1 / LECTURE 1 &middot; THE ADDRESS</div><h2>Read an API address, part by part</h2><div class="body"><pre class="code" style="font-size:24px"><span style="color:#93C5FD">https://api.frankfurter.dev/v1/latest</span><span style="color:#F5B041">?base=USD&amp;symbols=INR</span></pre><table style="font-size:23px"><tr><th>Part</th><th>Name</th><th>Meaning</th></tr><tr><td><code>https://api.frankfurter.dev/v1/latest</code></td><td>Endpoint</td><td>Where to ask: the latest currency rates</td></tr><tr><td><code>?</code></td><td>Question mark</td><td>The details start here</td></tr><tr><td><code>base=USD</code></td><td>Query parameter</td><td>Start from the US dollar</td></tr><tr><td><code>&amp;</code></td><td>And</td><td>One more detail follows</td></tr><tr><td><code>symbols=INR</code></td><td>Query parameter</td><td>I want Indian rupees</td></tr></table><div class="simple"><b>In simple words</b> Endpoint = which counter you go to. Parameters = what exactly you ask for.</div></div>
+<div class="foot">CO5 / COI1 &middot; Ask an API for data</div><div class="num">6</div></section>
+<section class="slide light"><div class="kick">CO5 / COI1 / LECTURE 1 &middot; FIRST CALL</div><h2>Call an API in three steps</h2><div class="body"><div class="two" style="grid-template-columns:8fr 10fr"><div><ul style="font-size:29px"><li><b>Ask:</b> <code>requests.get()</code> sends the request</li><li><b>Check:</b> <code>status_code</code> says if it worked</li><li><b>Read:</b> <code>json()</code> gives you the data</li></ul><p class="cap">GET means &ldquo;please give me data&rdquo;. The rate shown is only a sample.</p></div><div><pre class="code " style="font-size:20.5px"><span style="color:#93C5FD">import</span> requests
+
+url = <span style="color:#F5B041">"https://api.frankfurter.dev/v1/latest"</span>
+details = {<span style="color:#F5B041">"base"</span>: <span style="color:#F5B041">"USD"</span>, <span style="color:#F5B041">"symbols"</span>: <span style="color:#F5B041">"INR"</span>}
+
+response = requests.get(url, params=details)
+
+<span style="color:#93C5FD">print</span>(response.status_code)
+data = response.json()
+<span style="color:#93C5FD">print</span>(data[<span style="color:#F5B041">"rates"</span>])</pre><div class="out"><b>Output</b><pre style="font-size:19.5px">200
+{'INR': 90.0}</pre></div></div></div><div class="simple"><b>In simple words</b> Ask, check, read. Every API call has these three steps.</div></div>
+<div class="foot">CO5 / COI1 &middot; Ask an API for data</div><div class="num">7</div></section>
+<section class="slide light"><div class="kick">CO5 / COI1 / LECTURE 1 &middot; STATUS CODES</div><h2>The status code tells you what happened</h2><div class="body"><table style="font-size:25px"><tr><th>Code</th><th>Name</th><th>In simple words</th><th>What you do</th></tr><tr><td><b>200</b></td><td>OK</td><td>Here is your data</td><td>Use it</td></tr><tr><td><b>400</b></td><td>Bad request</td><td>I do not understand your request</td><td>Check the parameters</td></tr><tr><td><b>401</b></td><td>Unauthorized</td><td>I do not know who you are</td><td>Check the API key</td></tr><tr><td><b>404</b></td><td>Not found</td><td>There is nothing at this address</td><td>Check the spelling of the address</td></tr><tr><td><b>429</b></td><td>Too many requests</td><td>You are asking too often</td><td>Wait, then try again</td></tr></table><div class="simple"><b>In simple words</b> 2 at the start = good. 4 at the start = there is a problem with <b>your</b> request. 5 at the start = a problem on their server.</div></div>
+<div class="foot">CO5 / COI1 &middot; Ask an API for data</div><div class="num">8</div></section>
+<section class="slide light"><div class="kick">CO5 / COI1 / LECTURE 1 &middot; CHECK FIRST</div><h2>Always check before you use the data</h2><div class="body"><div class="two" style="grid-template-columns:8.5fr 10fr"><div><ul style="font-size:29px"><li>Use the <b>if / else</b> you learned in CO1</li><li>200: go on and read the data</li><li>Anything else: stop and print a message</li></ul></div><div><pre class="code " style="font-size:23px">code = <span style="color:#86EFAC">404</span>
+
+<span style="color:#93C5FD">if</span> code == <span style="color:#86EFAC">200</span>:
+    <span style="color:#93C5FD">print</span>(<span style="color:#F5B041">"We have the data"</span>)
+<span style="color:#93C5FD">else</span>:
+    <span style="color:#93C5FD">print</span>(<span style="color:#F5B041">"Something went wrong:"</span>, code)</pre><div class="out"><b>Output</b><pre style="font-size:22px">Something went wrong: 404</pre></div></div></div><div class="ex"><b>In a real call</b>, write <code>if response.status_code == 200:</code></div><div class="dd"><div class="do"><b>&#9989; Do</b> check the code, then call <code>json()</code></div><div class="dont"><b>&#10060; Don&rsquo;t</b> read the data first and hope that it worked</div></div></div>
+<div class="foot">CO5 / COI1 &middot; Ask an API for data</div><div class="num">9</div></section>
+<section class="slide light"><div class="kick">CO5 / COI1 / LECTURE 1 &middot; API KEYS</div><h2>An API key is like your ATM PIN</h2><div class="body"><div class="two" style="grid-template-columns:10fr 10fr"><div><p class="lab">Why must it stay secret?</p><ul style="font-size:28px"><li>Others can use the service in <b>your</b> name</li><li>You may have to pay their bill</li><li>The company may block your account</li></ul></div><div><p class="lab">How to keep it safe</p><ul style="font-size:28px"><li>Do not type it in a notebook that you share</li><li>In Colab, use the <b>Secrets</b> panel (key icon)</li><li>If it leaks, cancel it and make a new one</li></ul></div></div><div class="simple"><b>In simple words</b> Some APIs need no key, like the one we use in the lab. Many company APIs need one.</div><div class="dd"><div class="do"><b>&#9989; Do</b> keep the key outside the code</div><div class="dont"><b>&#10060; Don&rsquo;t</b> upload a key to GitHub, even for one minute</div></div></div>
+<div class="foot">CO5 / COI1 &middot; Ask an API for data</div><div class="num">10</div></section>
+<section class="slide amber"><div class="kick">ACTIVITY &middot; 10 MINUTES</div><h2>Be the API detective</h2><div class="body two" style="grid-template-columns:1.75fr 1fr"><ol><li>Look at this address: <code>https://api.example.com/trains?from=Vijayawada&amp;day=Monday</code></li><li>Write down the endpoint</li><li>Write down the two parameters</li><li>The reply is 401. What went wrong?</li><li>Tell your neighbour the fix in one sentence</li></ol><div class="card stretch"><h3>Stretch goal</h3><p>Change the address so it asks for trains on Friday.</p></div></div></section>
+<section class="slide dark div"><div class="kick">CO5 / COI2</div><h2 class="big">Read JSON, Follow the Rules</h2><div class="lead">By the end of this lecture, you can:</div><ul style="font-size:35px"><li>Pick one value out of JSON</li><li>Turn JSON into a table</li><li>Save the table as a CSV file</li><li>Follow the rules of a website</li></ul></section>
+<section class="slide light"><div class="kick">CO5 / COI2 / LECTURE 2 &middot; JSON</div><h2>JSON is a set of labels and values</h2><div class="body"><div class="two" style="grid-template-columns:8fr 10fr"><div><ul style="font-size:28px"><li>The label is the <b>key</b>: <code>"name"</code></li><li>The data is the <b>value</b>: <code>"Asha"</code></li><li>Use the key in square brackets to get the value</li><li><code>keys()</code> lists all the labels</li></ul></div><div><pre class="code " style="font-size:19.5px">student = {<span style="color:#F5B041">"name"</span>: <span style="color:#F5B041">"Asha"</span>, <span style="color:#F5B041">"age"</span>: <span style="color:#86EFAC">22</span>, <span style="color:#F5B041">"hostel"</span>: True}
+
+<span style="color:#93C5FD">print</span>(student[<span style="color:#F5B041">"name"</span>])
+<span style="color:#93C5FD">print</span>(student[<span style="color:#F5B041">"age"</span>] + <span style="color:#86EFAC">1</span>)
+<span style="color:#93C5FD">print</span>(list(student.keys()))</pre><div class="out"><b>Output</b><pre style="font-size:22px">Asha
+23
+['name', 'age', 'hostel']</pre></div></div></div><div class="simple"><b>In simple words</b> You know this already. It looks just like a Python <b>dictionary</b> from CO1.</div><div class="dd"><div class="do"><b>&#9989; Do</b> copy the key exactly: <code>"name"</code></div><div class="dont"><b>&#10060; Don&rsquo;t</b> write <code>"Name"</code>. A capital letter gives a KeyError</div></div></div>
+<div class="foot">CO5 / COI2 &middot; Read JSON, follow the rules</div><div class="num">13</div></section>
+<section class="slide light"><div class="kick">CO5 / COI2 / LECTURE 2 &middot; MANY RECORDS</div><h2>A list holds many records</h2><div class="body"><div class="two" style="grid-template-columns:8fr 10fr"><div><ul style="font-size:29px"><li><code>[ ]</code> is a list. <code>{ }</code> is one record</li><li>A <b>for loop</b> visits each record</li><li><code>len()</code> counts the records</li></ul></div><div><pre class="code " style="font-size:21px">buses = [{<span style="color:#F5B041">"route"</span>: <span style="color:#F5B041">"5G"</span>, <span style="color:#F5B041">"seats"</span>: <span style="color:#86EFAC">40</span>},
+         {<span style="color:#F5B041">"route"</span>: <span style="color:#F5B041">"10K"</span>, <span style="color:#F5B041">"seats"</span>: <span style="color:#86EFAC">52</span>}]
+
+<span style="color:#93C5FD">for</span> bus <span style="color:#93C5FD">in</span> buses:
+    <span style="color:#93C5FD">print</span>(bus[<span style="color:#F5B041">"route"</span>], bus[<span style="color:#F5B041">"seats"</span>])
+
+<span style="color:#93C5FD">print</span>(len(buses))</pre><div class="out"><b>Output</b><pre style="font-size:20px">5G 40
+10K 52
+2</pre></div></div></div><div class="simple"><b>In simple words</b> Think of a stack of forms. Each form is one <code>{ }</code>. The whole stack is the <code>[ ]</code>.</div></div>
+<div class="foot">CO5 / COI2 &middot; Read JSON, follow the rules</div><div class="num">14</div></section>
+<section class="slide light"><div class="kick">CO5 / COI2 / LECTURE 2 &middot; JSON TO TABLE</div><h2>Turn JSON into a table</h2><div class="body"><div class="two" style="grid-template-columns:11.5fr 10fr"><div><table style="font-size:24px"><tr><th>JSON</th><th>Table (DataFrame)</th></tr><tr><td>Labels are repeated in every record</td><td>Labels appear once, at the top</td></tr><tr><td>Can hold data inside data</td><td>Only rows and columns</td></tr><tr><td>Good for sending data</td><td>Good for adding up and charts</td></tr></table></div><div><pre class="code " style="font-size:22px"><span style="color:#93C5FD">import</span> pandas <span style="color:#93C5FD">as</span> pd
+
+df = pd.DataFrame(buses)
+<span style="color:#93C5FD">print</span>(df)</pre><div class="out"><b>Output</b><pre style="font-size:21px">  route  seats
+0    5G     40
+1   10K     52</pre></div></div></div><div class="ex"><b>How it works.</b> Each key becomes a <b>column</b>. Each record becomes a <b>row</b>.</div><div class="simple"><b>In simple words</b> APIs send JSON. Managers read tables. pandas changes one into the other.</div></div>
+<div class="foot">CO5 / COI2 &middot; Read JSON, follow the rules</div><div class="num">15</div></section>
+<section class="slide light"><div class="kick">CO5 / COI2 / LECTURE 2 &middot; NESTED JSON</div><h2>When there is a box inside a box</h2><div class="body"><pre class="code " style="font-size:20px">orders = [
+  {<span style="color:#F5B041">"id"</span>: <span style="color:#86EFAC">1</span>, <span style="color:#F5B041">"customer"</span>: {<span style="color:#F5B041">"name"</span>: <span style="color:#F5B041">"Asha"</span>, <span style="color:#F5B041">"city"</span>: <span style="color:#F5B041">"Guntur"</span>}},
+  {<span style="color:#F5B041">"id"</span>: <span style="color:#86EFAC">2</span>, <span style="color:#F5B041">"customer"</span>: {<span style="color:#F5B041">"name"</span>: <span style="color:#F5B041">"Ravi"</span>, <span style="color:#F5B041">"city"</span>: <span style="color:#F5B041">"Eluru"</span>}}]
+
+df = pd.json_normalize(orders)
+<span style="color:#93C5FD">print</span>(df)</pre><div class="out"><b>Output</b><pre style="font-size:19px">   id customer.name customer.city
+0   1          Asha        Guntur
+1   2          Ravi         Eluru</pre></div><div class="ex"><code>customer</code> has its own small record inside: this is <b>nested</b> JSON. <code>json_normalize()</code> opens it. A dot joins the names: <code>customer.city</code>.</div><div class="simple"><b>In simple words</b> Flat JSON: <code>pd.DataFrame()</code>. Nested JSON: <code>pd.json_normalize()</code>.</div></div>
+<div class="foot">CO5 / COI2 &middot; Read JSON, follow the rules</div><div class="num">16</div></section>
+<section class="slide light"><div class="kick">CO5 / COI2 / LECTURE 2 &middot; SAVE IT</div><h2>Look at it, then save it</h2><div class="body"><div class="two" style="grid-template-columns:8fr 10fr"><div><ul style="font-size:28px"><li><code>df.columns</code> shows the column names</li><li><code>to_csv()</code> saves the table as a file</li><li><code>index=False</code> leaves out the row numbers</li><li>Now you can open it in Excel</li></ul></div><div><pre class="code " style="font-size:20px">df = pd.json_normalize(orders)
+
+<span style="color:#93C5FD">print</span>(df.columns)
+<span style="color:#93C5FD">print</span>(df[<span style="color:#F5B041">"customer.city"</span>].value_counts())
+
+df.to_csv(<span style="color:#F5B041">"orders_clean.csv"</span>, index=False)</pre><p class="cap">Save a copy with the date in its name. The API may give different data tomorrow.</p></div></div><div class="ex"><b>The full path.</b> API &rarr; <code>json()</code> &rarr; <code>json_normalize()</code> &rarr; DataFrame &rarr; <code>to_csv()</code></div></div>
+<div class="foot">CO5 / COI2 &middot; Read JSON, follow the rules</div><div class="num">17</div></section>
+<section class="slide light"><div class="kick">CO5 / COI2 / LECTURE 2 &middot; THE RULES</div><h2>Four rules before you take data</h2><div class="body"><div class="words"><div><b>1. Terms of Service</b><span>The website&rsquo;s rules. They say what you may do with the data</span></div><div><b>2. Rate limit</b><span>How many times you may ask, for example 60 times an hour. If you cross it, you get 429</span></div><div><b>3. Personal data</b><span>Names, phone numbers and addresses belong to people. Take only what you need, and protect it</span></div><div><b>4. Scraping</b><span>Copying data straight from web pages. Use the API if there is one. Check the terms and <code>robots.txt</code> first</span></div></div><div class="simple"><b>In simple words</b> Behave like a guest in someone&rsquo;s house: ask first, and take only a little.</div><div class="dd"><div class="do"><b>&#9989; Do</b> wait between calls and say where the data came from</div><div class="dont"><b>&#10060; Don&rsquo;t</b> collect phone numbers &ldquo;just in case&rdquo;</div></div></div>
+<div class="foot">CO5 / COI2 &middot; Read JSON, follow the rules</div><div class="num">18</div></section>
+<section class="slide amber"><div class="kick">ACTIVITY &middot; 10 MINUTES</div><h2>JSON to CSV</h2><div class="body two" style="grid-template-columns:1.75fr 1fr"><ol><li>Make a list with 3 friends: name, city and favourite food</li><li>Loop over the list and print each name</li><li>Turn it into a DataFrame</li><li>Print the column names</li><li>Save it as <code>friends.csv</code></li></ol><div class="card stretch"><h3>Stretch goal</h3><p>Put city inside a small &ldquo;address&rdquo; record. Then use json_normalize.</p></div></div></section>
+<section class="slide dark div"><div class="kick">CO5 / COI3</div><h2 class="big">Save and Share Your Work</h2><div class="lead">By the end of this lecture, you can:</div><ul style="font-size:35px"><li>Explain why teams use version control</li><li>Save a Colab notebook to GitHub</li><li>Write a clear commit message</li><li>Keep a clean project folder</li></ul></section>
+<section class="slide light"><div class="kick">CO5 / COI3 / LECTURE 3 &middot; VERSION CONTROL</div><h2>Stop saving &ldquo;final_final_2&rdquo;</h2><div class="body"><div class="two" style="grid-template-columns:10fr 10fr"><div><h3 class="ba">Without version control</h3><pre class="code" style="font-size:23px">report.ipynb
+report_final.ipynb
+report_final_2.ipynb
+report_final_REAL.ipynb</pre><p class="cap">Which one is correct? Who changed it? Nobody knows.</p></div><div><h3 class="ba">With version control</h3><pre class="code" style="font-size:23px">report.ipynb
+
+  v1  Add monthly chart
+  v2  Fix wrong total
+  v3  Add advice for manager</pre><p class="cap">One file. Every version is kept, with a note.</p></div></div><div class="simple"><b>In simple words</b> <b>Git</b> is the tool that remembers every version. <b>GitHub</b> is the website where you keep and share them.</div><div class="ex"><b>It is like a game with save points.</b> If you make a mistake, go back to the last save point.</div></div>
+<div class="foot">CO5 / COI3 &middot; Save and share your work</div><div class="num">21</div></section>
+<section class="slide light"><div class="kick">CO5 / COI3 / LECTURE 3 &middot; GIT WORDS</div><h2>Six Git words you need</h2><div class="body"><div class="words three"><div><b>Repository (repo)</b><span>The project folder on GitHub, with its full history</span></div><div><b>Commit</b><span>One saved version</span></div><div><b>Commit message</b><span>A short note that says what you changed</span></div><div><b>README</b><span>The front page of the project. It explains what the project is</span></div><div><b>Branch</b><span>Your own copy to try changes safely</span></div><div><b>Pull request (PR)</b><span>Asking the team to check and accept your changes</span></div></div><div class="simple"><b>In simple words</b> Repo = the album. Commit = one photo. Commit message = the note on the back of the photo.</div></div>
+<div class="foot">CO5 / COI3 &middot; Save and share your work</div><div class="num">22</div></section>
+<section class="slide light"><div class="kick">CO5 / COI3 / LECTURE 3 &middot; COLAB TO GITHUB</div><h2>Save a Colab notebook to GitHub</h2><div class="body"><div class="two" style="grid-template-columns:15fr 10fr"><div><ol class="stp"><li>Make a free account on github.com</li><li>Click <b>New repository</b>. Give it a name. Tick <b>Add a README</b></li><li>In Colab: <b>File &rarr; Save a copy in GitHub</b></li><li>Allow Colab to use your GitHub account</li><li>Choose your repository</li><li>Type a commit message and click <b>OK</b></li></ol></div><div><div class="card"><h3>What you get</h3><p>A safe copy on the web</p><p style="margin-top:10px">A link you can put in your r&eacute;sum&eacute;</p><p style="margin-top:10px">A new version each time you save</p></div></div></div><div class="dd"><div class="do"><b>&#9989; Do</b> remove keys and personal data before you save</div><div class="dont"><b>&#10060; Don&rsquo;t</b> put customer data in a public repository</div></div></div>
+<div class="foot">CO5 / COI3 &middot; Save and share your work</div><div class="num">23</div></section>
+<section class="slide light"><div class="kick">CO5 / COI3 / LECTURE 3 &middot; COMMIT MESSAGES</div><h2>Write a message your team can use</h2><div class="body"><div class="two" style="grid-template-columns:10fr 10fr"><div><table style="font-size:26px"><tr><th>Poor</th><th>Better</th></tr><tr><td>update</td><td>Add revenue chart by region</td></tr><tr><td>fixed it</td><td>Fix total: remove repeated orders</td></tr><tr><td>asdf</td><td>Add README with steps to run</td></tr></table></div><div><p class="lab">Ask an AI tool to help</p><pre class="code" style="font-size:20px;white-space:pre-wrap">I changed my notebook: removed repeated rows and added a line chart. Write one short commit message, under 10 words.</pre><p class="cap">Read it before you use it. AI does not know why you made the change.</p></div></div><div class="simple"><b>In simple words</b> Start with an action word: Add, Fix, Remove, Update.</div></div>
+<div class="foot">CO5 / COI3 &middot; Save and share your work</div><div class="num">24</div></section>
+<section class="slide light"><div class="kick">CO5 / COI3 / LECTURE 3 &middot; CLEAN FOLDERS</div><h2>A place for everything</h2><div class="body"><div class="two" style="grid-template-columns:10fr 10fr"><div><pre class="code" style="font-size:24px">sales-project/
+  README.md
+  data/
+    orders.csv
+  notebooks/
+    analysis.ipynb
+  output/
+    chart.png</pre></div><div><p class="lab">Why separate folders?</p><ul style="font-size:28px"><li>You find files quickly</li><li>You do not change raw data by mistake</li><li>A new teammate understands it in a minute</li></ul><p class="lab">A README answers four questions</p><p class="cap">What is this? What data does it use? How do I run it? Who made it?</p></div></div><div class="simple"><b>In simple words</b> A kitchen has one place for spices and one for plates. A project needs the same.</div></div>
+<div class="foot">CO5 / COI3 &middot; Save and share your work</div><div class="num">25</div></section>
+<section class="slide light"><div class="kick">CO5 / COI3 / LECTURE 3 &middot; WORK AS A TEAM</div><h2>See the past, and work together safely</h2><div class="body"><div class="two" style="grid-template-columns:10fr 10fr"><div><h3 class="ba">Go back in time</h3><ul style="font-size:27px"><li><b>GitHub:</b> open the file and click <b>History</b></li><li><b>Colab:</b> File &rarr; <b>Revision history</b></li><li>See who changed what, and when</li><li>Bring back an older version if the new one is wrong</li></ul></div><div><h3 class="ba">Change without fear</h3><ol class="stp" style="font-size:27px"><li>Make a <b>branch</b>: your own copy</li><li>Commit your changes there</li><li>Open a <b>pull request</b></li><li>A teammate checks it, then <b>merges</b> it</li></ol></div></div><div class="simple"><b>In simple words</b> Nobody touches the main copy until a second person has checked the change.</div></div>
+<div class="foot">CO5 / COI3 &middot; Save and share your work</div><div class="num">26</div></section>
+<section class="slide dark"><div class="kick">CO5 CHECKLIST</div><h2>I can now...</h2><div class="body"><ul style="font-size:33px"><li>Read an API address and call it with <code>requests</code></li><li>Explain 200, 400, 401 and 404</li><li>Turn JSON into a table and save it as a CSV</li><li>Follow the rules: terms, limits, secret keys, privacy</li><li>Save my notebook to GitHub with a clear commit message</li></ul>
+<div class="hw"><b>Homework:</b> get 10 days of currency rates, make a line chart, and save the notebook in your own GitHub repo with a README.</div></div><div class="next">Next: CO6 &mdash; End-to-End Reproducible Analysis</div><div class="num" style="color:#8FA3C0">27</div></section>
+    </div>
+  </div>
+  <div class="nav">
+    <button id="prev" aria-label="Previous">&#8249;</button>
+    <span class="count" id="count"></span>
+    <button id="next" aria-label="Next">&#8250;</button>
+    <div class="hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> turn &middot; <kbd>F</kbd> fullscreen &middot; tap the slide or swipe</div>
+  </div>
+</div>
+<script>
+var stage = document.querySelector('.stage');
+var slides = Array.prototype.slice.call(stage.querySelectorAll('.slide'));
+var n = slides.length, cur = 0;
+var bar = document.getElementById('pbar');
+function fit() {
+  var box = document.querySelector('.stage-box');
+  var wrap = document.querySelector('.deck-wrap');
+  var nav = document.querySelector('.nav');
+  var navH = nav ? nav.offsetHeight + 12 : 56;
+  var availW = window.innerWidth - 24;
+  var availH = wrap.clientHeight - navH;
+  var s = Math.min(availW / 1280, Math.max(availH / 720, 0.3), 2.2);
+  stage.style.transform = 'scale(' + s + ')';
+  box.style.height = (720 * s) + 'px';
+  box.style.width = (1280 * s) + 'px';
+}
+function go(i, push) {
+  cur = (i + n) % n;
+  for (var j = 0; j < n; j++) slides[j].classList.toggle('active', j === cur);
+  document.getElementById('count').textContent = (cur + 1) + ' / ' + n;
+  bar.style.width = ((cur + 1) / n * 100) + '%';
+  if (push !== false && location.hash !== '#/' + (cur + 1))
+    history.replaceState(null, '', '#/' + (cur + 1));
+}
+document.getElementById('prev').onclick = function(e) { e.stopPropagation(); go(cur - 1); };
+document.getElementById('next').onclick = function(e) { e.stopPropagation(); go(cur + 1); };
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { go(cur + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+  else if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+});
+var tx = null;
+stage.addEventListener('touchstart', function(e) { tx = e.touches[0].clientX; }, {passive:true});
+stage.addEventListener('touchend', function(e) {
+  if (tx === null) return;
+  var dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 40) go(dx < 0 ? cur + 1 : cur - 1);
+  tx = null;
+});
+stage.addEventListener('click', function(e) {
+  var r = stage.getBoundingClientRect();
+  go(e.clientX < (r.left + r.width * 0.5) ? cur - 1 : cur + 1);
+});
+window.addEventListener('resize', fit);
+fit();
+var m = location.hash.match(/^#\/(\d+)$/);
+go(m ? parseInt(m[1], 10) - 1 : 0, false);
+if (!m) history.replaceState(null, '', '#/1');
+</script>
+</body>
+</html>

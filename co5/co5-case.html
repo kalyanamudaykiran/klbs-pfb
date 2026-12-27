@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming for Business - CO5 Case Study</title>
+<style>
+:root { --bg:#0F172A; --panel:#1E293B; --line:#2B3A55; --ink:#E2E8F0; --dim:#94A3B8; --amber:#F5B041; --code:#0B1220; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { min-height:100%; }
+body { min-height:100vh; background:var(--bg); color:var(--ink); font-family:Arial,"Helvetica Neue",sans-serif;
+  display:flex; flex-direction:column; }
+header.top { flex-shrink:0; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 18px; background:rgba(15,23,42,.93); border-bottom:1px solid var(--line); }
+.brand { font-size:13px; letter-spacing:2px; color:var(--amber); font-weight:700; }
+.crumb { font-size:13px; color:var(--dim); }
+.crumb a { color:var(--dim); text-decoration:none; }
+.crumb a:hover { color:var(--ink); }
+.top .grow { flex:1; }
+.btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  background:var(--amber); color:#14213D; font-weight:700; font-size:14px;
+  padding:8px 18px; border-radius:8px; border:0; cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.btn.ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+.wrap { max-width:880px; width:94%; margin:0 auto; padding:30px 0 48px; flex:1; }
+.kick0 { color:var(--amber); font-weight:700; letter-spacing:3px; font-size:13px; }
+h1 { font-size:34px; line-height:1.15; margin:10px 0 6px; }
+.sub { color:var(--dim); font-size:15px; margin-bottom:26px; line-height:1.55; }
+
+.hero { background:#14213D; border-radius:12px; text-align:center; padding:44px 30px; margin-bottom:26px; }
+.hero .co { color:var(--amber); font-size:18px; letter-spacing:3px; font-weight:600; }
+.hero .k { color:var(--dim); font-size:16px; margin-top:12px; }
+.hero .t { font-size:34px; font-weight:800; margin:8px 0 10px; line-height:1.2; }
+.hero .bar { width:90px; height:5px; background:var(--amber); margin:14px auto; border-radius:3px; }
+.hero .s { color:var(--ink); font-size:15px; line-height:1.6; }
+
+.badge { display:inline-block; background:#14213D; color:#FCA311; font-size:13px; font-weight:600;
+  letter-spacing:1.5px; padding:5px 14px; border-radius:6px; margin-bottom:10px; }
+.step-t { color:#3B82F6; font-size:24px; font-weight:700; margin:6px 0 12px; line-height:1.3; }
+
+.card-step { margin-bottom:26px; }
+.callout { border-radius:8px; padding:12px 16px; margin:12px 0; font-size:14px; line-height:1.6; }
+.callout .h { font-weight:700; font-size:15px; margin-bottom:6px; }
+.callout p, .callout li { line-height:1.65; }
+.callout ul { padding-left:20px; margin-top:6px; }
+.c-blue { background:#EFF6FF; border-left:4px solid #2563EB; color:#1E293B; }
+.c-blue .h { color:#1D4ED8; }
+.c-green { background:#ECFDF5; border-left:4px solid #16A34A; color:#14532D; }
+.c-green .h { color:#15803D; }
+.c-amber { background:#FFFBEB; border-left:4px solid #D97706; color:#78350F; }
+.c-amber .h { color:#B45309; }
+.c-purple { background:#F5F3FF; border-left:4px solid #7C3AED; color:#3B0764; }
+.c-purple .h { color:#6D28D9; }
+
+pre.code { background:var(--code); border:1px solid var(--line); border-radius:8px;
+  color:var(--ink); font-family:"Courier New",monospace; font-size:13.5px; line-height:1.55;
+  padding:14px 16px; overflow-x:auto; white-space:pre; }
+pre.out { background:#0F172A; border:1px solid var(--line); border-top:0; border-radius:0 0 8px 8px;
+  color:var(--dim); font-family:"Courier New",monospace; font-size:12.5px; line-height:1.55;
+  padding:12px 16px; overflow-x:auto; white-space:pre; }
+.out-label { border:1px solid var(--line); border-top:0; padding:6px 16px; background:var(--code);
+  color:#64748B; font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+pre.code + .out-label { border-top-left-radius:8px; }
+pre.out { border-radius:0; }
+
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+th { background:#1D4ED8; color:#fff; padding:8px 12px; text-align:left; border:1px solid #CBD5E1; }
+td { background:var(--panel); color:var(--ink); padding:8px 12px; border:1px solid var(--line); line-height:1.5; }
+code { font-family:"Courier New",monospace; font-size:0.9em; color:var(--amber); }
+
+details { margin-top:6px; }
+summary { cursor:pointer; color:#3B82F6; font-weight:700; font-size:13px; }
+
+.solution { margin-top:40px; border-top:1px solid var(--line); padding-top:22px; }
+.solution .h { font-size:13px; letter-spacing:2px; font-weight:700; color:var(--dim); margin-bottom:6px; }
+.solution .note { color:var(--dim); font-size:13px; line-height:1.6; margin-bottom:10px; }
+
+footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
+  border-top:1px solid var(--line); padding-top:16px; }
+
+@media (max-width:520px) {
+  h1 { font-size:26px; }
+  .hero .t { font-size:26px; }
+  .step-t { font-size:20px; }
+}
+.callout code { color:#9A3412; }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand">PFBS &middot; 26MB5207E</div>
+  <div class="crumb"><a href="../index.html">Course</a> &nbsp;/&nbsp; <a href="co5-labs.html">CO5 Labs</a> &nbsp;/&nbsp; Case Study</div>
+  <div class="grow"></div>
+  <a class="btn ghost" href="co5-labs.html">Labs</a>
+  <a class="btn ghost" href="../index.html">All modules</a>
+</header>
+
+<div class="wrap">
+<div class="hero"><div class="co">CO5</div><div class="k">CASE STUDY</div><div class="t">The College Fest API</div><div class="bar"></div><div class="s">COI-1 &middot; COI-2 &middot; COI-3 in one short story &middot; 3 stalls, one small function</div></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; THE STORY</div><div class="step-t">&#127914; The Story &amp; Our Plan</div><div class="callout c-blue"><div class="h">&#128161; The story</div>The college fest has an app. Its API returns the sales of each stall as JSON. The fest head asks: <b>&ldquo;How much did we sell, and can next year&rsquo;s team use our work?&rdquo;</b></div>
+<table><tr><th>Step</th><th>What we do</th><th>COI</th></tr><tr><td>1</td><td>Check the status code</td><td>COI-1</td></tr><tr><td>2</td><td>Read the JSON</td><td>COI-2</td></tr><tr><td>3</td><td>Turn it into a table and save it</td><td>COI-3</td></tr><tr><td>4</td><td>Put the project on GitHub</td><td>COI-3</td></tr><tr><td>5</td><td>Your turn: one small function</td><td>COI-1 &middot; COI-3</td></tr></table>
+<div class="callout c-amber"><div class="h">&#9888;&#65039; How to use this page</div>You can paste each code block into a new Colab notebook, in order. The reply is typed in for you, so you do not need the internet. Step 5 is yours.</div></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 1 / 5</div><div class="step-t">&#128678; Did It Work? &mdash; <span style="color:#3B82F6;font-weight:400">COI-1</span></div><div class="callout c-blue"><div class="h">&#128161; In simple words</div>200 means OK. Always check the code before you use the data.</div>
+<pre class="code">reply = {
+    "status": 200,
+    "stalls": [
+        {"stall": "Momo Hut",   "sales": 4200, "owner": {"name": "Asha", "year": 1}},
+        {"stall": "Game Zone",  "sales": 2500, "owner": {"name": "Ravi", "year": 2}},
+        {"stall": "Photo Booth","sales": 3300, "owner": {"name": "Meena", "year": 1}},
+    ],
+}
+
+if reply["status"] == 200:
+    print("We have the data")
+else:
+    print("Something went wrong")</pre><div class="out-label">Output</div><pre class="out">We have the data</pre></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 2 / 5</div><div class="step-t">&#128269; Read the JSON &mdash; <span style="color:#3B82F6;font-weight:400">COI-2</span></div><div class="callout c-blue"><div class="h">&#128161; In simple words</div>The square brackets hold a list. Each curly bracket is one stall. A key such as <code>"sales"</code> gives its value.</div>
+<pre class="code">stalls = reply["stalls"]            # the list of records
+
+print(len(stalls), "stalls")
+print(stalls[0]["stall"])           # the first stall
+for s in stalls:
+    print(s["stall"], s["sales"])</pre><div class="out-label">Output</div><pre class="out">3 stalls
+Momo Hut
+Momo Hut 4200
+Game Zone 2500
+Photo Booth 3300</pre></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 3 / 5</div><div class="step-t">&#128202; Make a Table &mdash; <span style="color:#3B82F6;font-weight:400">COI-3</span></div><div class="callout c-blue"><div class="h">&#128161; In simple words</div><code>owner</code> is a record inside a record, so we use <code>json_normalize</code>. It makes columns such as <code>owner.name</code>.</div>
+<pre class="code">import pandas as pd
+
+df = pd.json_normalize(stalls)
+print(df)
+print("Total:", df["sales"].sum())
+
+df.to_csv("fest_stalls.csv", index=False)</pre><div class="out-label">Output</div><pre class="out">         stall  sales owner.name  owner.year
+0     Momo Hut   4200       Asha           1
+1    Game Zone   2500       Ravi           2
+2  Photo Booth   3300      Meena           1
+Total: 10000</pre>
+<div class="callout c-green"><div class="h">&#9989; What it means</div>The three stalls sold Rs 10,000 in total. Momo Hut sold the most, Rs 4,200.</div></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 4 / 5</div><div class="step-t">&#128193; Keep It for Next Year &mdash; <span style="color:#3B82F6;font-weight:400">COI-3</span></div><pre class="code">fest-stalls/
+  README.md
+  data/fest_stalls.csv
+  notebooks/fest_sales.ipynb</pre>
+<table><tr><th>What we do</th><th>Why</th></tr><tr><td>Remove the <code>owner.name</code> column before sharing</td><td>Names are personal data</td></tr><tr><td>Write a README</td><td>Next year&rsquo;s team knows what this is</td></tr><tr><td>Commit with the message &ldquo;Add stall sales table&rdquo;</td><td>Everyone can see what changed</td></tr></table></div>
+<div class="card-step"><div class="badge">CASE STUDY 1 &nbsp;&middot;&nbsp; STEP 5 / 5</div><div class="step-t">&#9997;&#65039; Your Turn: One Small Function &mdash; <span style="color:#3B82F6;font-weight:400">COI-1 &middot; COI-3</span></div><div class="callout c-blue"><div class="h">&#128161; Quick check</div><ul><li>What does status code 404 mean? <details><summary>Show answer</summary>Nothing was found at that address. Check the spelling.</details></li><li>Why not use <code>pd.DataFrame()</code> here? <details><summary>Show answer</summary>The JSON is nested. <code>json_normalize()</code> opens the inner record.</details></li><li>What is a commit? <details><summary>Show answer</summary>A saved version with a short note.</details></li></ul></div>
+<div class="callout c-purple"><div class="h">&#9997;&#65039; Your turn</div>Write <code>total_sales(reply)</code>. If the status is 200, it must <b>return</b> the total sales. If not, it must return the text <code>"No data"</code>. Test it on the reply above and on <code>{"status": 404, "stalls": []}</code>.</div>
+<table><tr><th>Check</th><th>Your answer</th></tr><tr><td>What does it return for the reply above?</td><td>&nbsp;</td></tr><tr><td>What does it return for the 404 reply?</td><td>&nbsp;</td></tr></table>
+<div class="solution"><div class="h">MODEL ANSWER</div><div class="note">Try it yourself first.</div><a href="co5-case-solution.html" style="color:var(--dim);text-decoration:underline">See the model answer on its own page &rarr;</a></div></div>
+
+<footer><b>Faculty Instructors:</b> Dr. Subhodeep Mukherjee &middot; Dr. A Udaya Shankar &nbsp;&middot;&nbsp; <b>Course Coordinator:</b> Uday Kiran Kalyanam &middot; Dept of MBA (KLVZA)</footer>
+</div>
+</body></html>

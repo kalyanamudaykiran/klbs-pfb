@@ -73,7 +73,7 @@ footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
 <div class="wrap">
 <div class="kick0">CO3 &middot; LABS</div>
 <h1>CO3 Labs &mdash; run them in Google&nbsp;Colab</h1>
-<div class="sub">The labs for this module live in two places: <b style="color:var(--ink)">Theory &amp; Practicals</b> and <b style="color:var(--ink)">Tutorial</b> notebooks in Colab. They all work on <b style="color:var(--ink)">one retail-chain SQLite database</b> &mdash; seven tables, five thousand orders &mdash; so you can practise <code style="font-family:'Courier New',monospace;color:var(--amber)">SELECT</code>, <code style="font-family:'Courier New',monospace;color:var(--amber)">WHERE</code>, joins, <code style="font-family:'Courier New',monospace;color:var(--amber)">GROUP BY</code> and window functions on real rows. No installs: the first <b style="color:var(--ink)">SETUP</b> cell builds the database for you, free, in the browser.</div>
+<div class="sub">The labs for this module live in three places: <b style="color:var(--ink)">Theory &amp; Practicals</b> and <b style="color:var(--ink)">Tutorial</b> notebooks in Colab, plus a short <b style="color:var(--ink)">Case Study</b> page. The notebooks work on <b style="color:var(--ink)">one retail-chain SQLite database</b> &mdash; seven tables, five thousand orders &mdash; so you can practise <code style="font-family:'Courier New',monospace;color:var(--amber)">SELECT</code>, <code style="font-family:'Courier New',monospace;color:var(--amber)">WHERE</code>, joins, <code style="font-family:'Courier New',monospace;color:var(--amber)">GROUP BY</code> and window functions on real rows. No installs: the first <b style="color:var(--ink)">SETUP</b> cell builds the database for you, free, in the browser.</div>
 
 <div class="dl-card">
   <div class="info">
@@ -93,11 +93,20 @@ footer { margin-top:34px; color:#94A3B8; font-size:13px; line-height:1.7;
 </div>
 <p style="text-align:center;margin:-14px 0 30px;color:var(--dim);font-size:13px">Offline or Colab down? <a href="co3-tutorial.ipynb" download="CO3-Tutorial.ipynb" style="color:var(--ink);text-decoration:underline">Download the file instead</a> and open it with <code style="font-family:'Courier New',monospace;color:var(--amber)">File &rarr; Upload Notebook</code> in Colab.</p>
 
+<div class="dl-card">
+  <div class="info">
+    <div class="f">Case Study &mdash; one evening at the food court &nbsp;<span style="color:var(--dim);font-weight:400">&middot; COI-1 &middot; COI-2 &middot; COI-3</span></div>
+    <div class="m">A short story with 4 stalls and 6 bills. Read four small queries, then write one <code style="font-family:'Courier New',monospace;color:var(--amber)">LEFT JOIN</code> yourself.</div>
+  </div>
+  <a class="btn" href="co3-case.html">Open the case</a>
+</div>
+
 <div class="contents">
   <h2>WHAT IS INSIDE EACH FILE</h2>
   <ul>
     <li><b>Theory &amp; Practicals</b> &mdash; three lecture walkthroughs in COI order: <b>COI-1</b> tables, keys &amp; ER diagram plus <code>SELECT</code>/<code>DISTINCT</code>/<code>AS</code>; <b>COI-2</b> <code>WHERE</code> filters (<code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, <code>IS NULL</code>), <code>ORDER BY</code>/<code>LIMIT</code> and <code>CASE WHEN</code>; <b>COI-3</b> <code>INNER</code>/<code>LEFT</code> joins with <code>GROUP BY</code> &amp; <code>HAVING</code> &mdash; each lecture closed by a practical block of four <code>YOUR TURN</code> queries</li>
     <li><b>Tutorial</b> &mdash; a six-stage management brief answered end to end in SQL, finishing with your own top-3 customer-spend query (<code>WITH</code> + <code>RANK()</code>) and an auto-checker cell that scores it out of five</li>
+    <li><b>Case Study</b> &mdash; two small tables, all three COIs on one page, ending in one query you write. The model answer has its own page</li>
     <li><b>The retail database</b> &mdash; seven tables: <a href="data/retail.db" download><code style="font-family:'Courier New',monospace;color:var(--amber)">retail.db</code></a> (the SQLite file) and <a href="data/retail_setup.sql" download><code style="font-family:'Courier New',monospace;color:var(--amber)">retail_setup.sql</code></a> (the build script). The notebooks create the same database themselves in Colab, so these are for looking at the data in DBeaver or any other tool</li>
   </ul>
 </div>

@@ -70,7 +70,15 @@ Labs are **not** rendered on the website. Each module ships:
 | CO2 Tutorial | `https://colab.research.google.com/drive/19htboXTkco_XmwUdXQU43moq7LEtfvjD` |
 | CO3 Theory & Practicals | `https://colab.research.google.com/drive/1GMbYbr6ngDvoeD4-mWZ028XzOkVP7S8g` |
 | CO3 Tutorial | `https://colab.research.google.com/drive/1COwBmX-CdQqkEas_XJQcoDydLTN9bzKJ` |
-| CO4–CO6 | _pending_ |
+| CO4 Theory & Practicals | `https://colab.research.google.com/github/kalyanamudaykiran/klbs-pfb/blob/main/co4/co4-lab.ipynb` |
+| CO4 Tutorial | `https://colab.research.google.com/github/kalyanamudaykiran/klbs-pfb/blob/main/co4/co4-tutorial.ipynb` |
+| CO5 Theory & Practicals | `https://colab.research.google.com/github/kalyanamudaykiran/klbs-pfb/blob/main/co5/co5-lab.ipynb` |
+| CO5 Tutorial | `https://colab.research.google.com/github/kalyanamudaykiran/klbs-pfb/blob/main/co5/co5-tutorial.ipynb` |
+| CO6 Theory & Practicals | `https://colab.research.google.com/github/kalyanamudaykiran/klbs-pfb/blob/main/co6/co6-lab.ipynb` |
+| CO6 Tutorial | `https://colab.research.google.com/github/kalyanamudaykiran/klbs-pfb/blob/main/co6/co6-tutorial.ipynb` |
+
+**GitHub method (CO4 onwards, 2026-12-27):** the `Open in Colab` button opens the notebook straight from this repo, so there is no
+Drive upload. Pushing a new version of the `.ipynb` updates the lab. Students must use `File → Save a copy in Drive` to keep their work.
 
 When a new module's notebook is uploaded to Drive: share it "anyone with the link – Viewer", copy the link, add the row here, and use its ID in the `co{X}-labs.html` button.
 
@@ -194,6 +202,13 @@ with a new slide count still works because `total` is derived from `querySelecto
 
 ---
 
+**Beginner decks (CO4 onwards, 2026-12-27):** `co4-theory.html` uses the CO1 engine and colours (cream content slides, navy dividers,
+amber activities, slide number bottom-right as in the live CO1 deck) with CO3's content blocks: code + real output, an "In simple words"
+strip, and a Do / Don't pair. CO5 (27 slides) and CO6 (26 slides) follow the same model. Content is laid out with CSS classes, not absolute `.shp` boxes. Rules: **30 slides at most per CO**, one idea
+per slide, plain English, one ready-joined table (`co4/data/sales.db`), and no separate recap slides (the checklist closes the module).
+
+---
+
 ## 10 · index.html Grid Layout (1–2–2–2)
 
 ```
@@ -227,7 +242,7 @@ with a new slide count still works because `total` is derived from `querySelecto
 | Tutorial notebook (optional, Colab + Drive, own card on the labs page) | `co{X}-tutorial.ipynb` |
 | Case Study page (optional; direct link, no Colab/Drive; the model answer is never printed on this page) | `co{X}-case.html` |
 | Case Study model answer page (linked from the case page) | `co{X}-case-solution.html` |
-| Data files the module's notebooks create themselves, kept as optional downloads beside the labs page | `co{X}/data/*.csv` (CO2 ships `data/sales.csv`, `sales_raw.csv`, `products.csv`, `stores.csv`) |
+| Data files the module's notebooks create themselves, kept as optional downloads beside the labs page | `co{X}/data/*.csv` (CO2 ships `data/sales.csv`, `sales_raw.csv`, `products.csv`, `stores.csv`; CO3 ships `retail.db`, `retail_setup.sql`; CO4 ships `sales.db`, CO5 `orders.json`, `rates_sample.json`, `history_sample.json`, CO6 `store_report.csv`, `learners.csv`; the CO4–CO6 notebooks download these from GitHub) |
 | Retired: executed lab record (CO1 only, unlinked — do not reuse the pattern) | `co1-lab.html` |
 | Intro deck (shared) | `intro.html` |
 | Module index | `index.html` |

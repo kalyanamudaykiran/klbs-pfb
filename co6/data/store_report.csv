@@ -1,0 +1,26 @@
+store,city,region,orders,revenue
+S01,Delhi,North,290,694676.0
+S02,Mumbai,West,307,833006.0
+S03,Bengaluru, South ,309,793091.0
+S04,Hyderabad,South,296,754255.0
+S05,Chennai,South,311,823042.0
+S06,Kolkata,East,248,640769.0
+S07,Pune,West,286,787943.0
+S08,Ahmedabad,West  ,285,645217.0
+S09,Jaipur,North,246,599737.0
+S10,Lucknow,North,214,489920.0
+S11,Kochi,South,220,561407.0
+S12,Chandigarh,  North,171,423434.0
+S13,Indore,Central,204,569354.0
+S14,Bhopal,Central,177,440752.0
+S15,Nagpur,West,203,
+S16,Coimbatore,South,175,441418.0
+S17,Visakhapatnam,South,214,502401.0
+S18,Patna,East,185,437257.0
+S19,Bhubaneswar,East,152,374927.0
+S20,Gurugram,North,155,410172.0
+S21,Surat,West,152,449729.0
+S22,Noida,North,122,313714.0
+S23,Mysuru,South,78,186011.0
+S05,Chennai,South,311,823042.0
+S10,Lucknow,North,214,489920.0

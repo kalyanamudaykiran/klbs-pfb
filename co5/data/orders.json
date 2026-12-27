@@ -1,0 +1,42 @@
+[
+  {
+    "order_id": 101,
+    "amount": 450,
+    "customer": {
+      "name": "Asha",
+      "city": "Vijayawada"
+    }
+  },
+  {
+    "order_id": 102,
+    "amount": 1200,
+    "customer": {
+      "name": "Ravi",
+      "city": "Guntur"
+    }
+  },
+  {
+    "order_id": 103,
+    "amount": 300,
+    "customer": {
+      "name": "Meena",
+      "city": "Vijayawada"
+    }
+  },
+  {
+    "order_id": 104,
+    "amount": 800,
+    "customer": {
+      "name": "John",
+      "city": "Eluru"
+    }
+  },
+  {
+    "order_id": 105,
+    "amount": 650,
+    "customer": {
+      "name": "Fatima",
+      "city": "Guntur"
+    }
+  }
+]
