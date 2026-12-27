@@ -104,7 +104,7 @@ footer b { color:var(--ink); }
   .two { grid-template-columns:1fr; }
   h1 { font-size:28px; }
 }
-
+</style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -283,7 +283,7 @@ FROM order_items;
 <span class="out">-- 12,710,605 across 2025-01-01 to 2026-09-30</span></code></pre>
 
 <h3 id="s32"><span class="tag">3.2</span> <code>GROUP BY</code> &amp; <code>HAVING</code> &mdash; split, summarise, then filter the groups</h3>
-<p><code>WHERE</code> filters rows <b>before</b> grouping; <code>HAVING</b> filters the groups <b>after</b>. That sentence is the most-asked CO3 theory question of the paper.</p>
+<p><code>WHERE</code> filters rows <b>before</b> grouping; <code>HAVING</code> filters the groups <b>after</b>. That sentence is the most-asked CO3 theory question of the paper.</p>
 <pre class="code"><code>SELECT s.region, ROUND(SUM(i.quantity * i.unit_price)) AS revenue
 FROM stores s
 JOIN orders o   ON o.store_id  = s.store_id
