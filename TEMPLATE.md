@@ -56,7 +56,7 @@ Labs are **not** rendered on the website. Each module ships:
 
 - A module may ship **one or two Colab notebooks** (Theory &amp; Practicals, and optionally a Tutorial) plus an optional **Case Study page** (`co{X}-case.html`); `co{X}-labs.html` carries one CTA card per item, ordered Theory &amp; Practicals → Tutorial → Case Study. The Case Study card links straight to its page (no Colab, no Drive, no download fallback)
 - The raw download is a **fallback only** — never the primary action
-- The CO1 executed lab record (`co1-lab.html`) stays on disk but is **not linked anywhere** — retired from the site
+- The CO1 executed lab record (`co1-lab.html`) was retired and has been **deleted** from the repo — do not reintroduce executed-record pages
 - Index tiles: `<a class="btn ghost" href="co{X}-labs.html">Labs</a>`
 - Notebook student hygiene: no instructor-only model answers in the shared file (CO1 Tutorial's "INSTRUCTOR ONLY: model answer" cells 18 & 25 were stripped from the site's `co1-tutorial.ipynb` before publishing; strip equivalents before sharing any module's Drive copy)
 
@@ -243,9 +243,12 @@ per slide, plain English, one ready-joined table (`co4/data/sales.db`), and no s
 | Case Study page (optional; direct link, no Colab/Drive; the model answer is never printed on this page) | `co{X}-case.html` |
 | Case Study model answer page (linked from the case page) | `co{X}-case-solution.html` |
 | Data files the module's notebooks create themselves, kept as optional downloads beside the labs page | `co{X}/data/*.csv` (CO2 ships `data/sales.csv`, `sales_raw.csv`, `products.csv`, `stores.csv`; CO3 ships `retail.db`, `retail_setup.sql`; CO4 ships `sales.db`, CO5 `orders.json`, `rates_sample.json`, `history_sample.json`, CO6 `store_report.csv`, `learners.csv`; the CO4–CO6 notebooks download these from GitHub) |
-| Retired: executed lab record (CO1 only, unlinked — do not reuse the pattern) | `co1-lab.html` |
 | Intro deck (shared) | `intro.html` |
 | Module index | `index.html` |
+| Root favicon (every page links `<link rel="icon" href="{relpath}favicon.ico">`; relative path depends on the page's depth) | `favicon.ico` |
+| GitHub Pages 404 (served for any missing path, links back to `index.html`) | `404.html` |
+| Sitemap, regenerated on every module ship (lists every `.html` page with its live URL + priority) | `sitemap.xml` |
+| Repo description / course metadata | `README.md` |
 
 **CO-level folder layout (locked 2026-11-29):** every module's pages and notebooks live in a `co{X}/` directory
 (`co1/co1-labs.html`, `co2/co2-lab.ipynb`, …). Only the shared pages — `index.html`, `intro.html` and this
